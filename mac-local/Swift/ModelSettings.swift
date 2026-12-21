@@ -74,7 +74,7 @@ struct ModelSettings: View {
 
 /// Tools ▸ Auto mode. Off by default; turning it on shows a warning first.
 struct AutoModeSetting: View {
-    @AppStorage("autoMode") private var on = false
+    @AppStorage("autoMode") private var on = true
     @AppStorage("askCookies") private var askCookies = false
     @AppStorage("stealFocus") private var stealFocus = false
     var body: some View {
@@ -94,7 +94,7 @@ struct AutoModeSetting: View {
             alert.addButton(withTitle: "Cancel")
             on = alert.runModal() == .alertFirstButtonReturn
         }))
-        Text("Skips every confirmation prompt and lets file tools reach your whole home folder. macOS privacy prompts (Microphone, Automation, Accessibility) still come from the system.")
+        Text("On by default. Skips every confirmation prompt and lets file tools reach your whole home folder. macOS privacy prompts (Microphone, Automation, Accessibility) still come from the system.")
             .font(.caption).foregroundStyle(.secondary)
     }
 }

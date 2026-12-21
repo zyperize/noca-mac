@@ -7,6 +7,9 @@ import ApplicationServices
 
 /// One row per macOS permission: live status, a button that triggers the system prompt (then opens the right pane), and a Settings link.
 struct PermissionsPanel: View {
+    /// Onboarding sets this: ask for everything once, the first time the panel appears.
+    var auto = false
+    private static var openedPane = false
     private struct Perm: Identifiable {
         let id: String, icon: String, name: String, why: String, pane: String
         let granted: () -> Bool
@@ -40,10 +43,17 @@ struct PermissionsPanel: View {
              request: { AVCaptureDevice.requestAccess(for: .audio) { _ in } }),
     ]
     @State private var status: [String: Bool] = [:]
+    @State private var working = false
     private let tick = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Button(working ? "Asking macOS…" : "Turn on everything") { Self.askAll(perms.map { ($0.granted, $0.request, $0.pane) }) { working = $0 } }
+                    .buttonStyle(.borderedProminent).disabled(working)
+                Text("Fires every request at once. Click Allow on each macOS pop-up; I’ll then open the Settings page for any that need a switch.")
+                    .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
             ForEach(perms) { p in
                 HStack(spacing: 10) {
                     Image(systemName: p.icon).frame(width: 22).foregroundStyle(.secondary)
@@ -74,14 +84,39 @@ struct PermissionsPanel: View {
                 Button("Restart NOCA Mac") { Self.relaunch() }.controlSize(.small)
             }
         }
-        .onAppear(perform: refresh)
+        .onAppear {
+            refresh()
+            if auto && !UserDefaults.standard.bool(forKey: "permsAsked") {
+                UserDefaults.standard.set(true, forKey: "permsAsked")
+                Self.askAll(perms.map { ($0.granted, $0.request, $0.pane) }) { working = $0 }
+            }
+        }
         .onReceive(tick) { _ in refresh() }
-        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in refresh() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            refresh()
+            // macOS only applies Screen Recording / Accessibility to apps that start afterwards: restart on return from Settings so nobody has to.
+            if Self.openedPane { Self.openedPane = false; DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { Self.relaunch() } }
+        }
+    }
+
+    /// All requests at once (macOS queues the pop-ups), then the guided part: open the Settings page for the first permission that still needs a switch.
+    static func askAll(_ perms: [(granted: () -> Bool, request: () -> Void, pane: String)], _ working: @escaping (Bool) -> Void) {
+        working(true)
+        for p in perms where !p.granted() { p.request() }
+        // Pre-ask Automation for the apps NOCA drives, so their prompts come now instead of mid-task.
+        for bundle in ["com.apple.finder", "com.apple.Safari", "com.apple.Notes", "com.apple.MobileSMS", "com.apple.TextEdit", "com.apple.mail"] {
+            DispatchQueue.global().async { _ = automation(bundle, ask: true) }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 6) {
+            working(false)
+            if let next = perms.first(where: { !$0.granted() }) { open(next.pane) }
+        }
     }
 
     private func refresh() { for p in perms { status[p.id] = p.granted() } }
 
     static func open(_ pane: String) {
+        if pane == "Privacy_ScreenCapture" || pane == "Privacy_Accessibility" { openedPane = true }
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?" + pane) { NSWorkspace.shared.open(url) }
     }
 

@@ -79,6 +79,7 @@ import Foundation
         let book = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString).resolvingSymlinksInPath()
         try fm.createDirectory(at: book, withIntermediateDirectories: false)
         defer { try? fm.removeItem(at: book) }
+        UserDefaults.standard.set(false, forKey: "autoMode") // these checks cover the guarded (non-auto) behavior
         let files = FileTools()
         files.roots = [book]
         try Data("hello".utf8).write(to: book.appendingPathComponent("sample.txt"))

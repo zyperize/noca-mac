@@ -12,7 +12,7 @@ struct Onboarding: View {
         Step(icon: "sparkles", title: "Welcome to NOCA Mac",
              body: "A voice-controlled assistant. The AI model and dictation run on this Mac, with no accounts or telemetry. Web searches and page visits go to the sites you use, like any browser. Anything that spends money, sends a message, deletes or logs in always asks you first.", button: nil, url: nil),
         Step(icon: "lock.shield.fill", title: "Turn on permissions",
-             body: "Press Turn on for each one. macOS shows its prompt, or opens the right Settings page where you flip NOCA Mac on. You can skip any and come back later under Tools ▸ Permissions.", button: nil, url: nil, panel: true),
+             body: "I’ll ask macOS for everything at once. Click Allow on each pop-up, then flip NOCA Mac on in the Settings page I open. NOCA restarts itself afterwards, and after that it won’t ask again. You can revisit this under Tools ▸ Permissions.", button: nil, url: nil, panel: true),
         Step(icon: "safari", title: "Safari (optional)",
              body: "To let NOCA read Safari pages: Safari ▸ Settings ▸ Advanced ▸ tick “Show features for web developers”, then Develop ▸ “Allow JavaScript from Apple Events”. Skip this to keep using the built-in browser.", button: "Open Safari",
              url: "file:///Applications/Safari.app"),
@@ -29,7 +29,7 @@ struct Onboarding: View {
             Image(systemName: s.icon).font(.system(size: 40)).foregroundStyle(accent)
             Text(s.title).font(.title2.bold())
             Text(s.body).multilineTextAlignment(.center).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            if s.panel { PermissionsPanel().padding(.top, 4) }
+            if s.panel { PermissionsPanel(auto: true).padding(.top, 4) }
             if let label = s.button {
                 Button(label) {
                     if let address = s.url, let url = URL(string: address) { NSWorkspace.shared.open(url) }

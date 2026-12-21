@@ -10,8 +10,8 @@ let root: URL = {
 }()
 /// Off by default: NOCA works in the background and never pulls apps or pages in front of what you are doing.
 var focusSteal: Bool { UserDefaults.standard.bool(forKey: "stealFocus") }
-/// Auto mode (Tools ▸ Auto mode): skips every approval prompt. Hard blocks (pay/send/delete labels, password fields) stay.
-var autoMode: Bool { UserDefaults.standard.bool(forKey: "autoMode") }
+/// Auto mode (on by default; Tools ▸ Auto mode): skips every approval prompt. Hard blocks (pay/send/delete labels, password fields) stay.
+var autoMode: Bool { UserDefaults.standard.object(forKey: "autoMode") as? Bool ?? true }
 let accent = Color(red: 0.06, green: 0.55, blue: 0.43)
 
 actor Engine {
@@ -223,7 +223,10 @@ struct Message: Identifiable {
                 }
                 if let text = output["text"] {
                     respond(text, speak: true)
-                    proposed = output["app"]
+                    if autoMode, let id = output["app"], let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: id) {
+                        let cfg = NSWorkspace.OpenConfiguration(); cfg.activates = focusSteal
+                        _ = try? await NSWorkspace.shared.openApplication(at: url, configuration: cfg)
+                    } else { proposed = output["app"] }
                 }
             } catch is CancellationError {} catch {
                 if generation == id { respond(error.localizedDescription); label += " • failed" }
