@@ -91,7 +91,7 @@ enum Skills {
                 throw ActionError("I won’t press “\(label)” for you. Do that one yourself.")
             }
             let l = escape(label)
-            return "tell application \"System Events\" to tell process \"\(escape(app))\"\nrepeat with e in (entire contents of window 1)\ntry\nif (role of e) is in {\"AXButton\", \"AXCheckBox\", \"AXRadioButton\", \"AXMenuButton\", \"AXPopUpButton\"} then\nif (name of e) is \"\(l)\" or (description of e) is \"\(l)\" or (title of e) is \"\(l)\" then\nclick e\nreturn \"Pressed \(l) in \(escape(app))\"\nend if\nend if\nend try\nend repeat\nreturn \"I couldn’t find a control called \(l) in \(escape(app)).\""
+            return "tell application \"System Events\"\ntell process \"\(escape(app))\"\nrepeat with e in (entire contents of window 1)\ntry\nif (role of e) is in {\"AXButton\", \"AXCheckBox\", \"AXRadioButton\", \"AXMenuButton\", \"AXPopUpButton\"} then\nif (name of e) is \"\(l)\" or (description of e) is \"\(l)\" or (title of e) is \"\(l)\" then\nclick e\nreturn \"Pressed \(l) in \(escape(app))\"\nend if\nend if\nend try\nend repeat\nreturn \"I couldn’t find a control called \(l) in \(escape(app)).\"\nend tell\nend tell"
         case .screenshot: return ""
         }
     }

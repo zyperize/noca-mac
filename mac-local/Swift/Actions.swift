@@ -126,7 +126,9 @@ enum Commands {
             let snapshot = try await browser.currentPage()
             return try await summarize(snapshot.text, goal:direct.arg) + "\n" + snapshot.url.absoluteString
         }
-        if lower.hasPrefix("browser click ") || lower.hasPrefix("click ") && !lower.hasPrefix("click app control ") && !lower.hasPrefix("click safari link ") {
+        // "click the Equals button in Calculator" is an app control (skills), not a web page click.
+        let appClick = lower.range(of: #"^click(?: on)? .+ (?:in|of|on) (?:the )?(?!this page|the page|page\b|browser|this site|site\b|website|tab\b|here\b)\S.*$"#, options: .regularExpression) != nil
+        if lower.hasPrefix("browser click ") || lower.hasPrefix("click ") && !appClick && !lower.hasPrefix("click app control ") && !lower.hasPrefix("click safari link ") {
             let name = String(command.dropFirst(lower.hasPrefix("browser ") ? 14 : 6))
             page = "Browser"
             return try await browser.control(name)

@@ -195,7 +195,11 @@ struct Message: Identifiable {
                             if n == parts.count - 1 { return }
                             if part.lowercased().hasPrefix("browser ") { try await browser.waitUntilReady() }
                         } else if parts.count > 1 {
-                            throw ActionError("Stopped at an unrecognized action. Check Commands for examples.")
+                            // not a native command: let the router handle this step (skills, sites, etc.)
+                            let reply = try await inferAction(part)
+                            try await checkpoint()
+                            respond(reply)
+                            if n == parts.count - 1 { return }
                         }
                     }
                     label = "Local model or NOCA"
