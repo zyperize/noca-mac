@@ -59,7 +59,7 @@ enum Skills {
     static func script(_ skill: Skill, front: String?) throws -> String {
         switch skill {
         case .volumeStep(let d):
-            return "set v to output volume of (get volume settings)\nset volume output volume (\(d > 0 ? "if v + \(d) > 100 then 100 else v + \(d)" : "if v + \(d) < 0 then 0 else v + \(d)"))\nreturn \"Volume \" & (output volume of (get volume settings)) & \"%\""
+            return "set v to (output volume of (get volume settings)) + (\(d))\nif v > 100 then set v to 100\nif v < 0 then set v to 0\nset volume output volume v\nreturn \"Volume \" & v & \"%\""
         case .volumeSet(let n):
             return "set volume output volume \(n)\nreturn \"Volume \(n)%\""
         case .mute(let on):
@@ -108,7 +108,12 @@ enum Skills {
                 let o = String(decoding: out.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
                 let e = String(decoding: err.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
                 if p.terminationStatus != 0 {
-                    let msg = e.contains("-1743") || e.contains("not allowed") ? "macOS blocked it. Allow NOCA Mac under Privacy & Security ▸ Automation / Accessibility." : "That didn’t work: " + String(e.prefix(120)).trimmingCharacters(in: .whitespacesAndNewlines)
+                    let detail = e.trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "\n").first.map { String($0.prefix(120)) } ?? ""
+                    let msg: String
+                    if isShot { msg = "macOS blocked the screenshot. Switch NOCA Mac on in System Settings ▸ Privacy & Security ▸ Screen Recording, then try again." }
+                    else if e.contains("-1743") || e.contains("-1719") || e.contains("-25211") || e.contains("not allowed") || e.contains("assistive") || detail.isEmpty {
+                        msg = "macOS blocked it. Switch NOCA Mac on in System Settings ▸ Privacy & Security ▸ Accessibility (and Automation ▸ System Events), then try again."
+                    } else { msg = "That didn’t work: " + detail }
                     return cont.resume(throwing: ActionError(msg))
                 }
                 cont.resume(returning: isShot ? "Saved a screenshot to your Desktop." : (o.isEmpty ? "Done." : o))
