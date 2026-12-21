@@ -28,9 +28,11 @@ import UniformTypeIdentifiers
         preview = ""
         undoAction = nil
     }
+    /// Auto mode widens access from chosen folders to the whole home folder (never "/").
+    var scope: [URL] { autoMode ? [URL(fileURLWithPath: NSHomeDirectory())] + roots : roots }
     private func checked(_ input: URL) throws -> URL {
         let u = input.standardizedFileURL
-        guard u.isFileURL, let root = roots.first(where: { u.path == $0.path || u.path.hasPrefix($0.path + "/") }),
+        guard u.isFileURL, let root = scope.first(where: { u.path == $0.path || u.path.hasPrefix($0.path + "/") }),
               u.resolvingSymlinksInPath().standardizedFileURL.path == u.path else {
             throw failure("Path is outside an authorized folder or contains a symbolic link.")
         }
@@ -40,19 +42,38 @@ import UniformTypeIdentifiers
     private func path(_ s: String) throws -> URL {
         let expanded = (s as NSString).expandingTildeInPath
         if expanded.hasPrefix("/") { return try checked(URL(fileURLWithPath: expanded)) }
-        guard roots.count == 1, let root = roots.first else { throw failure("Use an absolute path or select one folder.") }
+        guard let root = roots.first ?? scope.first, roots.count <= 1 else { throw failure("Use an absolute path or select one folder.") }
         return try checked(root.appendingPathComponent(expanded))
     }
+    /// Auto mode searches the whole home folder through Spotlight: it never opens protected folders
+    /// (Desktop, Documents…) one by one, so no macOS prompt can freeze the app mid-walk.
+    private func spotlight(_ query: String) {
+        let p = Process(), out = Pipe()
+        p.executableURL = URL(fileURLWithPath: "/usr/bin/mdfind")
+        p.arguments = ["-onlyin", NSHomeDirectory(), "-name", query]
+        p.standardOutput = out; p.standardError = FileHandle.nullDevice
+        guard (try? p.run()) != nil else { status = "Spotlight search unavailable."; return }
+        DispatchQueue.global().asyncAfter(deadline: .now() + 4) { if p.isRunning { p.terminate() } }
+        let text = String(decoding: out.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+        let home = NSHomeDirectory() + "/Library/"
+        let urls = text.split(separator: "\n").map { URL(fileURLWithPath: String($0)) }.filter { u in !u.path.hasPrefix(home) && !u.path.contains("/.") && !["/node_modules/", "/Pods/", "/DerivedData/", "/site-packages/", "/.venv/", "/build/"].contains { u.path.contains($0) } }
+        // Closest name first (shortest file name that still contains the query), then shortest path.
+        let ranked = urls.sorted { ($0.lastPathComponent.count, $0.path.count) < ($1.lastPathComponent.count, $1.path.count) }
+        results = Array(ranked.prefix(40))
+        status = "\(results.count) results" + (urls.count > 40 ? " (top 40 of \(urls.count); be more specific)" : "")
+    }
     func search(_ query: String) throws {
-        guard !roots.isEmpty else { throw failure("Select a folder first.") }
+        if autoMode && !query.isEmpty && roots.isEmpty { return spotlight(query) }
+        guard !scope.isEmpty else { throw failure("Select a folder first.") }
         var found: [URL] = []
-        let deadline = Date().addingTimeInterval(1)
+        let deadline = Date().addingTimeInterval(autoMode ? 4 : 1)
         var truncated = false
-        for root in roots {
+        for root in scope {
             guard root.path != "/" else { throw failure("Select a folder below the filesystem root.") }
             guard let e = fm.enumerator(at: root, includingPropertiesForKeys: [.isSymbolicLinkKey, .isRegularFileKey], options: [.skipsHiddenFiles, .skipsPackageDescendants]) else { continue }
             for case let u as URL in e {
                 if Date() > deadline { truncated = true; break }
+                if autoMode && u.path == NSHomeDirectory() + "/Library" { e.skipDescendants(); continue }
                 if (try? u.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink) == true {
                     e.skipDescendants()
                     continue
@@ -84,6 +105,7 @@ import UniformTypeIdentifiers
         NSWorkspace.shared.activateFileViewerSelecting([try checked(url)])
     }
     private func confirm(_ message: String) -> Bool {
+        if autoMode { return true }
         let a = NSAlert()
         a.messageText = "Confirm file action"
         a.informativeText = message

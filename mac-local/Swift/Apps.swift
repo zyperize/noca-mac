@@ -49,6 +49,7 @@ import EventKit
     }
 
     private static func confirmAction(_ command: String) -> Bool {
+        if autoMode { return true }
         let alert = NSAlert()
         alert.messageText = "Confirm Mac action"
         alert.informativeText = command

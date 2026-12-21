@@ -110,7 +110,7 @@ enum Commands {
             return try await summarize(snapshot.text, goal: "Summarize this page.") + "\n" + snapshot.url.absoluteString
         }
         if lower.hasPrefix("summarize file ") {
-            if files.roots.isEmpty { throw NeedsUser.folder }
+            if files.scope.isEmpty { throw NeedsUser.folder }
             let body = try await files.handle("read | " + command.dropFirst(15)) ?? ""
             return try await summarize(body, goal: "Summarize this document.")
         }
@@ -162,7 +162,7 @@ enum Commands {
         }
         if let response = try await SafariTools.handle(command) { return response }
         let fileVerb = lower.components(separatedBy: "|")[0].trimmingCharacters(in: .whitespaces)
-        if files.roots.isEmpty && ["read", "list", "search", "reveal", "move", "copy", "rename", "trash", "organize", "create"].contains(fileVerb) {
+        if files.scope.isEmpty && ["read", "list", "search", "reveal", "move", "copy", "rename", "trash", "organize", "create"].contains(fileVerb) {
             throw NeedsUser.folder
         }
         if let response = try await files.handle(command) { return response }
@@ -314,7 +314,7 @@ struct ActivityPanel: View {
                     alert.addButton(withTitle: "Take over")
                     Attention.ping()
                     defer { Attention.clear() }
-                    guard alert.runModal() == .alertFirstButtonReturn else { page = "Browser"; return "Stopped for manual browsing." }
+                    guard autoMode || alert.runModal() == .alertFirstButtonReturn else { page = "Browser"; return "Stopped for manual browsing." }
                     try await checkpoint()
                     guard browser.webView.url == url, try await browser.candidates().contains(where: { $0 == link }) else { throw ActionError("Page changed. Try again.") }
                     let start = Date()

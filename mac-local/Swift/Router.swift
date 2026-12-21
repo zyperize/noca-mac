@@ -95,6 +95,7 @@ extension WebTools {
 
 @MainActor extension Session {
     func approvePlan(_ title: String, _ detail: String) -> Bool {
+        if autoMode { return true }
         let alert = NSAlert()
         alert.messageText = title
         alert.informativeText = detail
@@ -240,7 +241,7 @@ extension WebTools {
         alert.addButton(withTitle:"Cancel")
         Attention.ping()
         defer { Attention.clear() }
-        guard alert.runModal() == .alertFirstButtonReturn else { return "Cancelled." }
+        guard autoMode || alert.runModal() == .alertFirstButtonReturn else { return "Cancelled." }
         try Task.checkCancellation()
         guard webView.url == snapshot.url else { throw Failure.message("The page changed. Try again.") }
         let applied = try await evaluate("""

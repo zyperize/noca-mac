@@ -2,6 +2,8 @@ import SwiftUI
 import AVFoundation
 
 let root = Bundle.main.bundleURL.deletingLastPathComponent()
+/// Auto mode (Tools ▸ Auto mode): skips every approval prompt. Hard blocks (pay/send/delete labels, password fields) stay.
+var autoMode: Bool { UserDefaults.standard.bool(forKey: "autoMode") }
 let accent = Color(red: 0.06, green: 0.55, blue: 0.43)
 
 actor Engine {
@@ -348,6 +350,7 @@ struct Tools: View {
         Form {
             Section("Help") { Button("Show welcome walkthrough") { NotificationCenter.default.post(name: .init("showWelcome"), object: nil) } }
             Section("AI model") { ModelSettings() }
+            Section("Permissions") { AutoModeSetting() }
             Section("Attention") { NotificationSetting() }
             Section("NOCA command line") {
                 row("Interactive console", "terminal", "tui")

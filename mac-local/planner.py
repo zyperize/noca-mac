@@ -89,7 +89,10 @@ def argument(tool, q):
         clean = assistant.generate("Rewrite the request as a short web search query. Fix typos. Keep every place, date and constraint. Output only the query.",q,32).strip(' ."\n')
         return clean if 3 <= len(clean) <= 200 else q
     if tool == 'launch':
-        return re.sub(r'\s+(?:for me|please|to the front)$','',re.sub(r'^(?:open|start|launch|bring up|switch to)\s+','',q,flags=re.I),flags=re.I).strip(' .?!')
+        name = re.sub(r'^(?:(?:plz|pls|please|can you|could you|hey)\s+)*(?:open|start|launch|bring up|switch to|go to|fire up)\s+','',q,flags=re.I)
+        name = re.sub(r'\s+(?:for me|please|plz|to the front|now)$','',name,flags=re.I)
+        name = re.sub(r'^(?:the|my)\s+|\s+(?:app|application)$','',name,flags=re.I)
+        return name.strip(' .?!')
     if tool in DRAFT:
         match = re.search(r'\b(?:saying|containing|that says|which says|with the text)\s+(.+)$',q,re.I)
         if match:

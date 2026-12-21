@@ -71,3 +71,22 @@ struct ModelSettings: View {
         }
     }
 }
+
+/// Tools ▸ Auto mode. Off by default; turning it on shows a warning first.
+struct AutoModeSetting: View {
+    @AppStorage("autoMode") private var on = false
+    var body: some View {
+        Toggle("Auto mode: never ask for approval", isOn: Binding(get: { on }, set: { want in
+            guard want else { on = false; return }
+            let alert = NSAlert()
+            alert.alertStyle = .critical
+            alert.messageText = "Turn on Auto mode?"
+            alert.informativeText = "NOCA will open apps, create notes and documents, click and fill web pages, move files and search your whole home folder without asking. A wrong guess from a small model happens, and it can change or move your files and drafts. Payments, sending, deleting accounts and password fields stay blocked. Only turn this on if you accept that."
+            alert.addButton(withTitle: "Turn on Auto mode")
+            alert.addButton(withTitle: "Cancel")
+            on = alert.runModal() == .alertFirstButtonReturn
+        }))
+        Text("Skips every confirmation prompt and lets file tools reach your whole home folder. macOS privacy prompts (Microphone, Automation, Accessibility) still come from the system.")
+            .font(.caption).foregroundStyle(.secondary)
+    }
+}
