@@ -16,7 +16,19 @@ struct PermissionsPanel: View {
         let request: () -> Void
     }
 
+    /// System Events starts on demand; macOS answers "not found" (-600) for an app that isn't running, which used to read as "Off".
+    static func startQuietly(_ bundle: String) {
+        guard NSRunningApplication.runningApplications(withBundleIdentifier: bundle).isEmpty,
+              let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundle) else { return }
+        let cfg = NSWorkspace.OpenConfiguration(); cfg.activates = false; cfg.hides = true
+        NSWorkspace.shared.openApplication(at: url, configuration: cfg) { _, _ in }
+    }
+
     private static func automation(_ bundle: String, ask: Bool) -> OSStatus {
+        if NSRunningApplication.runningApplications(withBundleIdentifier: bundle).isEmpty {
+            if bundle == "com.apple.systemevents" { startQuietly(bundle) }   // only this one: the others would pop open on screen
+            return -600
+        }
         var addr = AEAddressDesc()
         let id = Array(bundle.utf8)
         guard AECreateDesc(DescType(typeApplicationBundleID), id, id.count, &addr) == noErr else { return -1 }
@@ -31,7 +43,7 @@ struct PermissionsPanel: View {
              granted: { AXIsProcessTrusted() }, request: { _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary) }),
         Perm(id: "auto", icon: "gearshape.2.fill", name: "Automation (System Events)", why: "Volume, dark mode, windows. Notes, Messages and Safari ask the first time you use them.", pane: "Privacy_Automation",
              granted: { PermissionsPanel.automation("com.apple.systemevents", ask: false) == noErr },
-             request: { _ = PermissionsPanel.automation("com.apple.systemevents", ask: true) }),
+             request: { PermissionsPanel.startQuietly("com.apple.systemevents"); DispatchQueue.global().asyncAfter(deadline: .now() + 1.2) { _ = PermissionsPanel.automation("com.apple.systemevents", ask: true) } }),
         Perm(id: "contacts", icon: "person.crop.circle", name: "Contacts", why: "Find who to text.", pane: "Privacy_Contacts",
              granted: { CNContactStore.authorizationStatus(for: .contacts) == .authorized },
              request: { CNContactStore().requestAccess(for: .contacts) { _, _ in } }),
