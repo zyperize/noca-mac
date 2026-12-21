@@ -72,6 +72,7 @@ struct Message: Identifiable {
 
 @MainActor final class Session: ObservableObject {
     @Published var webHits = [WebHit]()
+    @Published var choices = [Choice]()
     @Published var messages = [Message]()
     @Published var draft = ""
     @Published var busy = ""
@@ -99,8 +100,11 @@ struct Message: Identifiable {
         guard !locked else { return }
         browser.webView.stopLoading()
         webHits = []
-        browser = WebTools()
         if currentTrip?.safari == false { currentTrip = nil }
+        Task { @MainActor in
+            await WebTools.clearStoredData()
+            browser = WebTools()
+        }
     }
     func unload() {
         idle?.cancel()
@@ -451,6 +455,7 @@ struct Tools: View {
             .onReceive(session.performance.$highPressure) { high in
                 if high && !session.locked { session.unload() }
             }
+            .sheet(isPresented: Binding(get: { !session.choices.isEmpty }, set: { if !$0 { session.choices = [] } })) { ChoiceCards(session: session) }
             .sheet(isPresented: $showWelcome) { Onboarding(session: session, shown: $showWelcome) }
             .sheet(item: $session.proposedTrip) { trip in
                 FlightForm(trip: trip) { session.startTrip($0) }

@@ -24,6 +24,7 @@ cat > "$app/Info.plist" <<'EOF'
 <key>LSFileQuarantineEnabled</key><true/>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>NSAppleEventsUsageDescription</key><string>Use Safari and create documents or drafts in the apps you request.</string>
+<key>NSContactsUsageDescription</key><string>Find the person you ask me to text and address the Messages draft.</string>
 <key>NSCalendarsFullAccessUsageDescription</key><string>Read today’s schedule or add an event after your approval.</string>
 <key>NSMicrophoneUsageDescription</key><string>Record a phrase for on-device Whisper dictation when you press the microphone.</string>
 </dict></plist>

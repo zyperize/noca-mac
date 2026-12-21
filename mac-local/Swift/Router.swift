@@ -7,7 +7,7 @@ struct Intent: Decodable, Equatable {
     var then = ""
 
     static let tools: Set<String> = ["web","page","files","read","launch","note","mail","message","document",
-                                     "calendar","tabs","windows","cursor","display","time","chat","clarify","skill"]
+                                     "calendar","tabs","windows","cursor","display","time","chat","clarify","skill","text","play"]
     static let drafts = ["note":"Notes draft ", "mail":"Mail draft ", "message":"Messages draft ", "document":"TextEdit document "]
     static func decode(_ raw: String, request: String) throws -> Self {
         guard let start = raw.firstIndex(of: "{"), let end = raw.lastIndex(of: "}"), start < end,
@@ -131,6 +131,9 @@ extension WebTools {
             let hits = try await browser.searchHits()
             if !hits.isEmpty {
                 webHits = hits
+                choices = hits.enumerated().filter { $0.element.url.host != "support.google.com" && $0.element.title.lowercased() != "learn more" }.prefix(5).map { i, h in
+                    Choice(title: h.title, detail: (h.url.host ?? "").contains("google.") ? "" : (h.url.host ?? ""), summary: h.snippet.isEmpty ? "No preview from the search. Open it to see the page." : h.snippet, command: "Open result \(i+1)")
+                }
                 page = "Assistant"
                 let lines = hits.enumerated().map { index, hit in
                     "\(index+1). \(hit.title)" + (hit.url.host == "www.google.com" ? "" : " · " + (hit.url.host ?? "")) + (hit.snippet.isEmpty ? "" : "\n" + hit.snippet)
@@ -177,6 +180,19 @@ extension WebTools {
         case "page":
             guard approvePlan("Read the current browser page locally?", browser.webView.url?.host ?? "NOCA browser") else { return "Cancelled." }
             text = try await runNativeStep("Ask page " + request,tool:nil) ?? "No page open."
+        case "text":
+            while true {
+                do { return try await composeText(plan.arg) }
+                catch let reason as NeedsUser { try await waitForUser(reason) }
+            }
+        case "play":
+            busy = "Opening YouTube…"
+            var c = URLComponents(string: "https://www.youtube.com/results")!
+            c.queryItems = [URLQueryItem(name: "search_query", value: plan.arg)]
+            try browser.open(c.url!)
+            page = "Browser"
+            try await checkBrowser()
+            return "Opened YouTube results for “\(plan.arg)”."
         case "skill":
             while true {
                 do { return try await runSkill(plan.arg) }

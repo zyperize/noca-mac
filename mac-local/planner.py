@@ -33,7 +33,7 @@ move it over there => clarify"""
 TARGETS = {'note':'notes?', 'document':'textedit|document', 'mail':'e-?mail', 'message':'messages?', 'save':'save|export'}
 DRAFT = {'note':'note', 'mail':'e-?mail', 'message':'message|text', 'document':'document'}
 NO_ARG = {'chat','clarify','time','display','cursor','windows','tabs','calendar','page'}
-TOOLS = NO_ARG | set(DRAFT) | {'files','read','launch','web','skill'}
+TOOLS = NO_ARG | set(DRAFT) | {'files','read','launch','web','skill','text','play'}
 BLOCK = re.compile(r"^(?:(?:please|can you|can u|could you|would you)\s+)*(?:delete|erase|empty|wipe|purchase|buy|pay|send|submit|publish|transfer|install|uninstall|remove)\b", re.I)
 
 
@@ -49,7 +49,7 @@ def split_request(request):
     return request, ''
 
 
-FILLER = r'^(?:(?:please|pls|plz|can you|can u|could you|would you|hey|just|go ahead and)\s+)*'
+FILLER = r'^(?:(?:please|pls|plz|can you|can u|could you|would you|hey|yo|bro|dude|man|ok|okay|so|just|go ahead and)[,\s]+)*'
 APP = r"([\w][\w .&'+-]{0,38}?)"
 
 
@@ -91,9 +91,38 @@ def skill_arg(q):
     return ''
 
 
+TEXT = re.compile(r"^(?:send (?:a |an )?(?:text|message|imessage) to|(?:text|message|imessage))\s+([A-Za-z][\w'-]*(?: (?-i:[A-Z][\w'-]*))?)\b[\s,:;-]*(.*)$", re.I)
+PLAY = re.compile(r"^(?:play|put on|watch|pull up)\s+(.+?)\s+(?:on|in|from|at)\s+(?:yt|youtube)\s*$|^(?:play|put on|watch)\s+(.+)$", re.I)
+
+
+def text_arg(q):
+    """'Name | body' for 'text Edward saying hi' / 'bro text edward about dinner'; '' if q is not a text request."""
+    m = TEXT.match(re.sub(FILLER, '', q.strip(' .?!'), flags=re.I))
+    if not m:
+        return ''
+    name, rest = m.group(1), m.group(2).strip()
+    if name.lower() in {'me', 'him', 'her', 'them', 'someone', 'somebody', 'a', 'my'}:
+        return ''
+    saying = re.match(r'(?:saying|that says|with the text|:)\s*(.+)$', rest, re.I)
+    if saying:
+        return name + ' | ' + saying.group(1)
+    return name + ' | ' + (rest and assistant.generate("The user is texting " + name + ". Write ONLY the text message the user should send, casual, 1-3 sentences, no quotes, no commentary. Never claim it was sent.", "What the user wants the message to do: " + rest, 96).strip(' "\n'))
+
+
+def play_arg(q):
+    m = PLAY.match(re.sub(FILLER, '', q.strip(' .?!'), flags=re.I))
+    if not m or not re.search(r'\b(?:yt|youtube)\b', q, re.I):
+        return ''
+    return re.sub(r'\s+(?:on|in|from)\s+(?:yt|youtube)$', '', m.group(1) or m.group(2), flags=re.I).strip()
+
+
 def tool_for(q):
     if skill_arg(q):
         return 'skill'
+    if play_arg(q):
+        return 'play'
+    if TEXT.match(re.sub(FILLER, '', q.strip(' .?!'), flags=re.I)) and text_arg(q):
+        return 'text'
     low = q.lower().strip(" .?!")
     if len(low.split()) < 2 and low not in {"hello", "hey", "hi", "thanks"}:
         return 'clarify'
@@ -130,6 +159,10 @@ def argument(tool, q):
         return ''
     if tool == 'skill':
         return skill_arg(q)
+    if tool == 'text':
+        return text_arg(q)
+    if tool == 'play':
+        return play_arg(q)
     if tool == 'web':
         # small model cleans typos/filler into a real search query; fall back to the raw text
         clean = assistant.generate("Rewrite the request as a short web search query. Fix typos. Keep every place, date and constraint. Output only the query.",q,32).strip(' ."\n')
@@ -165,4 +198,4 @@ def plan(request):
     arg = argument(tool,prompt)
     if tool in ('files','launch','read') and (not arg or arg.lower() not in prompt.lower()):
         tool,arg = 'clarify',''
-    return json.dumps(dict(tool=tool,arg=arg,then=follow if tool != follow and tool not in ('chat','clarify','skill') else ''))
+    return json.dumps(dict(tool=tool,arg=arg,then=follow if tool != follow and tool not in ('chat','clarify','skill','text','play') else ''))

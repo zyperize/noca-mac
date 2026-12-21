@@ -90,3 +90,37 @@ struct AutoModeSetting: View {
             .font(.caption).foregroundStyle(.secondary)
     }
 }
+
+struct Choice: Identifiable {
+    let id = UUID()
+    let title: String, detail: String, summary: String, command: String
+}
+
+/// Pop-up cards for "pick one": big text, one short summary each.
+struct ChoiceCards: View {
+    @ObservedObject var session: Session
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("Pick one").font(.largeTitle.bold())
+            ScrollView {
+                VStack(spacing: 14) {
+                    ForEach(session.choices) { c in
+                        Button {
+                            session.choices = []
+                            session.send(c.command)
+                        } label: {
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(c.title).font(.title2.bold()).multilineTextAlignment(.leading)
+                                if !c.detail.isEmpty { Text(c.detail).font(.headline).foregroundStyle(.secondary) }
+                                Text(c.summary).font(.title3).multilineTextAlignment(.leading).lineLimit(5)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading).padding(18)
+                            .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 16))
+                        }.buttonStyle(.plain)
+                    }
+                }
+            }
+            HStack { Spacer(); Button("Cancel") { session.choices = [] }.keyboardShortcut(.cancelAction).controlSize(.large) }
+        }.padding(24).frame(width: 620, height: 640)
+    }
+}

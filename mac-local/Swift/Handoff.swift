@@ -4,7 +4,7 @@ import UserNotifications
 
 struct NeedsUser: LocalizedError, Identifiable {
     enum Target {
-        case folder, browser, safari, automation, calendar, microphone, accessibility, files, screenRecording
+        case folder, browser, safari, automation, calendar, microphone, accessibility, files, screenRecording, contacts
         var button: String {
             switch self {
             case .folder: "Choose folder"
@@ -21,6 +21,7 @@ struct NeedsUser: LocalizedError, Identifiable {
             case .accessibility: "Privacy_Accessibility"
             case .files: "Privacy_FilesAndFolders"
             case .screenRecording: "Privacy_ScreenCapture"
+            case .contacts: "Privacy_Contacts"
             default: nil
             }
         }

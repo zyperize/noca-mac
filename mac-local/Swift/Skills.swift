@@ -1,4 +1,5 @@
 import AppKit
+import Contacts
 
 /// Layer 1: deterministic Mac skills. No model call. `arg` comes from planner.py, e.g. "volume up", "quit Safari".
 enum Skill: Equatable {
@@ -143,5 +144,45 @@ enum Skills {
         let front = (frontApp?.bundleIdentifier == me ? MacTools.target : frontApp)?.localizedName
         busy = "Running skill…"
         return try await Skills.run(skill, front: front)
+    }
+}
+
+@MainActor extension Session {
+    /// "Name | body": find the contact, open a Messages draft addressed to them. Never sends; the user presses Return.
+    func composeText(_ arg: String) async throws -> String {
+        let parts = arg.split(separator: "|", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }
+        guard let name = parts.first, !name.isEmpty else { throw ActionError("Who should I text?") }
+        let body = parts.count > 1 ? parts[1] : ""
+        let store = CNContactStore()
+        guard (try? await store.requestAccess(for: .contacts)) == true else {
+            throw NeedsUser(.contacts, "Switch NOCA Mac on under Contacts in the Settings window I just opened, then press Resume.")
+        }
+        let keys = [CNContactGivenNameKey, CNContactFamilyNameKey, CNContactNicknameKey, CNContactPhoneNumbersKey, CNContactEmailAddressesKey] as [CNKeyDescriptor]
+        let q = name.lowercased()
+        var hits: [CNContact] = []
+        try store.enumerateContacts(with: CNContactFetchRequest(keysToFetch: keys)) { c, _ in
+            let full = (c.givenName + " " + c.familyName).lowercased()
+            if full == q || c.givenName.lowercased() == q || c.nickname.lowercased() == q || (q.contains(" ") && full.contains(q)) { hits.append(c) }
+        }
+        let exact = hits.filter { ($0.givenName + " " + $0.familyName).lowercased() == q }
+        if exact.count == 1 { hits = exact }
+        guard !hits.isEmpty else { return "I couldn’t find “\(name)” in your Contacts." }
+        guard hits.count == 1, let c = hits.first else {
+            choices = hits.prefix(5).map { h in
+                let n = (h.givenName + " " + h.familyName).trimmingCharacters(in: .whitespaces)
+                return Choice(title: n, detail: h.phoneNumbers.first?.value.stringValue ?? h.emailAddresses.first.map { String($0.value) } ?? "No number", summary: "Text \(n)" + (body.isEmpty ? "" : ": " + body), command: "text " + n + (body.isEmpty ? "" : " saying " + body))
+            }
+            return "Which one did you mean?"
+        }
+        let who = (c.givenName + " " + c.familyName).trimmingCharacters(in: .whitespaces)
+        guard let to = c.phoneNumbers.first?.value.stringValue ?? c.emailAddresses.first.map({ String($0.value) }) else {
+            return "\(who) has no phone number or email in Contacts."
+        }
+        guard approvePlan("Open a Messages draft to \(who)?", body.isEmpty ? "(empty draft)" : body) else { return "Cancelled." }
+        var u = URLComponents()
+        u.scheme = "sms"; u.path = to.filter { !$0.isWhitespace && $0 != "(" && $0 != ")" && $0 != "-" }
+        if !body.isEmpty { u.queryItems = [URLQueryItem(name: "body", value: body)] }
+        guard let url = u.url, NSWorkspace.shared.open(url) else { return "Messages couldn’t open the draft." }
+        return "Opened a Messages draft to \(who)" + (body.isEmpty ? "." : ". Check it and press Return to send.")
     }
 }

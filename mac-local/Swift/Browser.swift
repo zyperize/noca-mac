@@ -9,13 +9,18 @@ final class WebTools: NSObject, ObservableObject, WKNavigationDelegate, WKUIDele
     @Published var loading = false
     private(set) lazy var webView: WKWebView = {
         let config = WKWebViewConfiguration()
-        config.websiteDataStore = .nonPersistent()
+        config.websiteDataStore = .default()
         config.preferences.javaScriptCanOpenWindowsAutomatically = false
         let view = WKWebView(frame: .zero, configuration: config)
         view.navigationDelegate = self
         view.uiDelegate = self
         return view
     }()
+
+    static func clearStoredData() async {
+        let store = WKWebsiteDataStore.default()
+        await store.removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast)
+    }
 
     enum Failure: LocalizedError {
         case invalidURL, noPage, message(String)
@@ -302,7 +307,7 @@ struct WebWorkspace: View {
                     Button("Explore") { explore() }.disabled(goal.isEmpty)
                     Toggle("Use Safari", isOn: $session.useSafari).toggleStyle(.switch).controlSize(.small)
                     Button("Summarize") { session.send("Summarize browser page"); session.page = "Assistant" }
-                    Button { session.resetBrowser() } label: { Image(systemName: "trash") }.help("Close page and clear private browser session")
+                    Button { session.resetBrowser() } label: { Image(systemName: "trash") }.help("Close page and clear saved browser data")
                 }
                 if session.currentTrip?.safari == false {
                     Button("Read fares") { session.send("Read fares"); session.page = "Assistant" }
