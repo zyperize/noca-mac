@@ -37,6 +37,13 @@ import UniformTypeIdentifiers
             throw failure("Path is outside an authorized folder or contains a symbolic link.")
         }
         guard root.path != "/" else { throw failure("Select a folder below the filesystem root.") }
+        // Auto mode reaches the home folder, but never credential or app-data locations (.ssh, .aws, .config, Library, ...) unless you chose that folder yourself.
+        if !roots.contains(where: { u.path == $0.path || u.path.hasPrefix($0.path + "/") }) {
+            let rel = u.path.dropFirst(root.path.count).split(separator: "/")
+            if rel.contains(where: { $0.hasPrefix(".") || $0 == "Library" }) {
+                throw failure("That location can hold passwords or app data, so I don’t open it on my own. Choose the folder yourself under Files if you want it.")
+            }
+        }
         return u
     }
     private func path(_ s: String) throws -> URL {

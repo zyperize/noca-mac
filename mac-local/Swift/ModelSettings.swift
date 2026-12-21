@@ -94,7 +94,7 @@ struct AutoModeSetting: View {
             alert.addButton(withTitle: "Cancel")
             on = alert.runModal() == .alertFirstButtonReturn
         }))
-        Text("On by default. Skips every confirmation prompt and lets file tools reach your whole home folder. macOS privacy prompts (Microphone, Automation, Accessibility) still come from the system.")
+        Text("On by default. Skips every confirmation prompt and lets file tools reach your home folder (never hidden folders or Library). macOS privacy prompts (Microphone, Automation, Accessibility) still come from the system.")
             .font(.caption).foregroundStyle(.secondary)
     }
 }
