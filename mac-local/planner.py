@@ -32,8 +32,8 @@ move it over there => clarify"""
 
 TARGETS = {'note':'notes?', 'document':'textedit|document', 'mail':'e-?mail', 'message':'messages?', 'save':'save|export'}
 DRAFT = {'note':'note', 'mail':'e-?mail', 'message':'message|text', 'document':'document'}
-NO_ARG = {'chat','clarify','time','display','cursor','windows','tabs','calendar','page'}
-TOOLS = NO_ARG | set(DRAFT) | {'files','read','launch','web','skill','text','play','site'}
+NO_ARG = {'unsupported','chat','clarify','time','display','cursor','windows','tabs','calendar','page'}
+TOOLS = NO_ARG | set(DRAFT) | {'files','read','launch','web','skill','text','play','site','unsupported'}
 BLOCK = re.compile(r"^(?:(?:please|can you|can u|could you|would you)\s+)*(?:delete|erase|empty|wipe|purchase|buy|pay|send|submit|publish|transfer|install|uninstall|remove)\b", re.I)
 
 
@@ -97,6 +97,7 @@ def skill_arg(q):
     return ''
 
 
+UNSUPPORTED = re.compile(r"\b(?:(?:set|start|make|create|add)\b.*\b(?:timers?|alarms?|stopwatch)|(?:timers?|alarms?)\b.*\b(?:for|at)\s+\d|remind(?:er)?s?\b.*\b(?:me|to)\b|remind me|do not disturb|don.t disturb|\bdnd\b|focus mode|(?:brightness|dimmer|brighter)|(?:put|send|set)\b.*\b(?:mac|computer|laptop)\b.*\bsleep|\bsleep\b.*\b(?:my|the)\s+(?:mac|computer|laptop)|(?:shut ?down|restart|reboot)\b.*\b(?:mac|computer|laptop)|(?:change|set|switch)\b.*\b(?:wallpaper|desktop background)|(?:turn|switch|toggle)\b.*\b(?:on|off)\b.*\b(?:bluetooth|wi-?fi|airdrop)|(?:connect|pair)\b.*\b(?:airpods|bluetooth|headphones|speaker))\b", re.I)
 TEXT = re.compile(r"^(?:send (?:a |an )?(?:text|message|imessage) to|(?:text|message|imessage))\s+([A-Za-z][\w'-]*(?: (?-i:[A-Z][\w'-]*))?)\b[\s,:;-]*(.*)$", re.I)
 ORDER = re.compile(r"^(?:(?:please|can you|can u|could you|would you|do|yo|bro)\s+)*(?:order|get me|i want to order|i.d like to order)(?: me)?(?: a| an| some| the)?\s+(.{2,80})$", re.I)
 PLAY = re.compile(r"^(?:play|put on|watch|pull up)\s+(.+?)\s+(?:on|in|from|at)\s+(?:yt|youtube)\s*$|^(?:play|put on|watch)\s+(.+)$", re.I)
@@ -156,6 +157,8 @@ def site_arg(q):
 def tool_for(q):
     if skill_arg(q):
         return 'skill'
+    if UNSUPPORTED.search(q) and not site_arg(q):
+        return 'unsupported'
     if ORDER.match(q.strip(' .?!')):
         return 'web'
     if play_arg(q):
@@ -211,6 +214,7 @@ def argument(tool, q):
             return 'order ' + ORDER.match(q.strip(' .?!')).group(1).strip() + ' online delivery'
         # small model cleans typos/filler into a real search query; fall back to the raw text
         clean = assistant.generate("Rewrite the request as a short web search query. Fix typos. Keep every place, date and constraint. Output only the query.",q,32).strip(' ."\n')
+        clean = re.sub(r'(?:\s+(?:in|at|for|near|of|on))+\s*[?.!]*$', '', clean).strip(' ?.!')
         return clean if 3 <= len(clean) <= 200 else q
     if tool == 'launch':
         name = re.sub(r'^(?:(?:plz|pls|please|can you|could you|hey)\s+)*(?:open|start|launch|bring up|switch to|go to|fire up)\s+','',q,flags=re.I)
@@ -243,4 +247,4 @@ def plan(request):
     arg = argument(tool,prompt)
     if tool in ('files','launch','read') and (not arg or arg.lower() not in prompt.lower()):
         tool,arg = 'clarify',''
-    return json.dumps(dict(tool=tool,arg=arg,then=follow if tool != follow and tool not in ('chat','clarify','skill','text','play','site') else ''))
+    return json.dumps(dict(tool=tool,arg=arg,then=follow if tool != follow and tool not in ('chat','clarify','skill','text','play','site','unsupported') else ''))

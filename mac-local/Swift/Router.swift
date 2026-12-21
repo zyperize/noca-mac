@@ -6,7 +6,7 @@ struct Intent: Decodable, Equatable {
     var arg = ""
     var then = ""
 
-    static let tools: Set<String> = ["web","page","files","read","launch","note","mail","message","document",
+    static let tools: Set<String> = ["unsupported","web","page","files","read","launch","note","mail","message","document",
                                      "calendar","tabs","windows","cursor","display","time","chat","clarify","skill","text","play","site"]
     static let drafts = ["note":"Notes draft ", "mail":"Mail draft ", "message":"Messages draft ", "document":"TextEdit document "]
     static func decode(_ raw: String, request: String) throws -> Self {
@@ -271,6 +271,8 @@ extension WebTools {
             text = try await model(["tool":plan.tool,"text":request])
         case "chat":
             return try await model(["tool":"chat","text":request])
+        case "unsupported":
+            return "I can’t do that one yet. Timers, reminders, Do Not Disturb, brightness, sleep and restart, wallpaper and Bluetooth or Wi-Fi switches aren’t built. If you want, say “search” and what to look up and I’ll find a good page."
         case "clarify":
             choices = [
                 Choice(title: "Search the web", detail: "Google, in NOCA’s own browser", summary: "Look up “\(request)” and show the best results as cards.", command: "browser search " + request),

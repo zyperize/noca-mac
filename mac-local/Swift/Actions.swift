@@ -233,6 +233,7 @@ struct ActivityPanel: View {
 @MainActor extension Session {
     func model(_ input: [String:String]) async throws -> String {
         guard !performance.highPressure else { throw ActionError("Waiting for memory pressure to fall. Try again later.") }
+        if !(await engine.running) { busy = "Loading the model… (a few seconds after it sleeps)" }
         let result = try await engine.request(input)
         performance.track(pid: await engine.pid)
         try await checkpoint()

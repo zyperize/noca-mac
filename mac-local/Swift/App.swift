@@ -26,6 +26,7 @@ actor Engine {
         writer = nil
     }
     var pid: Int32? { worker?.processIdentifier }
+    var running: Bool { worker?.isRunning == true }
 
     func request(_ input: [String:String]) throws -> [String:String] {
         if worker?.isRunning != true {
@@ -145,7 +146,12 @@ struct Message: Identifiable {
     var locked: Bool { recording || !busy.isEmpty }
 
     func send(_ prompt: String, tool: String? = nil) {
-        guard !locked, !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        guard !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        guard !locked else {
+            // Never drop a message silently: say what is happening and keep the text so it can be sent again.
+            if tool == nil && waiting == nil { respond("Still working on your last request (\(busy.isEmpty ? "recording" : busy)). Press Stop, then ask again.", speak: false) }
+            return
+        }
         if tool == "showWeb" { page = "Browser"; return }
         messages.append(Message(text: prompt, user: true))
         if tool == nil { draft = "" }
