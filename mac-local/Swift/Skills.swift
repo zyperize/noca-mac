@@ -119,10 +119,10 @@ enum Skills {
                 let e = String(decoding: err.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
                 if p.terminationStatus != 0 {
                     let detail = e.trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "\n").first.map { String($0.prefix(120)) } ?? ""
-                    if isShot { return cont.resume(throwing: Skills.needs(.screenRecording, "Switch NOCA Mac on under Screen Recording in the Settings window I just opened, then press Resume.")) }
-                    if e.contains("-1743") { return cont.resume(throwing: Skills.needs(.automation, "Switch NOCA Mac on under Automation ▸ System Events in the Settings window I just opened, then press Resume.")) }
+                    if isShot { return cont.resume(throwing: Skills.needs(.screenRecording, "Switch NOCA Mac on under Screen Recording in the Settings window I just opened, then quit and reopen NOCA Mac so macOS applies it, and ask again.")) }
+                    if e.contains("-1743") { return cont.resume(throwing: Skills.needs(.automation, "Switch NOCA Mac on under Automation ▸ System Events in the Settings window I just opened, then quit and reopen NOCA Mac so macOS applies it, and ask again.")) }
                     if e.contains("-1719") || e.contains("-25211") || e.contains("not allowed") || e.contains("assistive") || detail.isEmpty {
-                        return cont.resume(throwing: Skills.needs(.accessibility, "Switch NOCA Mac on under Accessibility in the Settings window I just opened, then press Resume."))
+                        return cont.resume(throwing: Skills.needs(.accessibility, "Switch NOCA Mac on under Accessibility in the Settings window I just opened, then quit and reopen NOCA Mac so macOS applies it, and ask again."))
                     }
                     return cont.resume(throwing: ActionError("That didn’t work: " + detail))
                 }
@@ -155,7 +155,7 @@ enum Skills {
         let body = parts.count > 1 ? parts[1] : ""
         let store = CNContactStore()
         guard (try? await store.requestAccess(for: .contacts)) == true else {
-            throw NeedsUser(.contacts, "Switch NOCA Mac on under Contacts in the Settings window I just opened, then press Resume.")
+            throw NeedsUser(.contacts, "Switch NOCA Mac on under Contacts in the Settings window I just opened, then quit and reopen NOCA Mac so macOS applies it, and ask again.")
         }
         let keys = [CNContactGivenNameKey, CNContactFamilyNameKey, CNContactNicknameKey, CNContactPhoneNumbersKey, CNContactEmailAddressesKey] as [CNKeyDescriptor]
         let q = name.lowercased()
