@@ -149,7 +149,7 @@ struct Message: Identifiable {
         if tool == "showWeb" { page = "Browser"; return }
         messages.append(Message(text: prompt, user: true))
         if tool == nil { draft = "" }
-        var input = ["text":prompt]
+        var input = ["text": tool == nil ? (Intent.chain(prompt) ?? prompt) : prompt]
         input["tool"] = tool
         run(input)
     }
@@ -361,7 +361,10 @@ struct Tools: View {
     @State var pending: String?
     var body: some View {
         Form {
-            Section("Help") { Button("Show welcome walkthrough") { NotificationCenter.default.post(name: .init("showWelcome"), object: nil) } }
+            Section("Help") {
+                Button("Show welcome walkthrough") { NotificationCenter.default.post(name: .init("showWelcome"), object: nil) }
+                Button("Replay the how-to tour") { NotificationCenter.default.post(name: .init("showTour"), object: nil) }
+            }
             Section("AI model") { ModelSettings() }
             Section("Permissions") { PermissionsPanel(); Divider(); AutoModeSetting() }
             Section("Attention") { NotificationSetting() }
@@ -410,6 +413,7 @@ struct Tools: View {
     @StateObject var session = Session()
     @Environment(\.openWindow) var openWindow
     @State var showWelcome = !UserDefaults.standard.bool(forKey: "onboarded")
+    @State var showTour = false
     var body: some Scene {
         Window("NOCA Mac", id: "main") {
             NavigationSplitView {
@@ -458,6 +462,8 @@ struct Tools: View {
                    app.processIdentifier != getpid(), app.activationPolicy == .regular { MacTools.target = app }
             }
             .onReceive(NotificationCenter.default.publisher(for: .init("showWelcome"))) { _ in showWelcome = true }
+            .onReceive(NotificationCenter.default.publisher(for: .init("showTour"))) { _ in showTour = true }
+            .sheet(isPresented: $showTour) { Tutorial(session: session, shown: $showTour) }
             .onReceive(NotificationCenter.default.publisher(for: .init("modelChanged"))) { _ in
                 Task { await session.engine.shutdown(); await session.checkModel() }
             }

@@ -8,6 +8,7 @@ enum Skill: Equatable {
     case screenshot, minimiseAll, lock
     case closeWindows(String?)      // nil = frontmost app
     case hide(String), quit(String), switchTo(String)
+    case press(String, String)      // control name, app
 
     static func parse(_ arg: String) -> Skill? {
         let w = arg.trimmingCharacters(in: .whitespaces).split(separator: " ", maxSplits: 1).map(String.init)
@@ -31,6 +32,10 @@ enum Skill: Equatable {
         case ("close", _) where rest.lowercased().hasPrefix("windows"):
             let name = rest.dropFirst(7).trimmingCharacters(in: .whitespaces)
             return name.isEmpty ? .closeWindows(nil) : app(name).map { .closeWindows($0) }
+        case ("press", _):
+            let bits = rest.components(separatedBy: " | ")
+            guard bits.count == 2, bits[0].count <= 60, !bits[0].isEmpty, let a = app(bits[1]) else { return nil }
+            return .press(bits[0], a)
         case ("hide",_): return app(rest).map { .hide($0) }
         case ("quit",_): return app(rest).map { .quit($0) }
         case ("switch",_): return app(rest).map { .switchTo($0) }
@@ -81,6 +86,12 @@ enum Skills {
             return "tell application \"\(escape(a))\" to activate\nreturn \"Switched to \(escape(a))\""
         case .lock:
             return "tell application \"System Events\" to keystroke \"q\" using {control down, command down}\nreturn \"Locked the screen\""
+        case .press(let label, let app):
+            if label.range(of: #"(?i)\b(pay|buy|purchase|send|delete|remove|erase|submit|place order|checkout|confirm order)\b"#, options: .regularExpression) != nil {
+                throw ActionError("I won’t press “\(label)” for you. Do that one yourself.")
+            }
+            let l = escape(label)
+            return "tell application \"System Events\" to tell process \"\(escape(app))\"\nrepeat with e in (entire contents of window 1)\ntry\nif (role of e) is in {\"AXButton\", \"AXCheckBox\", \"AXRadioButton\", \"AXMenuButton\", \"AXPopUpButton\"} then\nif (name of e) is \"\(l)\" or (description of e) is \"\(l)\" or (title of e) is \"\(l)\" then\nclick e\nreturn \"Pressed \(l) in \(escape(app))\"\nend if\nend if\nend try\nend repeat\nreturn \"I couldn’t find a control called \(l) in \(escape(app)).\""
         case .screenshot: return ""
         }
     }

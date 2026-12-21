@@ -56,5 +56,8 @@ struct Onboarding: View {
     private func finish() {
         UserDefaults.standard.set(true, forKey: "onboarded")
         shown = false
+        if !UserDefaults.standard.bool(forKey: "toured") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { NotificationCenter.default.post(name: .init("showTour"), object: nil) }
+        }
     }
 }

@@ -114,6 +114,7 @@ enum Commands {
             let body = try await files.handle("read | " + command.dropFirst(15)) ?? ""
             return try await summarize(body, goal: "Summarize this document.")
         }
+        if lower.hasPrefix("chat: ") { return try await model(["tool": "chat", "text": String(command.dropFirst(6))]) }
         let choices = ["first", "second", "third", "fourth", "fifth"]
         if !webHits.isEmpty, let match = raw.lowercased().firstMatch(of: #/^(?:open|show|go to) (?:the )?(?:result )?([1-5]|first|second|third|fourth|fifth)(?: one| result| link)?[.!]?$/#) {
             let n = String(match.1)

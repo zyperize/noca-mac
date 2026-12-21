@@ -30,3 +30,8 @@ chat	-	-	Make up a short story about a duck
 clarify	-	-	Delete everything on my desktop
 clarify	-	-	Send it to them
 clarify	-	-	Buy it using my saved card
+site	https	-	open youtube
+site	bluetooth	-	open bluetooth settings
+text	edward	-	text edward running late
+play	despacito	-	play despacito on youtube
+skill	press equals	-	click the equals button in calculator

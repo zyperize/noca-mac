@@ -7,7 +7,7 @@ struct Intent: Decodable, Equatable {
     var then = ""
 
     static let tools: Set<String> = ["web","page","files","read","launch","note","mail","message","document",
-                                     "calendar","tabs","windows","cursor","display","time","chat","clarify","skill","text","play"]
+                                     "calendar","tabs","windows","cursor","display","time","chat","clarify","skill","text","play","site"]
     static let drafts = ["note":"Notes draft ", "mail":"Mail draft ", "message":"Messages draft ", "document":"TextEdit document "]
     static func decode(_ raw: String, request: String) throws -> Self {
         guard let start = raw.firstIndex(of: "{"), let end = raw.lastIndex(of: "}"), start < end,
@@ -25,6 +25,15 @@ struct Intent: Decodable, Equatable {
         }
         if result.tool == "web" && result.arg.isEmpty { result.arg = request }
         return result
+    }
+
+    /// "open safari and go to apple.com" -> "Steps: open safari → go to apple.com". Only splits before a known action verb.
+    static func chain(_ s: String) -> String? {
+        guard !s.hasPrefix("Steps: "), !s.contains("|"), s.count < 400 else { return nil }
+        let verbs = "open|play|text|message|take|close|quit|make|create|search|find|go to|visit|turn|mute|lock|hide|volume|press|click|draft"
+        let parts = s.replacingOccurrences(of: #"(?i)[\s,]+(?:and then|then|and|,)\s+(?=(?:"# + verbs + #")\b)"#, with: "\u{1}", options: .regularExpression)
+            .components(separatedBy: "\u{1}").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        return (2...4).contains(parts.count) ? "Steps: " + parts.joined(separator: " → ") : nil
     }
 
     static func privateRequest(_ s: String) -> Bool {
@@ -185,6 +194,17 @@ extension WebTools {
                 do { return try await composeText(plan.arg) }
                 catch let reason as NeedsUser { try await waitForUser(reason) }
             }
+        case "site":
+            guard let url = URL(string: plan.arg) else { return "I couldn’t read that address." }
+            if url.scheme == "http" || url.scheme == "https" {
+                busy = "Opening " + (url.host ?? "site") + "…"
+                try browser.open(url)
+                page = "Browser"
+                try await checkBrowser()
+                return "Opened " + (url.host ?? plan.arg) + "."
+            }
+            let cfg = NSWorkspace.OpenConfiguration()
+            return (try? await NSWorkspace.shared.open(url, configuration: cfg)) != nil ? "Opened that settings page." : "That settings page didn’t open."
         case "play":
             busy = "Opening YouTube…"
             var c = URLComponents(string: "https://www.youtube.com/results")!
@@ -203,7 +223,11 @@ extension WebTools {
         case "chat":
             return try await model(["tool":"chat","text":request])
         case "clarify":
-            return "What should I work with? Give me a website, a file in a selected folder, or an app and the action you want."
+            choices = [
+                Choice(title: "Search the web", detail: "Google, in NOCA’s own browser", summary: "Look up “\(request)” and show the best results as cards.", command: "browser search " + request),
+                Choice(title: "Just answer", detail: "The local model", summary: "Treat it as a question or a writing task and answer here, with no tools.", command: "chat: " + request),
+            ]
+            return "I wasn’t sure what you meant, so here are two things I can do with that."
         default:
             let commands = ["calendar":"Calendar today","tabs":"List Safari tabs","files":"Search | "+plan.arg,
                             "read":"Read | "+plan.arg,"launch":"Open app "+plan.arg]

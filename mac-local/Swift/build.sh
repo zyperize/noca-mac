@@ -30,7 +30,7 @@ cat > "$app/Info.plist" <<'EOF'
 </dict></plist>
 EOF
 /usr/libexec/PlistBuddy -c "Add :NOCAProjectRoot string $PWD" "$app/Info.plist"
-swiftc -parse-as-library -O -module-cache-path "$PWD/.cache/swift" mac-local/Swift/{App,Actions,Apps,Browser,Files,Flights,Performance,Safari,Handoff,Router,Skills,Onboarding,ModelSettings,Permissions}.swift -o "$app/MacOS/NOCA"
+swiftc -parse-as-library -O -module-cache-path "$PWD/.cache/swift" mac-local/Swift/{App,Actions,Apps,Browser,Files,Flights,Performance,Safari,Handoff,Router,Skills,Onboarding,ModelSettings,Permissions,Tutorial}.swift -o "$app/MacOS/NOCA"
 swift -module-cache-path "$PWD/.cache/swift" mac-local/Swift/Icon.swift
 iconutil -c icns .cache/NOCA.iconset -o "$app/Resources/AppIcon.icns"
 # Set NOCA_SIGN to a signing identity so macOS permissions survive rebuilds; ad-hoc (-) resets them every build.

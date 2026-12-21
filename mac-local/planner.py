@@ -33,7 +33,7 @@ move it over there => clarify"""
 TARGETS = {'note':'notes?', 'document':'textedit|document', 'mail':'e-?mail', 'message':'messages?', 'save':'save|export'}
 DRAFT = {'note':'note', 'mail':'e-?mail', 'message':'message|text', 'document':'document'}
 NO_ARG = {'chat','clarify','time','display','cursor','windows','tabs','calendar','page'}
-TOOLS = NO_ARG | set(DRAFT) | {'files','read','launch','web','skill','text','play'}
+TOOLS = NO_ARG | set(DRAFT) | {'files','read','launch','web','skill','text','play','site'}
 BLOCK = re.compile(r"^(?:(?:please|can you|can u|could you|would you)\s+)*(?:delete|erase|empty|wipe|purchase|buy|pay|send|submit|publish|transfer|install|uninstall|remove)\b", re.I)
 
 
@@ -75,6 +75,9 @@ def skill_arg(q):
         return 'dark toggle' if re.search(r'\b(?:toggle|switch|flip)\b', low) else 'dark on'
     if re.search(r'\b(?:screenshot|screen shot|screen capture|capture (?:my |the )?screen)\b', low) and re.match(r'(?:take|grab|capture|snap|make|screenshot|screen)', low):
         return 'screenshot'
+    m = re.fullmatch(r'(?:click|press|tap|hit)(?: on)?(?: the)? (.+?)(?: button)? (?:in|on|of) (?:the )?' + APP + r'(?: app)?', q, re.I)
+    if m and not re.search(r'\b(?:and|then)\b', m.group(1) + ' ' + m.group(2)):
+        return 'press ' + m.group(1).strip() + ' | ' + m.group(2).strip()
     m = re.fullmatch(r'(?:close|shut)(?: all| every)?(?: of)?(?: my| the)? windows(?: (?:of|in|for|from) (?:the )?' + APP + r')?(?: app)?', q, re.I)
     if m:
         return 'close windows' + (' ' + m.group(1).strip() if m.group(1) else '')
@@ -116,11 +119,43 @@ def play_arg(q):
     return re.sub(r'\s+(?:on|in|from)\s+(?:yt|youtube)$', '', m.group(1) or m.group(2), flags=re.I).strip()
 
 
+SITES = {'youtube': 'https://www.youtube.com', 'google': 'https://www.google.com', 'gmail': 'https://mail.google.com',
+         'github': 'https://github.com', 'reddit': 'https://www.reddit.com', 'amazon': 'https://www.amazon.com',
+         'wikipedia': 'https://www.wikipedia.org', 'netflix': 'https://www.netflix.com', 'linkedin': 'https://www.linkedin.com',
+         'twitter': 'https://x.com', 'apple': 'https://www.apple.com', 'google maps': 'https://www.google.com/maps'}
+PANE = 'x-apple.systempreferences:com.apple.'
+SETTINGS = {'wi-?fi': 'wifi-settings-extension', 'bluetooth': 'BluetoothSettings', 'battery': 'Battery-Settings.extension',
+            'displays?|screen': 'Displays-Settings.extension', 'sound': 'Sound-Settings.extension',
+            'notifications?': 'Notifications-Settings.extension', 'privacy|security': 'settings.PrivacySecurity.extension',
+            'keyboard': 'Keyboard-Settings.extension', 'trackpad': 'Trackpad-Settings.extension',
+            'network': 'Network-Settings.extension', 'wallpaper': 'Wallpaper-Settings.extension',
+            'storage': 'settings.Storage', 'general': 'systempreferences.GeneralSettings'}
+
+
+def site_arg(q):
+    """URL for 'open youtube', 'go to apple.com', 'open wifi settings'; '' otherwise."""
+    t = re.sub(FILLER, '', q.strip(' .?!'), flags=re.I)
+    m = re.fullmatch(r'(?:open|go to|visit|pull up|take me to|bring up|show)\s+(?:the |my )?(.+?)(?:\s+(?:website|site|page))?', t, re.I)
+    if not m:
+        return ''
+    name = m.group(1).strip().lower()
+    for pat, pane in SETTINGS.items():
+        if re.fullmatch(r'(?:' + pat + r')(?: (?:settings|preferences))?', name):
+            return PANE + pane
+    if re.fullmatch(r'(?:' + '|'.join(map(re.escape, SITES)) + r')(?:\.com)?', name) and not re.search(r'\bapp\b', t, re.I):
+        return SITES[name.removesuffix('.com')]
+    if re.fullmatch(r'(?:https?://)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|org|net|io|dev|co|app|ai|edu|gov|info)(?:/\S*)?', name):
+        return name if name.startswith('http') else 'https://' + name
+    return ''
+
+
 def tool_for(q):
     if skill_arg(q):
         return 'skill'
     if play_arg(q):
         return 'play'
+    if site_arg(q):
+        return 'site'
     if TEXT.match(re.sub(FILLER, '', q.strip(' .?!'), flags=re.I)) and text_arg(q):
         return 'text'
     low = q.lower().strip(" .?!")
@@ -163,6 +198,8 @@ def argument(tool, q):
         return text_arg(q)
     if tool == 'play':
         return play_arg(q)
+    if tool == 'site':
+        return site_arg(q)
     if tool == 'web':
         # small model cleans typos/filler into a real search query; fall back to the raw text
         clean = assistant.generate("Rewrite the request as a short web search query. Fix typos. Keep every place, date and constraint. Output only the query.",q,32).strip(' ."\n')
@@ -198,4 +235,4 @@ def plan(request):
     arg = argument(tool,prompt)
     if tool in ('files','launch','read') and (not arg or arg.lower() not in prompt.lower()):
         tool,arg = 'clarify',''
-    return json.dumps(dict(tool=tool,arg=arg,then=follow if tool != follow and tool not in ('chat','clarify','skill','text','play') else ''))
+    return json.dumps(dict(tool=tool,arg=arg,then=follow if tool != follow and tool not in ('chat','clarify','skill','text','play','site') else ''))

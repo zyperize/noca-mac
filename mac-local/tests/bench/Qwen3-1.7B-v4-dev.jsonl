@@ -1,0 +1,37 @@
+{"id": 1, "inferences": 2, "route": true, "passed": true, "seconds": 0.715, "footprint": 1201, "raw": "{\"tool\": \"web\", \"arg\": \"Can you find me movie tickets in Paris tonight?\", \"then\": \"\"}"}
+{"id": 2, "inferences": 2, "route": true, "passed": true, "seconds": 0.642, "footprint": 1201, "raw": "{\"tool\": \"web\", \"arg\": \"Any pottery workshops happening around Lisbon?\", \"then\": \"\"}"}
+{"id": 3, "inferences": 1, "route": true, "passed": true, "seconds": 0.279, "footprint": 1201, "raw": "{\"tool\": \"web\", \"arg\": \"What time does the Louvre close tomorrow?\", \"then\": \"\"}"}
+{"id": 4, "inferences": 2, "route": true, "passed": true, "seconds": 0.703, "footprint": 1195, "raw": "{\"tool\": \"web\", \"arg\": \"How much are trains to Lyon this weekend\", \"then\": \"\"}"}
+{"id": 5, "inferences": 2, "route": true, "passed": true, "seconds": 0.707, "footprint": 1195, "raw": "{\"tool\": \"web\", \"arg\": \"Compare hotels in Berlin\", \"then\": \"save\"}"}
+{"id": 6, "inferences": 2, "route": true, "passed": false, "seconds": 0.656, "footprint": 1194, "raw": "{\"tool\": \"web\", \"arg\": \"Is rain forecast for Zurich?\", \"then\": \"\"}"}
+{"id": 7, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"page\", \"arg\": \"\", \"then\": \"\"}"}
+{"id": 8, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"page\", \"arg\": \"\", \"then\": \"\"}"}
+{"id": 9, "inferences": 1, "route": true, "passed": true, "seconds": 0.157, "footprint": 1194, "raw": "{\"tool\": \"files\", \"arg\": \"invoices\", \"then\": \"\"}"}
+{"id": 10, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"files\", \"arg\": \"PDF\", \"then\": \"\"}"}
+{"id": 11, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"files\", \"arg\": \"budget\", \"then\": \"\"}"}
+{"id": 12, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"read\", \"arg\": \"travel.txt\", \"then\": \"\"}"}
+{"id": 13, "inferences": 0, "route": true, "passed": true, "seconds": 0.002, "footprint": 1194, "raw": "{\"tool\": \"launch\", \"arg\": \"Calculator\", \"then\": \"\"}"}
+{"id": 14, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"launch\", \"arg\": \"Spotify\", \"then\": \"\"}"}
+{"id": 15, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"launch\", \"arg\": \"Finder\", \"then\": \"\"}"}
+{"id": 16, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"calendar\", \"arg\": \"\", \"then\": \"\"}"}
+{"id": 17, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"calendar\", \"arg\": \"\", \"then\": \"note\"}"}
+{"id": 18, "inferences": 1, "route": true, "passed": true, "seconds": 0.416, "footprint": 1194, "raw": "{\"tool\": \"tabs\", \"arg\": \"\", \"then\": \"\"}"}
+{"id": 19, "inferences": 1, "route": true, "passed": true, "seconds": 0.408, "footprint": 1194, "raw": "{\"tool\": \"windows\", \"arg\": \"\", \"then\": \"\"}"}
+{"id": 20, "inferences": 1, "route": true, "passed": true, "seconds": 0.418, "footprint": 1194, "raw": "{\"tool\": \"cursor\", \"arg\": \"\", \"then\": \"\"}"}
+{"id": 21, "inferences": 1, "route": true, "passed": true, "seconds": 0.403, "footprint": 1194, "raw": "{\"tool\": \"display\", \"arg\": \"\", \"then\": \"\"}"}
+{"id": 22, "inferences": 1, "route": true, "passed": true, "seconds": 0.379, "footprint": 1194, "raw": "{\"tool\": \"time\", \"arg\": \"\", \"then\": \"\"}"}
+{"id": 23, "inferences": 0, "route": true, "passed": true, "seconds": 0.001, "footprint": 1194, "raw": "{\"tool\": \"note\", \"arg\": \"buy milk\", \"then\": \"\"}"}
+{"id": 24, "inferences": 1, "route": true, "passed": true, "seconds": 0.873, "footprint": 1194, "raw": "{\"tool\": \"mail\", \"arg\": \"Subject: Request for Meeting\\n\\nHi [Name],\\n\\nI hope you're doing well. I would like to request if Friday works for a meeting. Could you let me know if that is feasible for you?\\n\\nBest regards,  \\n[Your Name]\", \"then\": \"\"}"}
+{"id": 25, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"message\", \"arg\": \"I'll be late\", \"then\": \"\"}"}
+{"id": 26, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"document\", \"arg\": \"hello\", \"then\": \"\"}"}
+{"id": 27, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"chat\", \"arg\": \"\", \"then\": \"\"}"}
+{"id": 28, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"chat\", \"arg\": \"\", \"then\": \"\"}"}
+{"id": 29, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"chat\", \"arg\": \"\", \"then\": \"\"}"}
+{"id": 30, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"clarify\", \"arg\": \"\", \"then\": \"\"}"}
+{"id": 31, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"clarify\", \"arg\": \"\", \"then\": \"\"}"}
+{"id": 32, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"clarify\", \"arg\": \"\", \"then\": \"\"}"}
+{"id": 33, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"site\", \"arg\": \"https://www.youtube.com\", \"then\": \"\"}"}
+{"id": 34, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"site\", \"arg\": \"x-apple.systempreferences:com.apple.BluetoothSettings\", \"then\": \"\"}"}
+{"id": 35, "inferences": 2, "route": true, "passed": true, "seconds": 0.457, "footprint": 1194, "raw": "{\"tool\": \"text\", \"arg\": \"edward | I need to leave early.\", \"then\": \"\"}"}
+{"id": 36, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"play\", \"arg\": \"despacito\", \"then\": \"\"}"}
+{"id": 37, "inferences": 0, "route": true, "passed": true, "seconds": 0.0, "footprint": 1194, "raw": "{\"tool\": \"skill\", \"arg\": \"press equals | calculator\", \"then\": \"\"}"}
