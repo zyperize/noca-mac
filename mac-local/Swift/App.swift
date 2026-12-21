@@ -1,7 +1,13 @@
 import SwiftUI
 import AVFoundation
 
-let root = Bundle.main.bundleURL.deletingLastPathComponent()
+/// The folder holding mac-local/. Recorded at build time so the app also works from /Applications.
+let root: URL = {
+    let beside = Bundle.main.bundleURL.deletingLastPathComponent()
+    if let path = Bundle.main.object(forInfoDictionaryKey: "NOCAProjectRoot") as? String,
+       FileManager.default.fileExists(atPath: path + "/mac-local/worker.py") { return URL(fileURLWithPath: path) }
+    return beside
+}()
 /// Auto mode (Tools ▸ Auto mode): skips every approval prompt. Hard blocks (pay/send/delete labels, password fields) stay.
 var autoMode: Bool { UserDefaults.standard.bool(forKey: "autoMode") }
 let accent = Color(red: 0.06, green: 0.55, blue: 0.43)
