@@ -7,7 +7,7 @@ import SwiftUI
 /// so approvals, hard blocks and Auto mode behave exactly as they do when you type.
 @MainActor final class RemoteServer {
     static let shared = RemoteServer()
-    static let port: NWEndpoint.Port = 47821
+    private var port: UInt16 = 0
     static var enabled: Bool { UserDefaults.standard.bool(forKey: "remoteEnabled") }
     static let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("NOCA Mac")
     static var file: URL { dir.appendingPathComponent("remote.json") }
@@ -18,19 +18,35 @@ import SwiftUI
     /// Starts or stops the listener to match the setting. Safe to call repeatedly.
     func apply(_ session: Session) {
         listener?.cancel(); listener = nil
-        guard Self.enabled else { try? FileManager.default.removeItem(at: Self.file); return }
+        try? FileManager.default.removeItem(at: Self.file)
+        guard Self.enabled else { return }
         token = Self.makeToken()
         do {
-            try FileManager.default.createDirectory(at: Self.dir, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
-            let json = try JSONSerialization.data(withJSONObject: ["port": Int(Self.port.rawValue), "token": token])
-            try json.write(to: Self.file, options: .atomic)
-            try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: Self.file.path)
             let params = NWParameters.tcp
-            params.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: Self.port)
+            params.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: .any)
             let l = try NWListener(using: params)
             l.newConnectionHandler = { [weak self] c in Task { @MainActor in self?.serve(c, session) } }
-            l.start(queue: .main)
+            // Publish the port and token only once the listener really owns the port, so a squatter on a fixed port can never collect them.
+            l.stateUpdateHandler = { [weak self, weak l] state in
+                Task { @MainActor in
+                    guard let self, let l, self.listener === l else { return }
+                    switch state {
+                    case .ready:
+                        guard let port = l.port?.rawValue else { return }
+                        self.port = port
+                        try? FileManager.default.createDirectory(at: Self.dir, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+                        if let json = try? JSONSerialization.data(withJSONObject: ["port": Int(port), "token": self.token]),
+                           (try? json.write(to: Self.file, options: .atomic)) != nil {
+                            try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: Self.file.path)
+                        }
+                    case .failed, .cancelled:
+                        try? FileManager.default.removeItem(at: Self.file)
+                    default: break
+                    }
+                }
+            }
             listener = l
+            l.start(queue: .main)
         } catch { listener = nil }
     }
 
@@ -78,7 +94,7 @@ import SwiftUI
 
     private func handle(_ r: Req, _ s: Session) async -> (Int, [String: Any]) {
         let host = r.headers["host"] ?? ""
-        guard ["127.0.0.1:\(Self.port.rawValue)", "localhost:\(Self.port.rawValue)"].contains(host), r.headers["origin"] == nil else {
+        guard ["127.0.0.1:\(port)", "localhost:\(port)"].contains(host), r.headers["origin"] == nil else {
             return (403, ["error": "forbidden"])
         }
         guard !token.isEmpty, r.headers["authorization"] == "Bearer " + token else { return (401, ["error": "bad token"]) }

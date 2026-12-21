@@ -37,7 +37,7 @@ python3 mac-local/noca_remote.py "open youtube"        # one request, prints the
 python3 mac-local/noca_remote.py --mcp                  # MCP stdio server (tool: noca_run) for Claude, Codex, Cursor
 ```
 
-The API listens on `127.0.0.1` only, needs a private token stored in your user Library folder (mode 600), rejects browser origins, and runs requests through the same assistant as typing, so approvals and hard blocks still apply. It is not exposed to the internet; hosted assistants such as ChatGPT cannot reach it without a tunnel you set up yourself.
+The API listens on `127.0.0.1` on a random port (published, with the token, only once it is listening), needs a private token stored in your user Library folder (mode 600), rejects browser origins, and runs requests through the same assistant as typing, so approvals and hard blocks still apply. It is not exposed to the internet; hosted assistants such as ChatGPT cannot reach it without a tunnel you set up yourself.
 
 When a control has no accessibility label (Calculator keys), NOCA reads the window with on-device Vision OCR and presses the matching element.
 

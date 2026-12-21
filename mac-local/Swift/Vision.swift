@@ -64,14 +64,24 @@ enum Ocr {
         var hit: AXUIElement?
         AXUIElementCopyElementAtPosition(AXUIElementCreateApplication(win.pid), Float(pt.x), Float(pt.y), &hit)
         var el = hit, pressed = false
-        for _ in 0..<4 {
+        func text(_ e: AXUIElement, _ attr: String) -> String {
+            var v: CFTypeRef?
+            return AXUIElementCopyAttributeValue(e, attr as CFString, &v) == .success ? (v as? String ?? "") : ""
+        }
+        for _ in 0..<3 {
             guard let e = el else { break }
             var owner: pid_t = 0
             AXUIElementGetPid(e, &owner)
             guard owner == win.pid else { break }
-            let r = AXUIElementPerformAction(e, kAXPressAction as CFString)
-            // SwiftUI apps often report cannotComplete although the press went through.
-            if r == .success || r == .cannotComplete { pressed = true; break }
+            // Only press real buttons, and apply the block list to the element's own labels, not just the text we searched for.
+            if ["AXButton", "AXCheckBox", "AXRadioButton", "AXMenuButton", "AXPopUpButton"].contains(text(e, kAXRoleAttribute)) {
+                let own = [kAXTitleAttribute, kAXDescriptionAttribute, kAXHelpAttribute, kAXIdentifierAttribute].map { text(e, $0) }.joined(separator: " ")
+                if own.range(of: Skills.blocked, options: .regularExpression) != nil { return "I won’t press that one for you. Do it yourself." }
+                let r = AXUIElementPerformAction(e, kAXPressAction as CFString)
+                // SwiftUI apps often report cannotComplete although the press went through.
+                if r == .success || r == .cannotComplete { pressed = true }
+                break
+            }
             var parent: CFTypeRef?
             el = AXUIElementCopyAttributeValue(e, kAXParentAttribute as CFString, &parent) == .success ? (parent as! AXUIElement?) : nil
         }

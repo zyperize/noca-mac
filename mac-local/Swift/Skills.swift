@@ -87,7 +87,7 @@ enum Skills {
         case .lock:
             return "tell application \"System Events\" to keystroke \"q\" using {control down, command down}\nreturn \"Locked the screen\""
         case .press(let label, let app):
-            if label.range(of: #"(?i)\b(pay|buy|purchase|send|delete|remove|erase|submit|place order|checkout|confirm order)\b"#, options: .regularExpression) != nil {
+            if label.range(of: Skills.blocked, options: .regularExpression) != nil {
                 throw ActionError("I won’t press “\(label)” for you. Do that one yourself.")
             }
             let l = escape(label)
@@ -97,6 +97,9 @@ enum Skills {
     }
 
     /// Registers NOCA Mac in the right Privacy list (shows the system prompt) so the user only has to flip the switch.
+    /// Labels NOCA never presses for you, whichever way it finds the control.
+    static let blocked = #"(?i)\b(pay|buy|purchase|send|delete|remove|erase|submit|place order|checkout|confirm order)\b"#
+
     static func needs(_ t: NeedsUser.Target, _ why: String) -> NeedsUser {
         DispatchQueue.main.async {
             if t == .screenRecording { _ = CGRequestScreenCaptureAccess() }
