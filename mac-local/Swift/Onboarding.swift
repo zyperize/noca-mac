@@ -7,22 +7,12 @@ struct Onboarding: View {
     @Binding var shown: Bool
     @State private var step = 0
 
-    private struct Step { let icon: String; let title: String; let body: String; let button: String?; let url: String? }
+    private struct Step { let icon: String; let title: String; let body: String; let button: String?; let url: String?; var panel = false }
     private let steps: [Step] = [
         Step(icon: "sparkles", title: "Welcome to NOCA Mac",
              body: "A voice-controlled assistant. The AI model and dictation run on this Mac, with no accounts or telemetry. Web searches and page visits go to the sites you use, like any browser. Anything that spends money, sends a message, deletes or logs in always asks you first.", button: nil, url: nil),
-        Step(icon: "mic.fill", title: "Microphone (for dictation)",
-             body: "Press ⌘D to dictate. macOS will ask for microphone access the first time. If you said no, turn NOCA Mac back on here.", button: "Open Microphone settings",
-             url: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone"),
-        Step(icon: "gearshape.2.fill", title: "Control apps (Automation)",
-             body: "To open apps, make notes and drive Safari, macOS asks once per app. Click Allow when prompted. To change it later, switch NOCA Mac on under each app here.", button: "Open Automation settings",
-             url: "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation"),
-        Step(icon: "hand.tap.fill", title: "Accessibility (click, close, minimise)",
-             body: "To close or minimise windows and press buttons in other apps, switch NOCA Mac on here. Without it those requests stop with a message that points back to this page.", button: "Open Accessibility settings",
-             url: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"),
-        Step(icon: "camera.viewfinder", title: "Screen Recording (screenshots)",
-             body: "To save screenshots for you, macOS needs Screen Recording switched on for NOCA Mac. Nothing is recorded or sent anywhere; this only lets “take a screenshot” work.", button: "Open Screen Recording settings",
-             url: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"),
+        Step(icon: "lock.shield.fill", title: "Turn on permissions",
+             body: "Press Turn on for each one. macOS shows its prompt, or opens the right Settings page where you flip NOCA Mac on. You can skip any and come back later under Tools ▸ Permissions.", button: nil, url: nil, panel: true),
         Step(icon: "safari", title: "Safari (optional)",
              body: "To let NOCA read Safari pages: Safari ▸ Settings ▸ Advanced ▸ tick “Show features for web developers”, then Develop ▸ “Allow JavaScript from Apple Events”. Skip this to keep using the built-in browser.", button: "Open Safari",
              url: "file:///Applications/Safari.app"),
@@ -39,6 +29,7 @@ struct Onboarding: View {
             Image(systemName: s.icon).font(.system(size: 40)).foregroundStyle(accent)
             Text(s.title).font(.title2.bold())
             Text(s.body).multilineTextAlignment(.center).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            if s.panel { PermissionsPanel().padding(.top, 4) }
             if let label = s.button {
                 Button(label) {
                     if let address = s.url, let url = URL(string: address) { NSWorkspace.shared.open(url) }
@@ -59,7 +50,7 @@ struct Onboarding: View {
                     .keyboardShortcut(.defaultAction)
             }
         }
-        .padding(28).frame(width: 480, height: 400)
+        .padding(28).frame(width: 560, height: s.panel ? 640 : 400)
     }
 
     private func finish() {

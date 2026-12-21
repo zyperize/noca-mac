@@ -361,7 +361,7 @@ struct Tools: View {
         Form {
             Section("Help") { Button("Show welcome walkthrough") { NotificationCenter.default.post(name: .init("showWelcome"), object: nil) } }
             Section("AI model") { ModelSettings() }
-            Section("Permissions") { AutoModeSetting() }
+            Section("Permissions") { PermissionsPanel(); Divider(); AutoModeSetting() }
             Section("Attention") { NotificationSetting() }
             Section("NOCA command line") {
                 row("Interactive console", "terminal", "tui")
