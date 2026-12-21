@@ -32,7 +32,10 @@ import Foundation
         precondition(volumeScript.contains("output volume 30"))
         precondition((try? Skills.script(.closeWindows(nil), front: nil)) == nil)
         var trip = FlightRequest.parse("Find me flights from London to Amsterdam")!
-        precondition(trip.from == "London" && trip.to == "Amsterdam" && !trip.ready)
+        precondition(trip.from == "London" && trip.to == "Amsterdam" && trip.ready && !trip.assumed.isEmpty)
+        let wish = FlightRequest.parse("find cheap flights from spain to thailand or vietnam anytime this year")!
+        precondition(wish.from == "Spain" && wish.to.lowercased() == "thailand or vietnam", wish.from + "|" + wish.to)
+        precondition(FlightRequest.hub("Thailand") == "Bangkok" && FlightRequest.hub("spain") == "Madrid" && FlightRequest.hub("LIS") == "LIS")
         precondition(!trip.safari)
         precondition(Commands.normalize("Open example.com") == "browser open example.com")
         precondition(Commands.normalize("Open example.com in Safari") == "safari open example.com")
@@ -88,6 +91,12 @@ import Foundation
         }
         files.revoke(book)
         precondition(files.results.isEmpty)
+        let hits = [
+            WebHit(title: "Cheap flights to Hanoi - SpamDeals", url: URL(string: "https://cheapflights-deals.example.com/x")!, snippet: "Book now"),
+            WebHit(title: "Hanoi flights", url: URL(string: "https://www.kayak.com/flights/hanoi")!, snippet: "Compare flights to Hanoi"),
+            WebHit(title: "Flights", url: URL(string: "https://x.example.com/?gclid=abc")!, snippet: "flights hanoi"),
+        ]
+        precondition(Rank.best(hits, "cheap flights to hanoi") == 1, "Ranking should pick the reputable, relevant, non-ad result")
         print("Flight parsing, browser guardrails, file search, preview and revocation passed.")
     }
 }

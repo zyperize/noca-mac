@@ -60,6 +60,45 @@ struct WebHit: Identifiable {
     var id: String { url.absoluteString }
 }
 
+
+/// Picks the one result worth opening: reputable, likely to hold the answer, never an ad.
+enum Rank {
+    static let strong: Set<String> = ["wikipedia.org", "britannica.com", "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "nytimes.com", "theguardian.com", "npr.org", "nasa.gov", "who.int", "mayoclinic.org", "clevelandclinic.org", "nih.gov", "cdc.gov", "developer.apple.com", "support.apple.com", "developer.mozilla.org", "docs.python.org", "learn.microsoft.com", "github.com", "stackoverflow.com", "imdb.com", "rottentomatoes.com", "timeanddate.com", "weather.com", "accuweather.com", "nerdwallet.com", "consumerreports.org", "rtings.com", "lonelyplanet.com", "tripadvisor.com", "skyscanner.net", "skyscanner.com", "kayak.com", "booking.com", "expedia.com", "arstechnica.com", "theverge.com", "wired.com", "investopedia.com", "healthline.com"]
+    static let weak: Set<String> = ["pinterest.com", "quora.com", "facebook.com", "instagram.com", "tiktok.com", "twitter.com", "x.com", "reddit.com", "ehow.com", "answers.com", "medium.com", "linkedin.com", "youtube.com"]
+    static let stop: Set<String> = ["the", "and", "for", "with", "what", "whats", "how", "who", "where", "when", "are", "from", "that", "this", "about", "best", "can", "does", "you", "your", "near", "find", "search", "look", "google"]
+
+    static func host(_ url: URL) -> String {
+        let h = (url.host ?? "").lowercased()
+        return h.hasPrefix("www.") ? String(h.dropFirst(4)) : h
+    }
+    static func matches(_ host: String, _ set: Set<String>) -> Bool { set.contains { host == $0 || host.hasSuffix("." + $0) } }
+
+    static func score(_ hit: WebHit, _ query: String, index: Int) -> Double {
+        let h = host(hit.url), q = query.lowercased()
+        var s = Double(8 - index) * 0.5
+        if matches(h, strong) { s += 6 }
+        if matches(h, weak) { s -= 5 }
+        if h.hasSuffix(".gov") || h.hasSuffix(".edu") || h.contains(".gov.") || h.contains(".edu.") { s += 5 }
+        else if h.hasSuffix(".org") { s += 1 }
+        if h.contains("coupon") || h.contains("deal") || h.contains("promo") { s -= 3 }
+        // Does the page look like it holds the answer?
+        let words = q.split { !$0.isLetter && !$0.isNumber }.map(String.init).filter { $0.count > 2 && !stop.contains($0) }
+        let text = (hit.title + " " + hit.snippet + " " + h).lowercased()
+        if !words.isEmpty { s += 6 * Double(words.filter { text.contains($0) }.count) / Double(words.count) }
+        if q.contains("flight") && matches(h, ["kayak.com", "skyscanner.net", "skyscanner.com", "expedia.com", "google.com"]) { s += 3 }
+        if q.contains("hotel") && matches(h, ["booking.com", "tripadvisor.com", "expedia.com", "kayak.com"]) { s += 3 }
+        if q.range(of: #"\b(error|api|docs?|install|fix|how to|code|swift|python|javascript)\b"#, options: .regularExpression) != nil && matches(h, ["stackoverflow.com", "github.com", "developer.apple.com", "developer.mozilla.org", "docs.python.org", "learn.microsoft.com"]) { s += 3 }
+        if q.contains("youtube") || q.contains("video") || q.contains("trailer") { if h.contains("youtube.com") { s += 6 } }
+        if q.range(of: #"\b(reddit|forum|opinions?|reviews?)\b"#, options: .regularExpression) != nil && matches(h, ["reddit.com"]) { s += 6 }
+        if hit.url.absoluteString.range(of: #"[?&](gclid|msclkid|gad_source|utm_source=ad)"#, options: .regularExpression) != nil { s -= 20 }
+        return s
+    }
+
+    static func best(_ hits: [WebHit], _ query: String) -> Int? {
+        hits.indices.filter { !host(hits[$0].url).contains("google.") }.max { score(hits[$0], query, index: $0) < score(hits[$1], query, index: $1) }
+    }
+}
+
 extension WebTools {
     func searchHits() async throws -> [WebHit] {
         let values = try await evaluate("""
@@ -67,6 +106,8 @@ extension WebTools {
             for (const a of document.querySelectorAll('a[href]')) {
               let u = new URL(a.href);
               const redirect = u.hostname==='www.google.com' && u.pathname==='/url';
+              if (a.closest('.result--ad')) continue;
+              if (u.hostname.endsWith('duckduckgo.com') && u.pathname.startsWith('/l/')) { const t=u.searchParams.get('uddg'); if(t) { try { u=new URL(t); } catch { continue; } } }
               const h = a.querySelector('h3') || a.closest('h3') || (a.matches('[data-testid="result-title-a"],.result__a') ? a : null);
               if ((!h && !redirect) || !a.getClientRects().length) continue;
               const clean = s => (s || '').trim().replace(/\\s+/g,' ');
@@ -75,6 +116,10 @@ extension WebTools {
                 const target=u.searchParams.get('url') || u.searchParams.get('q');
                 if(target?.startsWith('https://')) { try { u=new URL(target); } catch { continue; } }
               }
+              if (a.closest('#tads,#tadsb,#bottomads,[data-text-ad],[data-ad-slot],[aria-label="Ads"]')) continue;
+              const card = a.closest('[data-hveid], .g, [data-text-ad]') || a.parentElement;
+              if (card && /^\\s*(sponsored|ad)\\b/i.test(card.innerText || '')) continue;
+              if (/\\/aclk|googleadservices|doubleclick|[?&](gclid|msclkid|gad_source)=/i.test(a.href + u.href)) continue;
               if (u.hostname==='maps.google.com' || /^(❯|›|more results|view all)/i.test(title)) continue;
               if (!title || u.protocol !== 'https:' || (!redirect && u.hostname === location.hostname)) continue;
               let snippet = '';
@@ -89,7 +134,7 @@ extension WebTools {
               const domain = clean(a.innerText).slice(title.length).trim().split(' ')[0];
               const source = /^[a-z0-9.-]+[.][a-z]+$/i.test(domain) ? domain : '';
               hits.push({title:source ? title+' · '+source : title,url:u.href,snippet:clean(snippet).slice(0,230)});
-              if(hits.length>=16) break;
+              if(hits.length>=20) break;
             }
             return hits;
             """)
@@ -98,7 +143,7 @@ extension WebTools {
             guard let raw = row["url"], let url = URL(string: raw), Self.allowed(url), url.scheme == "https",
                   raw.count < 4096, seen.insert(raw).inserted, let title = row["title"] else { return nil }
             return WebHit(title: title, url: url, snippet: row["snippet"] ?? "")
-        }.prefix(5).map { $0 }
+        }.prefix(8).map { $0 }
     }
 }
 
@@ -118,38 +163,41 @@ extension WebTools {
     func lookup(_ query: String, inferred: Bool) async throws -> String {
         guard !query.isEmpty else { throw ActionError("What should I search for?") }
         if inferred || Intent.privateRequest(query) || query.count > 240 {
-            guard approvePlan("Search Google in the built-in browser?", query) else { return "Cancelled." }
+            guard approvePlan("Search the web in the built-in browser?", query) else { return "Cancelled." }
         }
         currentTrip = nil
         webHits = []
         if useSafari { return try await lookupInSafari(query) }
         busy = "Searching the web…"
-        var c = URLComponents(string: "https://www.google.com/search")!
-        c.queryItems = [URLQueryItem(name:"q",value:query),URLQueryItem(name:"hl",value:"en")]
-        c.percentEncodedQuery = c.percentEncodedQuery?.replacingOccurrences(of:"+",with:"%2B")
-        try browser.open(c.url!)
-        page = "Browser"
-        try await checkBrowser()
-        for attempt in 0..<6 {
-            try await checkpoint()
-            guard let address = browser.webView.url, address.host == "www.google.com", address.path == "/search",
-                  let sent = URLComponents(url:address, resolvingAgainstBaseURL:false)?.queryItems?.first(where: { $0.name == "q" })?.value,
-                  sent == query || sent.replacingOccurrences(of:"+",with:" ") == query else {
-                return "The page changed. Review it in Browser before continuing."
-            }
-            let hits = try await browser.searchHits()
-            if !hits.isEmpty {
-                webHits = hits
-                choices = hits.enumerated().filter { $0.element.url.host != "support.google.com" && $0.element.title.lowercased() != "learn more" }.prefix(5).map { i, h in
-                    Choice(title: h.title, detail: (h.url.host ?? "").contains("google.") ? "" : (h.url.host ?? ""), summary: h.snippet.isEmpty ? "No preview from the search. Open it to see the page." : h.snippet, command: "Open result \(i+1)")
+        // DuckDuckGo first: its links name the real site (Google now hides it behind opaque redirects) and mark ads. Google is the fallback.
+        for duck in [true, false] {
+            var c = URLComponents(string: duck ? "https://html.duckduckgo.com/html/" : "https://www.google.com/search")!
+            c.queryItems = duck ? [URLQueryItem(name: "q", value: query)] : [URLQueryItem(name:"q",value:query), URLQueryItem(name:"hl",value:"en")]
+            c.percentEncodedQuery = c.percentEncodedQuery?.replacingOccurrences(of:"+",with:"%2B")
+            try browser.open(c.url!)
+            page = "Browser"
+            try await checkBrowser()
+            for attempt in 0..<6 {
+                try await checkpoint()
+                guard let address = browser.webView.url else { break }
+                if duck { guard address.host?.hasSuffix("duckduckgo.com") == true else { break } }
+                else {
+                    guard address.host == "www.google.com", address.path == "/search",
+                          let sent = URLComponents(url:address, resolvingAgainstBaseURL:false)?.queryItems?.first(where: { $0.name == "q" })?.value,
+                          sent == query || sent.replacingOccurrences(of:"+",with:" ") == query else {
+                        return "The page changed. Review it in Browser before continuing."
+                    }
                 }
-                page = "Assistant"
-                let lines = hits.enumerated().map { index, hit in
-                    "\(index+1). \(hit.title)" + (hit.url.host == "www.google.com" ? "" : " · " + (hit.url.host ?? "")) + (hit.snippet.isEmpty ? "" : "\n" + hit.snippet)
+                let hits = (try await browser.searchHits()).filter { duck ? !Rank.host($0.url).hasSuffix("duckduckgo.com") : true }
+                if !hits.isEmpty {
+                    webHits = hits
+                    guard let pick = duck ? Rank.best(hits, query) : 0 else { page = "Browser"; return "I couldn’t find a trustworthy result. Review the search in Browser." }
+                    let others = duck ? hits.enumerated().filter { $0.offset != pick }.prefix(3).map { "\($0.offset + 1). " + Rank.host($0.element.url) } : []
+                    let opened = try await openHit(pick)
+                    return opened + (duck ? " I picked " + Rank.host(hits[pick].url) + " as the most reputable result likely to answer “" + query + "”; ads are skipped." : " It was the top non-ad Google result for “" + query + "”.") + (others.isEmpty ? "" : " Say “open result N” for another: " + others.joined(separator: ", ") + ".")
                 }
-                return "Web results for “" + query + "”\n\n" + lines.joined(separator: "\n\n") + "\n\nOpen a result below to check details on the site."
+                if attempt < 5 { try await Task.sleep(for: .milliseconds(400)); try await checkBrowser() }
             }
-            if attempt < 5 { try await Task.sleep(for: .milliseconds(300)); try await checkBrowser() }
         }
         return "I opened the search but couldn’t extract individual results. Review the page in Browser."
     }

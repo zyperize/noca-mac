@@ -27,9 +27,9 @@ final class WebTools: NSObject, ObservableObject, WKNavigationDelegate, WKUIDele
     (() => {
       // Never touch checkout, payment or sign-in pages.
       if (/checkout|cart|payment|billing|order|signin|sign-in|login|account/i.test(location.pathname)) return;
-      const TAIL = '(?: (?:all|cookies?|optional|non-?essential|essential|necessary|and close|and exit))*[.!]?$';
+      const TAIL = '(?: (?:all|cookies?|optional|non-?essential|essential|necessary|only|and close|and exit))*[.!]?$';
       const mk = alts => new RegExp('^(?:' + alts + ')' + TAIL, 'i');
-      const REJECT = mk('reject|decline|deny|refuse|disagree|only necessary|only essential|only required|necessary only|continue without accepting|tout refuser|refuser|continuer sans accepter|rechazar|solo necesarias|alle ablehnen|ablehnen|nur notwendige|nur erforderliche|rifiuta|solo necessari|rejeitar|recusar|alles weigeren|weigeren|alleen noodzakelijke|avvis alle|avvisa alla|odrzuć wszystkie|odmítnout vše');
+      const REJECT = mk('accept (?:only )?(?:essential|necessary|required|strictly necessary)(?: cookies)?|(?:essential|necessary|required) cookies only|use necessary cookies only|allow (?:only )?(?:essential|necessary)|reject|decline|deny|refuse|disagree|only necessary|only essential|only required|necessary only|continue without accepting|tout refuser|refuser|continuer sans accepter|rechazar|solo necesarias|alle ablehnen|ablehnen|nur notwendige|nur erforderliche|rifiuta|solo necessari|rejeitar|recusar|alles weigeren|weigeren|alleen noodzakelijke|avvis alle|avvisa alla|odrzuć wszystkie|odmítnout vše');
       const MANAGE = mk('manage( settings| preferences| options| choices)?|more options|customi[sz]e( settings)?|cookie settings|cookie preferences|gérer mes choix|paramétrer|personnaliser|configurar cookies|personalizar|cookie-einstellungen|einstellungen verwalten|personalizza|gerir cookies|cookie-instellingen');
       const SAVE = mk('save (settings|preferences|my choices|and close|and exit)|save & exit|confirm my choices|confirm choices|confirm selection|enregistrer( mes choix)?|confirmer mes choix|guardar (preferencias|configuración)|auswahl bestätigen|salva preferenze|opslaan');
       const KNOWN = ['#onetrust-reject-all-handler', '#CybotCookiebotDialogBodyButtonDecline', '#didomi-notice-disagree-button',
@@ -39,7 +39,9 @@ final class WebTools: NSObject, ObservableObject, WKNavigationDelegate, WKUIDele
       const BTN = 'button,[role=button],input[type=button],input[type=submit]';
       const label = e => (e.innerText || e.value || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ');
       const vis = e => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
-      const bannerOf = e => e.closest(CONTAINERS);
+      // Banners without cookie/consent in their id or class (e.g. TCF dialogs): a dialog or overlay whose own text is about cookies/privacy.
+      const OVERLAY = '[role=dialog],[aria-modal=true],[class*=modal i],[class*=banner i],[class*=privacy i],[id*=privacy i],[class*=overlay i]';
+      const bannerOf = e => e.closest(CONTAINERS) || ((o) => o && o.innerText.length < 5000 && /cookie|consent|privacy/i.test(o.innerText) ? o : null)(e.closest(OVERLAY));
       let stage = 0, tries = 0;
       const done = () => clearInterval(timer);
       const step = () => {

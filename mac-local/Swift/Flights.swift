@@ -11,6 +11,7 @@ struct FlightRequest: Identifiable {
     var source = ""
     var datesChecked = false
     var safari = false
+    var assumed = ""
 
     static func parse(_ raw: String) -> Self? {
         let line = raw.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
@@ -21,13 +22,52 @@ struct FlightRequest: Identifiable {
         func city(_ key: String) -> String {
             guard let start = line.range(of: " " + key + " ") else { return "" }
             let tail = String(line[start.upperBound...])
-            let end = tail.range(of: #"\s+(?:from|to|on|for|this|tomorrow|today|in|next|leaving|departing|returning|one|round|with|\d)\b|[,.?!]"#, options: .regularExpression)?.lowerBound ?? tail.endIndex
+            let end = tail.range(of: #"\s+(?:from|to|on|for|this|tomorrow|today|in|next|leaving|departing|returning|one|round|with|anytime|any time|whenever|sometime|cheapest|during|around|between|before|after|by|at|\d)\b|[,.?!]"#, options: .regularExpression)?.lowerBound ?? tail.endIndex
             let name = String(tail[..<end]).trimmingCharacters(in: .whitespaces)
             return name.count == 3 ? name.uppercased() : name.capitalized
         }
         result.to = city("to")
         result.from = city("from")
+        result.datesChecked = true
+        result.assumed = result.applyDates(line)
         return result
+    }
+
+
+    /// Country or region names people use for "where": the usual big airport city.
+    static let hubs = ["thailand": "Bangkok", "vietnam": "Hanoi", "spain": "Madrid", "japan": "Tokyo", "france": "Paris", "italy": "Rome", "portugal": "Lisbon", "germany": "Berlin", "uk": "London", "united kingdom": "London", "england": "London", "usa": "New York", "us": "New York", "united states": "New York", "america": "New York", "canada": "Toronto", "mexico": "Mexico City", "brazil": "Sao Paulo", "argentina": "Buenos Aires", "australia": "Sydney", "new zealand": "Auckland", "india": "Delhi", "china": "Beijing", "south korea": "Seoul", "korea": "Seoul", "indonesia": "Jakarta", "philippines": "Manila", "malaysia": "Kuala Lumpur", "cambodia": "Phnom Penh", "greece": "Athens", "turkey": "Istanbul", "egypt": "Cairo", "morocco": "Casablanca", "netherlands": "Amsterdam", "ireland": "Dublin", "switzerland": "Zurich", "austria": "Vienna", "poland": "Warsaw", "sweden": "Stockholm", "norway": "Oslo", "denmark": "Copenhagen", "finland": "Helsinki", "czech republic": "Prague", "hungary": "Budapest", "colombia": "Bogota", "peru": "Lima", "chile": "Santiago", "south africa": "Johannesburg", "kenya": "Nairobi", "uae": "Dubai", "singapore": "Singapore", "bali": "Denpasar"]
+    static func hub(_ name: String) -> String {
+        let key = name.lowercased().trimmingCharacters(in: .whitespaces)
+        return hubs[key] ?? (name.count == 3 ? name.uppercased() : name.capitalized)
+    }
+
+    /// Reads the dates people actually say. Anything unstated gets a sensible default that the reply spells out.
+    mutating func applyDates(_ line: String) -> String {
+        let cal = Calendar.current, today = cal.startOfDay(for: Date())
+        func day(_ n: Int) -> Date { cal.date(byAdding: .day, value: n, to: today)! }
+        var start = day(30), note = "no dates given, so I picked about a month out, which is usually cheaper"
+        let months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+        if line.contains("tomorrow") { start = day(1); note = "tomorrow" }
+        else if line.contains("today") { start = day(0); note = "today" }
+        else if line.contains("next week") { start = day(7); note = "next week" }
+        else if line.contains("next month") { start = day(30); note = "next month" }
+        else if line.contains("this weekend") {
+            let wd = cal.component(.weekday, from: today)
+            start = day((7 - wd) % 7 == 0 ? 7 : (7 - wd)); note = "this weekend"
+        } else if let m = line.range(of: #"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?: (\d{1,2}))?\b"#, options: .regularExpression) {
+            let word = String(line[m]), idx = months.firstIndex { word.hasPrefix($0) }! + 1
+            let dayNum = Int(word.split(separator: " ").last.flatMap { String($0) } ?? "") ?? 15
+            var c = cal.dateComponents([.year], from: today); c.month = idx; c.day = min(max(dayNum, 1), 28)
+            if let d = cal.date(from: c) { start = d < today ? cal.date(byAdding: .year, value: 1, to: d)! : d; note = "around " + word }
+        }
+        departure = start
+        var stay = 7
+        if let m = line.range(of: #"(\d{1,2}) ?(day|night|week)"#, options: .regularExpression) {
+            let t = String(line[m]); let n = Int(t.prefix { $0.isNumber }) ?? 7
+            stay = t.contains("week") ? n * 7 : n
+        }
+        returning = cal.date(byAdding: .day, value: stay, to: start)!
+        return note
     }
 
     var ready: Bool {

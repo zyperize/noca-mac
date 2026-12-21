@@ -80,10 +80,11 @@ enum Commands {
         if tool != nil { return nil }
         let command = Commands.normalize(raw)
         let lower = command.lowercased()
+        if ["flight form", "change dates", "change the dates", "change details"].contains(lower), var trip = currentTrip { trip.datesChecked = false; proposedTrip = trip; return "Adjust the details, then search." }
+        if ["flight one way", "make it one way", "one way"].contains(lower), var trip = currentTrip { trip.roundTrip = false; return try await concierge(trip) }
         if let trip = FlightRequest.parse(command) {
             webHits = []
-            proposedTrip = trip
-            return "Check your departure, destination, dates and passengers."
+            return try await concierge(trip)
         }
         if ["read fares", "compare flights", "read flights"].contains(lower), let trip = currentTrip {
             busy = "Reading visible flight results…"
@@ -267,6 +268,45 @@ struct ActivityPanel: View {
             do { _ = try await browser.currentPage(); return }
             catch let reason as NeedsUser { try await waitForUser(reason) }
         }
+    }
+
+    /// Personal-concierge flights: no form. Picks airports and dates, searches each destination, reads the fares and compares.
+    func concierge(_ base: FlightRequest) async throws -> String {
+        let places = base.to.lowercased().components(separatedBy: " or ").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        guard !base.from.isEmpty, !places.isEmpty else { return "Where are you flying from and to? For example: flights from Madrid to Bangkok." }
+        var sections = [String](), prices = [(String, Double)]()
+        for place in places.prefix(3) {
+            var trip = base
+            trip.from = FlightRequest.hub(base.from); trip.to = FlightRequest.hub(place)
+            currentTrip = trip
+            try await checkpoint()
+            busy = "Searching \(trip.from) → \(trip.to)…"
+            try browser.open(trip.url)
+            page = "Browser"
+            try await browser.waitUntilReady()
+            try await checkBrowser()
+            var report: String?, last = ""
+            for _ in 0..<14 {
+                try await checkpoint()
+                if let snap = try? await browser.currentPage() {
+                    last = snap.text
+                    if let r = try? trip.report(url: snap.url, text: snap.text) { report = r; break }
+                }
+                try await Task.sleep(for: .milliseconds(1200))
+            }
+            let body = report ?? "I couldn’t read exact fares for this route yet. Open it in Browser to see them: " + trip.url.absoluteString
+            if let m = body.range(of: #"[$€£]\s*\d[\d,]*"#, options: .regularExpression),
+               let v = Double(body[m].filter { $0.isNumber }) { prices.append((trip.to, v)) }
+            _ = last
+            sections.append("✈ \(trip.from) → \(trip.to)\n" + body)
+        }
+        page = "Assistant"
+        var reply = sections.joined(separator: "\n\n———\n\n")
+        if prices.count > 1, let best = prices.min(by: { $0.1 < $1.1 }) { reply += "\n\nCheapest of these right now: " + best.0 + "." }
+        let what = base.roundTrip ? "return, 1 adult" : "one way, 1 adult"
+        reply += "\n\nWhat I assumed: " + what + "; " + base.assumed + ". I haven’t booked anything; check the details on the site first."
+        reply += "\nSay “make it one way” or “change dates” to adjust."
+        return reply
     }
 
     func readBuiltInFares(_ trip: FlightRequest) async throws -> String {
