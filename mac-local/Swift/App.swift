@@ -73,6 +73,7 @@ struct Message: Identifiable {
 @MainActor final class Session: ObservableObject {
     @Published var webHits = [WebHit]()
     @Published var choices = [Choice]()
+    var consentTries = 0
     @Published var messages = [Message]()
     @Published var draft = ""
     @Published var busy = ""

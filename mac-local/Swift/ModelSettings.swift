@@ -75,7 +75,11 @@ struct ModelSettings: View {
 /// Tools ▸ Auto mode. Off by default; turning it on shows a warning first.
 struct AutoModeSetting: View {
     @AppStorage("autoMode") private var on = false
+    @AppStorage("askCookies") private var askCookies = false
     var body: some View {
+        Toggle("Ask me before answering cookie banners", isOn: $askCookies)
+        Text("Off: NOCA clicks “Reject all” (the most private choice) on Google’s cookie page in its own browser.")
+            .font(.caption).foregroundStyle(.secondary)
         Toggle("Auto mode: never ask for approval", isOn: Binding(get: { on }, set: { want in
             guard want else { on = false; return }
             let alert = NSAlert()

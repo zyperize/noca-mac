@@ -29,6 +29,7 @@ struct NeedsUser: LocalizedError, Identifiable {
     let id = UUID()
     let target: Target
     let reason: String
+    var isConsent = false
     init(_ target: Target, _ reason: String) {
         self.target = target
         self.reason = reason
@@ -46,7 +47,9 @@ struct NeedsUser: LocalizedError, Identifiable {
         let consent = host == "consent.google.com" || first.contains("before you continue to google")
         guard login || verify || consent else { return nil }
         let task = consent ? "Review the consent options" : (verify ? "Complete the verification" : "Sign in directly")
-        return NeedsUser(safari ? .safari : .browser, task + " on " + host + ", then resume. Keep passwords and codes in the browser.")
+        var r = NeedsUser(safari ? .safari : .browser, task + " on " + host + ", then resume. Keep passwords and codes in the browser.")
+        r.isConsent = consent && !safari
+        return r
     }
 }
 
@@ -93,6 +96,14 @@ struct NeedsUser: LocalizedError, Identifiable {
 
     func waitForUser(_ reason: NeedsUser) async throws {
         try Task.checkCancellation()
+        // Cookie banners: pick the most private choice ("Reject all") unless the user asked to be asked.
+        if reason.isConsent, !UserDefaults.standard.bool(forKey: "askCookies"), consentTries < 2,
+           (try? await browser.rejectConsent()) == true {
+            consentTries += 1
+            try await Task.sleep(for: .seconds(2))
+            return
+        }
+        consentTries = 0
         busy = "Waiting for you"
         paused = false
         waiting = reason

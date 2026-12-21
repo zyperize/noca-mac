@@ -60,6 +60,16 @@ final class WebTools: NSObject, ObservableObject, WKNavigationDelegate, WKUIDele
         return try await webView.callAsyncJavaScript(code, arguments: arguments, in: nil, contentWorld: .defaultClient) ?? NSNull()
     }
 
+    /// Clicks "Reject all" on a Google consent page. False if no such button was found.
+    func rejectConsent() async throws -> Bool {
+        let r = try await evaluate("""
+            const b = [...document.querySelectorAll('button,[role=button],input[type=submit]')]
+              .find(e => /^(reject all|tout refuser|rechazar todo|alle ablehnen|rifiuta tutto|rejeitar tudo|alles afwijzen)/i.test((e.innerText || e.value || '').trim()));
+            if (b) { b.click(); return true } return false
+            """)
+        return r as? Bool == true
+    }
+
     func currentPage() async throws -> (url: URL, text: String) {
         if let url = webView.url, let reason = NeedsUser.challenge(url, text: "", safari: false) { throw reason }
         if let url = webView.url, (try await evaluate("return [...document.querySelectorAll('input[type=password]')].some(e => e.getClientRects().length > 0)") as? Bool) == true {
