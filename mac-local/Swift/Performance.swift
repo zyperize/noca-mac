@@ -23,7 +23,7 @@ import Darwin
         var size = MemoryLayout.size(ofValue: level)
         if sysctlbyname("kern.memorystatus_vm_pressure_level", &level, &size, nil, 0) == 0 {
             pressure = level == 1 ? "Normal" : (level == 2 ? "Warning" : "Critical")
-            highPressure = level != 1
+            highPressure = level >= 4
         }
         let source = DispatchSource.makeMemoryPressureSource(eventMask: [.normal, .warning, .critical], queue: .main)
         source.setEventHandler { [weak self, weak source] in
@@ -31,7 +31,7 @@ import Darwin
             let flags = source.data
             Task { @MainActor in
                 guard let self else { return }
-                self.highPressure = flags.contains(.warning) || flags.contains(.critical)
+                self.highPressure = flags.contains(.critical)
                 self.pressure = flags.contains(.critical) ? "Critical" : flags.contains(.warning) ? "Warning" : "Normal"
             }
         }
@@ -53,6 +53,12 @@ import Darwin
     private func sample() {
         appMemory = memory(getpid()) ?? 0
         workerMemory = workerPID.flatMap { memory($0) }
+        // The event source only fires on changes, so re-read the level or a launch-time warning sticks forever.
+        var level: Int32 = 0, size = MemoryLayout.size(ofValue: level)
+        if sysctlbyname("kern.memorystatus_vm_pressure_level", &level, &size, nil, 0) == 0 {
+            highPressure = level >= 4
+            pressure = level == 1 ? "Normal" : (level == 2 ? "Warning" : "Critical")
+        }
     }
 
     func track(pid: Int32?) {
