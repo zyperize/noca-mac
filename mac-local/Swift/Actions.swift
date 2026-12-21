@@ -157,6 +157,7 @@ enum Commands {
             let config = NSWorkspace.OpenConfiguration()
             config.arguments = ["--user-data-dir=" + root.appendingPathComponent(".cache/chrome-profile").path, "--no-first-run", url.absoluteString]
             config.createsNewApplicationInstance = true
+            config.activates = focusSteal
             _ = try await NSWorkspace.shared.openApplication(at: app, configuration: config)
             return "Requested \(url.host ?? "website") in Chrome’s NOCA profile."
         }

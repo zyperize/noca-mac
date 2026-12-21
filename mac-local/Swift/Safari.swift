@@ -87,6 +87,7 @@ enum SafariTools {
             throw Failure.script("Safari is unavailable.")
         }
         let config = NSWorkspace.OpenConfiguration()
+        config.activates = focusSteal
         _ = try await NSWorkspace.shared.open([url], withApplicationAt: app, configuration: config)
     }
 

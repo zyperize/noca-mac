@@ -109,7 +109,8 @@ struct NeedsUser: LocalizedError, Identifiable {
         waiting = reason
         record("Waiting for confirmation", since: .now)
         Attention.ping()
-        if reason.target != .folder { showPending() }
+        // Settings panes open for you; pages and Safari only get a Dock bounce unless you chose to be interrupted.
+        if reason.target.pane != nil || (focusSteal && reason.target != .folder) { showPending() }
         let retry = await withCheckedContinuation { continuation = $0 }
         guard retry else { throw CancellationError() }
         try Task.checkCancellation()

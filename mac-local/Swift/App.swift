@@ -8,6 +8,8 @@ let root: URL = {
        FileManager.default.fileExists(atPath: path + "/mac-local/worker.py") { return URL(fileURLWithPath: path) }
     return beside
 }()
+/// Off by default: NOCA works in the background and never pulls apps or pages in front of what you are doing.
+var focusSteal: Bool { UserDefaults.standard.bool(forKey: "stealFocus") }
 /// Auto mode (Tools ▸ Auto mode): skips every approval prompt. Hard blocks (pay/send/delete labels, password fields) stay.
 var autoMode: Bool { UserDefaults.standard.bool(forKey: "autoMode") }
 let accent = Color(red: 0.06, green: 0.55, blue: 0.43)

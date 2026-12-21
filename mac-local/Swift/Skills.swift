@@ -182,7 +182,9 @@ enum Skills {
         var u = URLComponents()
         u.scheme = "sms"; u.path = to.filter { !$0.isWhitespace && $0 != "(" && $0 != ")" && $0 != "-" }
         if !body.isEmpty { u.queryItems = [URLQueryItem(name: "body", value: body)] }
-        guard let url = u.url, NSWorkspace.shared.open(url) else { return "Messages couldn’t open the draft." }
+        let cfg = NSWorkspace.OpenConfiguration()
+        cfg.activates = focusSteal
+        guard let url = u.url, (try? await NSWorkspace.shared.open(url, configuration: cfg)) != nil else { return "Messages couldn’t open the draft." }
         return "Opened a Messages draft to \(who)" + (body.isEmpty ? "." : ". Check it and press Return to send.")
     }
 }

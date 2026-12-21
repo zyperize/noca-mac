@@ -76,7 +76,11 @@ struct ModelSettings: View {
 struct AutoModeSetting: View {
     @AppStorage("autoMode") private var on = false
     @AppStorage("askCookies") private var askCookies = false
+    @AppStorage("stealFocus") private var stealFocus = false
     var body: some View {
+        Toggle("Bring apps and pages to the front while working", isOn: $stealFocus)
+        Text("Off (recommended): NOCA works in the background, with its own browser, and only bounces its Dock icon when it needs you. To park NOCA on its own desktop, right-click its Dock icon ▸ Options ▸ Assign To ▸ This Desktop.")
+            .font(.caption).foregroundStyle(.secondary)
         Toggle("Ask me before answering cookie banners", isOn: $askCookies)
         Text("Off: NOCA clicks “Reject all” (the most private choice) on Google’s cookie page in its own browser.")
             .font(.caption).foregroundStyle(.secondary)

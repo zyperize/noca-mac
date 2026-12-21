@@ -12,7 +12,7 @@ final class WebTools: NSObject, ObservableObject, WKNavigationDelegate, WKUIDele
         config.websiteDataStore = .default()
         config.preferences.javaScriptCanOpenWindowsAutomatically = false
         if !UserDefaults.standard.bool(forKey: "askCookies") {
-            config.userContentController.addUserScript(WKUserScript(source: Self.cookieScript, injectionTime: .atDocumentEnd, forMainFrameOnly: false))
+            config.userContentController.addUserScript(WKUserScript(source: Self.cookieScript, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
         }
         let view = WKWebView(frame: .zero, configuration: config)
         view.navigationDelegate = self
@@ -25,18 +25,21 @@ final class WebTools: NSObject, ObservableObject, WKNavigationDelegate, WKUIDele
     /// "Manage / Settings" ▸ switch every optional toggle off ▸ "Save". Only acts inside something that talks about cookies.
     static let cookieScript = #"""
     (() => {
-      const REJECT = /^(reject( all| non-?essential| optional| everything)?|decline( all| optional)?|deny( all)?|refuse( all)?|disagree|no,? thanks|only (necessary|essential|required)( cookies)?|necessary( cookies)? only|use necessary cookies only|continue without accepting|tout refuser|refuser( tout| et fermer)?|continuer sans accepter|rechazar( todo| todas)?|solo (las )?necesarias|alle ablehnen|ablehnen|nur (notwendige|erforderliche)|rifiuta( tutto| tutti)?|solo necessari|rejeitar( tudo| todos)?|recusar|apenas necess|alles weigeren|weigeren|alleen noodzakelijk|avvis alle|avvisa alla|odrzuć wszystkie|odmítnout vše)/i;
-      const MANAGE = /^(manage( settings| preferences| options| cookies| choices)?|more options|customi[sz]e( settings)?|cookie (settings|preferences)|preferences|settings|options|learn more and customi[sz]e|gérer( mes choix| les cookies)?|paramétrer|personnaliser|configurar|personalizar|einstellungen|verwalten|impostazioni|personalizza|gerir|definições|instellingen)/i;
-      const SAVE = /^(save( and close| and exit| settings| preferences| my choices| & exit)?|confirm( my)?( choices| selection)?|enregistrer|confirmer( mes choix)?|valider|guardar( preferencias| configuración)?|confirmar( selección)?|speichern|auswahl bestätigen|salva|conferma|guardar|opslaan)/i;
+      // Never touch checkout, payment or sign-in pages.
+      if (/checkout|cart|payment|billing|order|signin|sign-in|login|account/i.test(location.pathname)) return;
+      const TAIL = '(?: (?:all|cookies?|optional|non-?essential|essential|necessary|and close|and exit))*[.!]?$';
+      const mk = alts => new RegExp('^(?:' + alts + ')' + TAIL, 'i');
+      const REJECT = mk('reject|decline|deny|refuse|disagree|only necessary|only essential|only required|necessary only|continue without accepting|tout refuser|refuser|continuer sans accepter|rechazar|solo necesarias|alle ablehnen|ablehnen|nur notwendige|nur erforderliche|rifiuta|solo necessari|rejeitar|recusar|alles weigeren|weigeren|alleen noodzakelijke|avvis alle|avvisa alla|odrzuć wszystkie|odmítnout vše');
+      const MANAGE = mk('manage( settings| preferences| options| choices)?|more options|customi[sz]e( settings)?|cookie settings|cookie preferences|gérer mes choix|paramétrer|personnaliser|configurar cookies|personalizar|cookie-einstellungen|einstellungen verwalten|personalizza|gerir cookies|cookie-instellingen');
+      const SAVE = mk('save (settings|preferences|my choices|and close|and exit)|save & exit|confirm my choices|confirm choices|confirm selection|enregistrer( mes choix)?|confirmer mes choix|guardar (preferencias|configuración)|auswahl bestätigen|salva preferenze|opslaan');
       const KNOWN = ['#onetrust-reject-all-handler', '#CybotCookiebotDialogBodyButtonDecline', '#didomi-notice-disagree-button',
-        'button[data-testid="uc-deny-all-button"]', '.fc-cta-do-not-consent', '#truste-consent-required', '.cmp-button_reject',
-        'button.sp_choice_type_REJECT_ALL', '#sp-cc-rejectall-link', '.js-reject-cookies', '[data-cookiebanner="reject_button"]', '#cookie-reject'];
-      const CONTAINERS = '[role=dialog],[class*=cookie i],[id*=cookie i],[class*=consent i],[id*=consent i],[class*=cmp i],[id*=onetrust],[id*=didomi],[id*=cookiebot],[class*=privacy i][class*=banner i]';
-      const BTN = 'button,[role=button],a[role=button],input[type=button],input[type=submit]';
+        'button[data-testid="uc-deny-all-button"]', '.fc-cta-do-not-consent', 'button.sp_choice_type_REJECT_ALL', '#sp-cc-rejectall-link'];
+      // Only elements whose own id/class says cookie/consent are treated as a consent banner.
+      const CONTAINERS = '[class*=cookie i],[id*=cookie i],[class*=consent i],[id*=consent i],[id*=onetrust],[id*=didomi],[id*=cookiebot],[id^=sp_message],[class*=cmp-],[id*=cmp-]';
+      const BTN = 'button,[role=button],input[type=button],input[type=submit]';
       const label = e => (e.innerText || e.value || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ');
       const vis = e => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
-      const COOKIE = /cookie|consent|gdpr|tracking|partners|vendors|données personnelles|datenschutz|privacidad|privacy choices/i;
-      const bannerOf = e => { for (let n = e, i = 0; n && i < 9; i++, n = n.parentElement) { if (COOKIE.test((n.innerText || '').slice(0, 1200)) && n !== document.body && n !== document.documentElement) return n; } return null; };
+      const bannerOf = e => e.closest(CONTAINERS);
       let stage = 0, tries = 0;
       const done = () => clearInterval(timer);
       const step = () => {
@@ -50,11 +53,9 @@ final class WebTools: NSObject, ObservableObject, WKNavigationDelegate, WKUIDele
           if (b) { stage = 1; b.click(); }
           return;
         }
-        const boxes = [...document.querySelectorAll(CONTAINERS)];
-        let changed = 0;
-        for (const box of boxes) {
-          box.querySelectorAll('input[type=checkbox]:checked:not(:disabled)').forEach(c => { c.click(); changed++; });
-          box.querySelectorAll('[role=switch][aria-checked=true]:not([aria-disabled=true])').forEach(c => { c.click(); changed++; });
+        for (const box of document.querySelectorAll(CONTAINERS)) {
+          box.querySelectorAll('input[type=checkbox]:checked:not(:disabled)').forEach(c => c.click());
+          box.querySelectorAll('[role=switch][aria-checked=true]:not([aria-disabled=true])').forEach(c => c.click());
         }
         const s = btns.find(e => (SAVE.test(label(e)) || REJECT.test(label(e))) && bannerOf(e));
         if (s) { setTimeout(() => s.click(), 350); return done(); }

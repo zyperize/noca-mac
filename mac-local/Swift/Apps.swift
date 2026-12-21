@@ -71,7 +71,9 @@ import EventKit
             let match = locations.lazy.compactMap { try? FileManager.default.contentsOfDirectory(at: URL(fileURLWithPath: $0), includingPropertiesForKeys: nil) }.flatMap { $0 }.first { $0.pathExtension == "app" && $0.deletingPathExtension().lastPathComponent.caseInsensitiveCompare(name) == .orderedSame }
             guard let url = match ?? NSWorkspace.shared.urlForApplication(withBundleIdentifier: name) else { return "Installed app not found." }
             guard confirmAction(command + "\n" + url.path) else { return "Cancelled." }
-            _ = try await NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration())
+            let config = NSWorkspace.OpenConfiguration()
+            config.activates = focusSteal
+            _ = try await NSWorkspace.shared.openApplication(at: url, configuration: config)
             return "Opened " + url.deletingPathExtension().lastPathComponent + "."
         }
         let scripts: [(String, String)] = [
@@ -79,7 +81,6 @@ import EventKit
             on performaction(bodyText)
               tell application "TextEdit"
                 make new document with properties {text:bodyText}
-                activate
               end tell
               return "TextEdit document created."
             end performaction
