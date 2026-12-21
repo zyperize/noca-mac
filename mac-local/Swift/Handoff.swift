@@ -4,7 +4,7 @@ import UserNotifications
 
 struct NeedsUser: LocalizedError, Identifiable {
     enum Target {
-        case folder, browser, safari, automation, calendar, microphone, accessibility, files
+        case folder, browser, safari, automation, calendar, microphone, accessibility, files, screenRecording
         var button: String {
             switch self {
             case .folder: "Choose folder"
@@ -20,6 +20,7 @@ struct NeedsUser: LocalizedError, Identifiable {
             case .microphone: "Privacy_Microphone"
             case .accessibility: "Privacy_Accessibility"
             case .files: "Privacy_FilesAndFolders"
+            case .screenRecording: "Privacy_ScreenCapture"
             default: nil
             }
         }
@@ -96,7 +97,7 @@ struct NeedsUser: LocalizedError, Identifiable {
         waiting = reason
         record("Waiting for confirmation", since: .now)
         Attention.ping()
-        if reason.target == .browser || reason.target == .safari { showPending() }
+        if reason.target != .folder { showPending() }
         let retry = await withCheckedContinuation { continuation = $0 }
         guard retry else { throw CancellationError() }
         try Task.checkCancellation()

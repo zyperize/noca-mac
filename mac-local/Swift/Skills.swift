@@ -84,6 +84,15 @@ enum Skills {
         }
     }
 
+    /// Registers NOCA Mac in the right Privacy list (shows the system prompt) so the user only has to flip the switch.
+    static func needs(_ t: NeedsUser.Target, _ why: String) -> NeedsUser {
+        DispatchQueue.main.async {
+            if t == .screenRecording { _ = CGRequestScreenCaptureAccess() }
+            else if t == .accessibility { _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary) }
+        }
+        return NeedsUser(t, why)
+    }
+
     /// Runs off the main thread with a hard timeout so a stuck osascript can never freeze the UI.
     static func run(_ skill: Skill, front: String?) async throws -> String {
         let script = try script(skill, front: front)
@@ -109,12 +118,12 @@ enum Skills {
                 let e = String(decoding: err.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
                 if p.terminationStatus != 0 {
                     let detail = e.trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "\n").first.map { String($0.prefix(120)) } ?? ""
-                    let msg: String
-                    if isShot { msg = "macOS blocked the screenshot. Switch NOCA Mac on in System Settings ▸ Privacy & Security ▸ Screen Recording, then try again." }
-                    else if e.contains("-1743") || e.contains("-1719") || e.contains("-25211") || e.contains("not allowed") || e.contains("assistive") || detail.isEmpty {
-                        msg = "macOS blocked it. Switch NOCA Mac on in System Settings ▸ Privacy & Security ▸ Accessibility (and Automation ▸ System Events), then try again."
-                    } else { msg = "That didn’t work: " + detail }
-                    return cont.resume(throwing: ActionError(msg))
+                    if isShot { return cont.resume(throwing: Skills.needs(.screenRecording, "Switch NOCA Mac on under Screen Recording in the Settings window I just opened, then press Resume.")) }
+                    if e.contains("-1743") { return cont.resume(throwing: Skills.needs(.automation, "Switch NOCA Mac on under Automation ▸ System Events in the Settings window I just opened, then press Resume.")) }
+                    if e.contains("-1719") || e.contains("-25211") || e.contains("not allowed") || e.contains("assistive") || detail.isEmpty {
+                        return cont.resume(throwing: Skills.needs(.accessibility, "Switch NOCA Mac on under Accessibility in the Settings window I just opened, then press Resume."))
+                    }
+                    return cont.resume(throwing: ActionError("That didn’t work: " + detail))
                 }
                 cont.resume(returning: isShot ? "Saved a screenshot to your Desktop." : (o.isEmpty ? "Done." : o))
             }

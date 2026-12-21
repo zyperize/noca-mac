@@ -178,7 +178,10 @@ extension WebTools {
             guard approvePlan("Read the current browser page locally?", browser.webView.url?.host ?? "NOCA browser") else { return "Cancelled." }
             text = try await runNativeStep("Ask page " + request,tool:nil) ?? "No page open."
         case "skill":
-            return try await runSkill(plan.arg)
+            while true {
+                do { return try await runSkill(plan.arg) }
+                catch let reason as NeedsUser { try await waitForUser(reason) }
+            }
         case "windows","cursor","display","time":
             text = try await model(["tool":plan.tool,"text":request])
         case "chat":
