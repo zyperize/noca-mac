@@ -28,7 +28,7 @@ cat > "$app/Info.plist" <<'EOF'
 <key>NSMicrophoneUsageDescription</key><string>Record a phrase for on-device Whisper dictation when you press the microphone.</string>
 </dict></plist>
 EOF
-swiftc -parse-as-library -O -module-cache-path "$PWD/.cache/swift" mac-local/Swift/{App,Actions,Apps,Browser,Files,Flights,Performance,Safari,Handoff,Router,Onboarding,ModelSettings}.swift -o "$app/MacOS/NOCA"
+swiftc -parse-as-library -O -module-cache-path "$PWD/.cache/swift" mac-local/Swift/{App,Actions,Apps,Browser,Files,Flights,Performance,Safari,Handoff,Router,Skills,Onboarding,ModelSettings}.swift -o "$app/MacOS/NOCA"
 swift -module-cache-path "$PWD/.cache/swift" mac-local/Swift/Icon.swift
 iconutil -c icns .cache/NOCA.iconset -o "$app/Resources/AppIcon.icns"
 codesign --force --sign - "NOCA Mac.app"

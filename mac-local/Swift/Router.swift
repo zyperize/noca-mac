@@ -7,7 +7,7 @@ struct Intent: Decodable, Equatable {
     var then = ""
 
     static let tools: Set<String> = ["web","page","files","read","launch","note","mail","message","document",
-                                     "calendar","tabs","windows","cursor","display","time","chat","clarify"]
+                                     "calendar","tabs","windows","cursor","display","time","chat","clarify","skill"]
     static let drafts = ["note":"Notes draft ", "mail":"Mail draft ", "message":"Messages draft ", "document":"TextEdit document "]
     static func decode(_ raw: String, request: String) throws -> Self {
         guard let start = raw.firstIndex(of: "{"), let end = raw.lastIndex(of: "}"), start < end,
@@ -177,6 +177,8 @@ extension WebTools {
         case "page":
             guard approvePlan("Read the current browser page locally?", browser.webView.url?.host ?? "NOCA browser") else { return "Cancelled." }
             text = try await runNativeStep("Ask page " + request,tool:nil) ?? "No page open."
+        case "skill":
+            return try await runSkill(plan.arg)
         case "windows","cursor","display","time":
             text = try await model(["tool":plan.tool,"text":request])
         case "chat":

@@ -1,0 +1,133 @@
+import AppKit
+
+/// Layer 1: deterministic Mac skills. No model call. `arg` comes from planner.py, e.g. "volume up", "quit Safari".
+enum Skill: Equatable {
+    case volumeStep(Int), volumeSet(Int), mute(Bool)
+    case dark(Bool?)                // nil = toggle
+    case screenshot, minimiseAll, lock
+    case closeWindows(String?)      // nil = frontmost app
+    case hide(String), quit(String), switchTo(String)
+
+    static func parse(_ arg: String) -> Skill? {
+        let w = arg.trimmingCharacters(in: .whitespaces).split(separator: " ", maxSplits: 1).map(String.init)
+        guard let verb = w.first?.lowercased() else { return nil }
+        let rest = w.count > 1 ? w[1].trimmingCharacters(in: .whitespaces) : ""
+        func app(_ s: String) -> String? { s.range(of: #"^[\p{L}\p{N}][\p{L}\p{N} .&'’+-]{0,59}$"#, options: .regularExpression) == nil ? nil : s }
+        switch (verb, rest.lowercased()) {
+        case ("volume","up"): return .volumeStep(10)
+        case ("volume","down"): return .volumeStep(-10)
+        case ("volume","mute"): return .mute(true)
+        case ("volume","unmute"): return .mute(false)
+        case ("volume", _) where rest.lowercased().hasPrefix("set "):
+            guard let n = Int(rest.dropFirst(4).trimmingCharacters(in: .whitespaces)), (0...100).contains(n) else { return nil }
+            return .volumeSet(n)
+        case ("dark","on"): return .dark(true)
+        case ("dark","off"): return .dark(false)
+        case ("dark","toggle"): return .dark(nil)
+        case ("screenshot",""): return .screenshot
+        case ("minimise",""), ("minimize",""): return .minimiseAll
+        case ("lock",""): return .lock
+        case ("close", _) where rest.lowercased().hasPrefix("windows"):
+            let name = rest.dropFirst(7).trimmingCharacters(in: .whitespaces)
+            return name.isEmpty ? .closeWindows(nil) : app(name).map { .closeWindows($0) }
+        case ("hide",_): return app(rest).map { .hide($0) }
+        case ("quit",_): return app(rest).map { .quit($0) }
+        case ("switch",_): return app(rest).map { .switchTo($0) }
+        default: return nil
+        }
+    }
+
+    /// Needs the user's OK unless Auto mode is on.
+    var destructive: Bool {
+        switch self { case .quit, .closeWindows, .lock: return true; default: return false }
+    }
+
+    var summary: String {
+        switch self {
+        case .quit(let a): return "Quit \(a)"
+        case .closeWindows(let a): return "Close all windows of \(a ?? "the front app")"
+        case .lock: return "Lock the screen"
+        default: return "\(self)"
+        }
+    }
+}
+
+enum Skills {
+    static func escape(_ s: String) -> String { s.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") }
+
+    /// AppleScript for a skill. `front` is the frontmost non-NOCA app, resolved by the caller.
+    static func script(_ skill: Skill, front: String?) throws -> String {
+        switch skill {
+        case .volumeStep(let d):
+            return "set v to output volume of (get volume settings)\nset volume output volume (\(d > 0 ? "if v + \(d) > 100 then 100 else v + \(d)" : "if v + \(d) < 0 then 0 else v + \(d)"))\nreturn \"Volume \" & (output volume of (get volume settings)) & \"%\""
+        case .volumeSet(let n):
+            return "set volume output volume \(n)\nreturn \"Volume \(n)%\""
+        case .mute(let on):
+            return on ? "set volume with output muted\nreturn \"Muted\"" : "set volume without output muted\nreturn \"Unmuted\""
+        case .dark(let on):
+            let value = on.map { $0 ? "true" : "false" } ?? "not dark mode"
+            return "tell application \"System Events\" to tell appearance preferences\nset dark mode to \(value)\nreturn \"Dark mode \" & (dark mode as text)\nend tell"
+        case .closeWindows(let name):
+            guard let app = name ?? front else { throw ActionError("Which app? Switch to it first or name it, e.g. “close all windows in Safari”.") }
+            return "tell application \"System Events\" to tell process \"\(escape(app))\"\nset n to count of windows\nrepeat with w in (reverse of (get every window))\ntry\nclick (first button of w whose subrole is \"AXCloseButton\")\nend try\nend repeat\nreturn \"Closed \" & n & \" windows of \(escape(app))\"\nend tell"
+        case .minimiseAll:
+            return "tell application \"System Events\"\nrepeat with p in (every process whose background only is false)\ntry\nset value of attribute \"AXMinimized\" of every window of p to true\nend try\nend repeat\nend tell\nreturn \"Minimised all windows\""
+        case .hide(let a):
+            return "tell application \"System Events\" to set visible of process \"\(escape(a))\" to false\nreturn \"Hid \(escape(a))\""
+        case .quit(let a):
+            return "tell application \"\(escape(a))\" to quit\nreturn \"Quit \(escape(a))\""
+        case .switchTo(let a):
+            return "tell application \"\(escape(a))\" to activate\nreturn \"Switched to \(escape(a))\""
+        case .lock:
+            return "tell application \"System Events\" to keystroke \"q\" using {control down, command down}\nreturn \"Locked the screen\""
+        case .screenshot: return ""
+        }
+    }
+
+    /// Runs off the main thread with a hard timeout so a stuck osascript can never freeze the UI.
+    static func run(_ skill: Skill, front: String?) async throws -> String {
+        let script = try script(skill, front: front)
+        let isShot = skill == .screenshot
+        return try await withCheckedThrowingContinuation { cont in
+            DispatchQueue.global(qos: .userInitiated).async {
+                let p = Process(), out = Pipe(), err = Pipe()
+                if isShot {
+                    let f = DateFormatter()
+                    f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd 'at' HH.mm.ss"
+                    let path = NSHomeDirectory() + "/Desktop/Screenshot \(f.string(from: Date())).png"
+                    p.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
+                    p.arguments = ["-x", path]
+                } else {
+                    p.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
+                    p.arguments = ["-e", script]
+                }
+                p.standardOutput = out; p.standardError = err
+                do { try p.run() } catch { return cont.resume(throwing: ActionError("Couldn’t run the skill.")) }
+                DispatchQueue.global().asyncAfter(deadline: .now() + 10) { if p.isRunning { p.terminate() } }
+                p.waitUntilExit()
+                let o = String(decoding: out.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
+                let e = String(decoding: err.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+                if p.terminationStatus != 0 {
+                    let msg = e.contains("-1743") || e.contains("not allowed") ? "macOS blocked it. Allow NOCA Mac under Privacy & Security ▸ Automation / Accessibility." : "That didn’t work: " + String(e.prefix(120)).trimmingCharacters(in: .whitespacesAndNewlines)
+                    return cont.resume(throwing: ActionError(msg))
+                }
+                cont.resume(returning: isShot ? "Saved a screenshot to your Desktop." : (o.isEmpty ? "Done." : o))
+            }
+        }
+    }
+}
+
+@MainActor extension Session {
+    func runSkill(_ arg: String) async throws -> String {
+        guard let skill = Skill.parse(arg) else { throw ActionError("I don’t know how to do “\(arg)”.") }
+        if skill.destructive {
+            guard approvePlan("\(skill.summary)?", "This acts on your Mac directly.") else { return "Cancelled." }
+        }
+        // The frontmost app is NOCA itself while the user types here, so fall back to the last other app.
+        let me = Bundle.main.bundleIdentifier
+        let frontApp = NSWorkspace.shared.frontmostApplication
+        let front = (frontApp?.bundleIdentifier == me ? MacTools.target : frontApp)?.localizedName
+        busy = "Running skill…"
+        return try await Skills.run(skill, front: front)
+    }
+}

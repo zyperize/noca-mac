@@ -18,6 +18,19 @@ import Foundation
         let requested = try Intent.decode(#"{"tool":"calendar","arg":"","then":"note"}"#,request:"Put my appointments in a note")
         precondition(requested.then == "note")
         precondition((try? Intent.decode(#"{"tool":"shell","arg":"whoami","then":""}"#,request:"test")) == nil)
+        let skillIntent = try Intent.decode(#"{"tool":"skill","arg":"volume up","then":""}"#,request:"turn the volume up")
+        precondition(skillIntent.tool == "skill")
+        for (arg, skill) in [("volume up",Skill.volumeStep(10)),("volume down",.volumeStep(-10)),("volume set 30",.volumeSet(30)),("volume mute",.mute(true)),
+                             ("volume unmute",.mute(false)),("dark on",.dark(true)),("dark toggle",.dark(nil)),("screenshot",.screenshot),("minimise",.minimiseAll),
+                             ("lock",.lock),("close windows",.closeWindows(nil)),("close windows Safari",.closeWindows("Safari")),("quit Safari",.quit("Safari")),
+                             ("hide Slack",.hide("Slack")),("switch Google Chrome",.switchTo("Google Chrome"))] {
+            precondition(Skill.parse(arg) == skill, arg)
+        }
+        for bad in ["volume set 300","volume set x","quit ","quit a\"; do shell script \"x","dance"] { precondition(Skill.parse(bad) == nil, bad) }
+        precondition(Skill.quit("Safari").destructive && Skill.lock.destructive && !Skill.volumeStep(10).destructive)
+        let volumeScript = try Skills.script(.volumeSet(30), front: nil)
+        precondition(volumeScript.contains("output volume 30"))
+        precondition((try? Skills.script(.closeWindows(nil), front: nil)) == nil)
         var trip = FlightRequest.parse("Find me flights from London to Amsterdam")!
         precondition(trip.from == "London" && trip.to == "Amsterdam" && !trip.ready)
         precondition(!trip.safari)

@@ -33,7 +33,7 @@ move it over there => clarify"""
 TARGETS = {'note':'notes?', 'document':'textedit|document', 'mail':'e-?mail', 'message':'messages?', 'save':'save|export'}
 DRAFT = {'note':'note', 'mail':'e-?mail', 'message':'message|text', 'document':'document'}
 NO_ARG = {'chat','clarify','time','display','cursor','windows','tabs','calendar','page'}
-TOOLS = NO_ARG | set(DRAFT) | {'files','read','launch','web'}
+TOOLS = NO_ARG | set(DRAFT) | {'files','read','launch','web','skill'}
 BLOCK = re.compile(r"^(?:(?:please|can you|can u|could you|would you)\s+)*(?:delete|erase|empty|wipe|purchase|buy|pay|send|submit|publish|transfer|install|uninstall|remove)\b", re.I)
 
 
@@ -49,7 +49,51 @@ def split_request(request):
     return request, ''
 
 
+FILLER = r'^(?:(?:please|pls|plz|can you|can u|could you|would you|hey|just|go ahead and)\s+)*'
+APP = r"([\w][\w .&'+-]{0,38}?)"
+
+
+def skill_arg(q):
+    """Deterministic fast path: 'volume up', 'quit Safari', ... or '' when q is not a skill request."""
+    q = re.sub(FILLER, '', q.strip(" .?!"), flags=re.I)
+    low = q.lower()
+    m = re.search(r'\bvolume\b.*?\b(?:to|at)\s+(\d{1,3})\s*(?:%|percent)?|\bvolume\s+(\d{1,3})\b|\b(\d{1,3})\s*(?:%|percent)\s+volume', low)
+    if m:
+        return 'volume set ' + next(g for g in m.groups() if g)
+    if re.search(r'\bunmute\b', low):
+        return 'volume unmute'
+    if re.fullmatch(r'(?:mute|silence)(?: (?:the |my )?(?:volume|sound|audio|mac|computer|laptop|speakers?))?', low):
+        return 'volume mute'
+    if re.search(r'\b(?:volume|sound)\b|\blouder\b|\bquieter\b', low):
+        if re.search(r'\b(?:up|raise|increase|louder|higher|crank|bump)\b', low):
+            return 'volume up'
+        if re.search(r'\b(?:down|lower|decrease|quieter|softer|reduce|lessen)\b', low):
+            return 'volume down'
+    if re.search(r'\b(?:dark|night) mode\b|\bgo dark\b|\blight mode\b', low):
+        if re.search(r'\blight mode\b|\b(?:off|disable|exit|leave|stop)\b', low):
+            return 'dark off'
+        return 'dark toggle' if re.search(r'\b(?:toggle|switch|flip)\b', low) else 'dark on'
+    if re.search(r'\b(?:screenshot|screen shot|screen capture|capture (?:my |the )?screen)\b', low) and re.match(r'(?:take|grab|capture|snap|make|screenshot|screen)', low):
+        return 'screenshot'
+    m = re.fullmatch(r'(?:close|shut)(?: all| every)?(?: of)?(?: my| the)? windows(?: (?:of|in|for|from) (?:the )?' + APP + r')?(?: app)?', q, re.I)
+    if m:
+        return 'close windows' + (' ' + m.group(1).strip() if m.group(1) else '')
+    if re.fullmatch(r'(?:minimi[sz]e|hide)(?: all| every)?(?: of)?(?: my| the)? windows', low):
+        return 'minimise'
+    m = re.fullmatch(r'(?:quit|exit)\s+(?:the |my )?(?!all\b|every)' + APP + r'(?: app(?:lication)?)?', q, re.I)
+    if m:
+        return 'quit ' + m.group(1).strip()
+    m = re.fullmatch(r'hide\s+(?:the |my )?(?!all\b|every)' + APP + r'(?: app(?:lication)?)?', q, re.I)
+    if m:
+        return 'hide ' + m.group(1).strip()
+    if re.search(r'\block (?:my |the )?(?:screen|mac|computer|laptop)\b', low):
+        return 'lock'
+    return ''
+
+
 def tool_for(q):
+    if skill_arg(q):
+        return 'skill'
     low = q.lower().strip(" .?!")
     if len(low.split()) < 2 and low not in {"hello", "hey", "hi", "thanks"}:
         return 'clarify'
@@ -84,6 +128,8 @@ def tool_for(q):
 def argument(tool, q):
     if tool in NO_ARG:
         return ''
+    if tool == 'skill':
+        return skill_arg(q)
     if tool == 'web':
         # small model cleans typos/filler into a real search query; fall back to the raw text
         clean = assistant.generate("Rewrite the request as a short web search query. Fix typos. Keep every place, date and constraint. Output only the query.",q,32).strip(' ."\n')
@@ -119,4 +165,4 @@ def plan(request):
     arg = argument(tool,prompt)
     if tool in ('files','launch','read') and (not arg or arg.lower() not in prompt.lower()):
         tool,arg = 'clarify',''
-    return json.dumps(dict(tool=tool,arg=arg,then=follow if tool != follow and tool not in ('chat','clarify') else ''))
+    return json.dumps(dict(tool=tool,arg=arg,then=follow if tool != follow and tool not in ('chat','clarify','skill') else ''))
