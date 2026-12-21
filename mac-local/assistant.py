@@ -8,9 +8,12 @@ import subprocess
 import sys
 import time
 
-os.environ["HF_HUB_OFFLINE"] = "1"
+if "--download" not in sys.argv:  # models are fetched only by the explicit --download step
+    os.environ["HF_HUB_OFFLINE"] = "1"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "controllers"))
-MODEL = "mlx-community/Qwen3-1.7B-4bit"
+DEFAULT_MODEL = "mlx-community/Qwen3-1.7B-4bit"
+# Settings ▸ AI model sets NOCA_MODEL (Hugging Face MLX repo id or a local folder) and NOCA_ADAPTER=off.
+MODEL = os.environ.get("NOCA_MODEL", "").strip() or DEFAULT_MODEL
 APPS = {
     "calculator": "com.apple.calculator", "notes": "com.apple.Notes",
     "calendar": "com.apple.iCal", "safari": "com.apple.Safari",
@@ -25,7 +28,9 @@ ADAPTER = Path(__file__).resolve().parent / "train" / "adapters"
 @cache
 def brain():
     from mlx_lm import load
-    return load(MODEL, adapter_path=str(ADAPTER) if (ADAPTER / "adapters.safetensors").exists() else None)
+    # The shipped router adapter was trained on Qwen3-1.7B only; any other model runs without it.
+    tuned = MODEL == DEFAULT_MODEL and os.environ.get("NOCA_ADAPTER") != "off" and (ADAPTER / "adapters.safetensors").exists()
+    return load(MODEL, adapter_path=str(ADAPTER) if tuned else None)
 
 
 def lora(model, on):
@@ -141,10 +146,15 @@ def main():
     parser.add_argument("request", nargs="?")
     parser.add_argument("--audio", help="Transcribe a local audio file as a command")
     parser.add_argument("--health", action="store_true", help="Load the model and prove it generates")
+    parser.add_argument("--download", action="store_true", help="Fetch the configured model, then run --health")
     parser.add_argument("--speak", action="store_true")
     parser.add_argument("--preview", action="store_true", help="Disable all app and clipboard changes")
     args = parser.parse_args()
-    if args.health:
+    if args.download:
+        from huggingface_hub import snapshot_download
+        if not Path(MODEL).is_dir():
+            print("Downloaded to", snapshot_download(MODEL), flush=True)
+    if args.health or args.download:
         line = health()
         print(line)
         sys.exit(0 if line.startswith("OK") else 1)

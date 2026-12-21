@@ -1,0 +1,73 @@
+import SwiftUI
+
+/// Settings ▸ AI model. Empty id = the bundled, router-tuned Qwen3-1.7B. Anything else is a
+/// Hugging Face MLX repo id (e.g. mlx-community/Qwen3-4B-4bit) or a local model folder.
+struct ModelSettings: View {
+    @AppStorage("modelID") private var modelID = ""
+    @AppStorage("modelAdapter") private var adapter = true
+    @State private var field = ""
+    @State private var status = ""
+    @State private var working = false
+    private var custom: Bool { !modelID.isEmpty }
+
+    @State private var mine = false
+
+    var body: some View {
+        Group {
+            Picker("Model", selection: $mine) {
+                Text("Trained Qwen3 1.7B (recommended)").tag(false)
+                Text("My own model").tag(true)
+            }.pickerStyle(.radioGroup).onChange(of: mine) { _, now in
+                if !now && custom { modelID = ""; field = ""; changed() }
+            }
+            if !mine {
+                Toggle("Use the trained router adapter", isOn: $adapter).onChange(of: adapter) { _, _ in changed() }
+                Text("Fine-tuned to pick the right tool. Turn off to run the plain 1.7B.").font(.caption).foregroundStyle(.secondary)
+            } else {
+                TextField("Hugging Face MLX repo or folder", text: $field, prompt: Text("mlx-community/Qwen3-4B-4bit"))
+                    .onSubmit(apply)
+                HStack {
+                    Button(working ? "Working…" : "Download & use") { apply() }.disabled(working || field.trimmingCharacters(in: .whitespaces).isEmpty)
+                    Button("Choose folder…") {
+                        let panel = NSOpenPanel()
+                        panel.canChooseDirectories = true; panel.canChooseFiles = false
+                        if panel.runModal() == .OK, let url = panel.url { field = url.path }
+                    }.disabled(working)
+                }
+                Text("Custom models run without the trained adapter, so tool routing may be less accurate. Keep it near 2 GB or less on an 8 GB Mac. Nothing is downloaded until you press the button.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            if !status.isEmpty { Text(status).font(.caption).textSelection(.enabled) }
+        }.onAppear { field = modelID; mine = custom }
+    }
+
+    func changed() { NotificationCenter.default.post(name: .init("modelChanged"), object: nil) }
+
+    /// Downloads and health-checks in a throwaway process; the choice is saved only if it generates.
+    func apply() {
+        let id = field.trimmingCharacters(in: .whitespaces)
+        guard !id.isEmpty, !working else { return }
+        working = true; status = "Downloading and testing \(id)…"
+        Task.detached {
+            let process = Process(), pipe = Pipe()
+            process.currentDirectoryURL = root
+            process.executableURL = root.appendingPathComponent("mac-local/.venv/bin/python")
+            process.arguments = ["-u", "mac-local/assistant.py", "--download"]
+            var env = ProcessInfo.processInfo.environment
+            env["NOCA_MODEL"] = id
+            process.environment = env
+            process.standardOutput = pipe; process.standardError = pipe
+            let line: String
+            if (try? process.run()) == nil { line = "Could not start the model test." } else {
+                let out = pipe.fileHandleForReading.readDataToEndOfFile()
+                process.waitUntilExit()
+                let text = String(decoding: out, as: UTF8.self).split(separator: "\n").last.map(String.init) ?? ""
+                line = process.terminationStatus == 0 ? text : "FAIL · " + String(text.suffix(200))
+            }
+            await MainActor.run {
+                working = false; status = line
+                if line.hasPrefix("OK") { modelID = id; changed() }
+            }
+        }
+    }
+}

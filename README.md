@@ -24,6 +24,7 @@ open "NOCA Mac.app"
 
 - `⌃⌥Space` opens the assistant from anywhere; `⌘D` dictates.
 - Try: “What is my screen resolution?”, “Open Calculator”, “Find me flights to Amsterdam”.
+- **Your own model.** Tools ▸ AI model: keep the trained Qwen3 1.7B (with or without its router adapter), or choose *My own model* and enter any MLX repo from Hugging Face (e.g. `mlx-community/Qwen3-4B-4bit`) or a local folder. Nothing downloads until you press *Download & use*; the choice is saved only if the model passes a test generation. Custom models run without the trained adapter, so routing may be less accurate (Qwen3-0.6B-4bit tested: loads and answers). Command line: `NOCA_MODEL=<repo-or-folder> mac-local/.venv/bin/python mac-local/assistant.py --download`.
 - Sidebar badge shows **Model running** after a successful self-test (also Activity ▸ Test model now, or `mac-local/.venv/bin/python mac-local/assistant.py --health`).
 - Browser page ▸ **Use Safari** drives your real Safari. Reading pages back needs Safari ▸ Develop ▸ Allow JavaScript from Apple Events.
 

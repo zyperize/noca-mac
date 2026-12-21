@@ -25,6 +25,8 @@ actor Engine {
             process.arguments = ["-u", "mac-local/worker.py"]
             var env = ProcessInfo.processInfo.environment
             env["PATH"] = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+            env["NOCA_MODEL"] = UserDefaults.standard.string(forKey: "modelID") ?? ""
+            if UserDefaults.standard.object(forKey: "modelAdapter") as? Bool == false { env["NOCA_ADAPTER"] = "off" }
             process.environment = env
             process.standardInput = stdin
             process.standardOutput = stdout
@@ -330,7 +332,7 @@ struct Home: View {
                 }
             }.padding(16).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22))
                 .overlay(RoundedRectangle(cornerRadius: 22).stroke(.quaternary)).padding(.horizontal, 24)
-            Text("Qwen3 1.7B  ·  MLX    /    Whisper English    /    Web requests go online")
+            Text("\(UserDefaults.standard.string(forKey: "modelID").flatMap { $0.isEmpty ? nil : $0.split(separator: "/").last.map(String.init) } ?? "Qwen3 1.7B")  ·  MLX    /    Whisper English    /    Web requests go online")
                 .font(.caption).foregroundStyle(.secondary).padding(14)
         }.onAppear { typing = true }
     }
@@ -345,6 +347,7 @@ struct Tools: View {
     var body: some View {
         Form {
             Section("Help") { Button("Show welcome walkthrough") { NotificationCenter.default.post(name: .init("showWelcome"), object: nil) } }
+            Section("AI model") { ModelSettings() }
             Section("Attention") { NotificationSetting() }
             Section("NOCA command line") {
                 row("Interactive console", "terminal", "tui")
@@ -439,6 +442,9 @@ struct Tools: View {
                    app.processIdentifier != getpid(), app.activationPolicy == .regular { MacTools.target = app }
             }
             .onReceive(NotificationCenter.default.publisher(for: .init("showWelcome"))) { _ in showWelcome = true }
+            .onReceive(NotificationCenter.default.publisher(for: .init("modelChanged"))) { _ in
+                Task { await session.engine.shutdown(); await session.checkModel() }
+            }
             .onReceive(session.performance.$highPressure) { high in
                 if high && !session.locked { session.unload() }
             }
