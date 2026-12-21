@@ -1,0 +1,187 @@
+"""Small, offline, single-turn Mac assistant using NOCA's native provider."""
+import argparse
+from functools import cache
+import os
+import re
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+os.environ["HF_HUB_OFFLINE"] = "1"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "controllers"))
+MODEL = "mlx-community/Qwen3-1.7B-4bit"
+APPS = {
+    "calculator": "com.apple.calculator", "notes": "com.apple.Notes",
+    "calendar": "com.apple.iCal", "safari": "com.apple.Safari",
+    "textedit": "com.apple.TextEdit", "finder": "com.apple.finder",
+}
+TOOLS = ["display", "cursor", "windows", "time", *APPS, "chat"]
+
+
+ADAPTER = Path(__file__).resolve().parent / "train" / "adapters"
+
+
+@cache
+def brain():
+    from mlx_lm import load
+    return load(MODEL, adapter_path=str(ADAPTER) if (ADAPTER / "adapters.safetensors").exists() else None)
+
+
+def lora(model, on):
+    """The router adapter only knows labels; switch it off for chat, drafts and summaries."""
+    for _, m in model.named_modules():
+        if hasattr(m, "lora_a") and hasattr(m, "scale"):
+            m.__dict__.setdefault("_scale", m.scale)
+            m.scale = m._scale if on else 0.0
+
+
+def generate(system, request, limit, think=False, router=False):
+    from mlx_lm import generate as infer
+    model, tokenizer = brain()
+    lora(model, router)
+    prompt = tokenizer.apply_chat_template(
+        [{"role": "system", "content": system}, {"role": "user", "content": request}],
+        tokenize=False, add_generation_prompt=True, enable_thinking=think)
+    out = infer(model, tokenizer, prompt=prompt, max_tokens=limit, verbose=False)
+    return re.sub(r"<think>.*?(</think>|$)", "", out, flags=re.S).strip()
+
+
+def health():
+    """Prove the model really generates: one tiny round trip."""
+    import resource
+    start = time.monotonic()
+    out = generate("Reply with exactly: PONG", "ping", 6)
+    ms = round((time.monotonic() - start) * 1000)
+    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1_000_000
+    ok = "PONG" in out.upper()
+    return f"{'OK' if ok else 'FAIL'} · {MODEL.split('/')[-1]} · {ms} ms · {rss} MB · reply: {out[:20]!r}"
+
+
+def route(request):
+    choice = generate(
+        "Classify the request. Output exactly one label. display = screen size or resolution. "
+        "cursor = mouse location. windows = list visible apps. time = current time or date. "
+        "For a request to open or focus a supported app output its lowercase name. "
+        "For anything else output chat. Allowed labels: " + ", ".join(TOOLS),
+        request, 10).lower().strip(". ")
+    return choice if choice in TOOLS else "chat"
+
+
+def observe(tool):
+    from computer_controller.platforms.macos.native import PyObjCMacNativeApi
+    api = PyObjCMacNativeApi()
+    deadline = time.monotonic_ns() + 3_000_000_000
+    if tool == "display":
+        return ". ".join(f"Display {d.display_id} is {d.bounds.width} by "
+                         f"{d.bounds.height} points at {d.scale:g}x scale"
+                         for d in api.screen_geometry(deadline).displays)
+    if tool == "cursor":
+        p = api.cursor(deadline)
+        return f"The pointer is at {p.x}, {p.y}."
+    names = sorted({w.app_name for w in api.windows(deadline)
+                    if w.layer == 0 and w.on_screen and w.app_name})
+    return "Visible apps include " + ", ".join(names) if names else "No visible apps detected."
+
+
+def approve(action, preview):
+    if preview or not sys.stdin.isatty():
+        return False
+    return input(action + " [y/N] ").strip().lower() == "y"
+
+
+def answer(request, preview=False):
+    tool = route(request)
+    if tool in APPS:
+        if not approve(f"Open {tool}?", preview):
+            return f"Proposed opening {tool}. No action taken."
+        subprocess.run(["/usr/bin/open", "-b", APPS[tool]], check=True)
+        return f"Requested {tool}."
+    return run_tool(tool, request)
+
+
+def run_tool(tool, request):
+    if tool == "time":
+        return time.strftime("%A, %B %d, %Y, %I:%M %p")
+    if tool == "chat":
+        return generate("You are NOCA, a sharp, direct assistant on the user's Mac. Answer the question "
+                        "in 1-4 plain sentences. Give the answer first. Fix obvious typos silently. "
+                        "If you are not sure of a fact, say so instead of guessing; never invent dates, "
+                        "numbers or names. Never claim to have opened, searched or changed anything.", request, 600, think=True)
+    return observe(tool)
+
+
+@cache
+def ears():
+    from faster_whisper import WhisperModel
+    return WhisperModel("tiny.en", device="cpu", compute_type="int8", local_files_only=True)
+
+
+def transcribe(source=None):
+    if source is None:
+        import numpy as np
+        import sounddevice as sd
+        chunks = []
+        def record(data, frames, timing, status):
+            chunks.append(data[:, 0].copy())
+        with sd.InputStream(samplerate=16000, channels=1, dtype="float32", callback=record):
+            print("Listening for up to 30 seconds. Press Return to finish.", flush=True)
+            import select
+            if select.select([sys.stdin], [], [], 30)[0]:
+                sys.stdin.readline()
+        if not chunks:
+            return ""
+        source = np.concatenate(chunks)
+    parts, _ = ears().transcribe(source, language="en", beam_size=1, vad_filter=True)
+    return "".join(p.text for p in parts).strip()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("request", nargs="?")
+    parser.add_argument("--audio", help="Transcribe a local audio file as a command")
+    parser.add_argument("--health", action="store_true", help="Load the model and prove it generates")
+    parser.add_argument("--speak", action="store_true")
+    parser.add_argument("--preview", action="store_true", help="Disable all app and clipboard changes")
+    args = parser.parse_args()
+    if args.health:
+        line = health()
+        print(line)
+        sys.exit(0 if line.startswith("OK") else 1)
+    once = args.request is not None or args.audio is not None
+    if not once:
+        print("NOCA Mac • Type a question or press Return to talk.\n"
+              "/dictate records text for the clipboard • /quit exits")
+    while True:
+        try:
+            line = (args.request or "") if once else input("\nYou › ").strip()
+            if not once and line == "/quit":
+                return
+            dictate = line == "/dictate" and not once
+            if args.audio or not line or dictate:
+                line = transcribe(args.audio)
+                print("Heard ›", line)
+                if not line:
+                    if once:
+                        raise ValueError("No speech detected")
+                    continue
+                if dictate:
+                    if approve("Replace clipboard with this text?", args.preview):
+                        subprocess.run(["/usr/bin/pbcopy"], input=line, text=True, check=True)
+                    continue
+            reply = answer(line[:2000], args.preview)
+            print("Mac ›", reply)
+            if args.speak:
+                subprocess.run(["/usr/bin/say"], input=reply, text=True, check=True)
+            if once:
+                return
+        except (KeyboardInterrupt, EOFError):
+            return
+        except Exception as exc:
+            if once:
+                raise
+            print("Could not complete request:", exc, file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,261 @@
+import SwiftUI
+import WebKit
+
+struct Intent: Decodable, Equatable {
+    let tool: String
+    var arg = ""
+    var then = ""
+
+    static let tools: Set<String> = ["web","page","files","read","launch","note","mail","message","document",
+                                     "calendar","tabs","windows","cursor","display","time","chat","clarify"]
+    static let drafts = ["note":"Notes draft ", "mail":"Mail draft ", "message":"Messages draft ", "document":"TextEdit document "]
+    static func decode(_ raw: String, request: String) throws -> Self {
+        guard let start = raw.firstIndex(of: "{"), let end = raw.lastIndex(of: "}"), start < end,
+              var result = try? JSONDecoder().decode(Self.self, from: Data(raw[start...end].utf8)),
+              tools.contains(result.tool), result.arg.count <= 1000 else {
+            throw ActionError("I couldn’t match that to a tool. Try a shorter request or pick a command.")
+        }
+        let targets = ["save":"save|export", "note":"notes?", "document":"textedit|document", "mail":"mail|email", "message":"message|imessage"]
+        let followUp = result.then
+        result.then = ""
+        if let target = targets[followUp],
+           request.range(of: "(?i)\\b(" + target + ")\\b", options: .regularExpression) != nil,
+           request.range(of: #"(?i)\b(save|put|draft|copy|write|export|add|create|make|paste)\b"#, options: .regularExpression) != nil {
+            result.then = followUp
+        }
+        if result.tool == "web" && result.arg.isEmpty { result.arg = request }
+        return result
+    }
+
+    static func privateRequest(_ s: String) -> Bool {
+        s.range(of: #"(?i)(\b(my|our|passwords?|credentials?|secret|token|keychain|clipboard|emails?|messages?|inbox|contacts?|files?|folders?|documents?|downloads?|desktop|finder|local|macbook|calendar|notes|passport|account|api key|private|ssn)\b|@|/Users/|~/|\d{7,})"#, options: .regularExpression) != nil
+    }
+
+    static func direct(_ input: String) -> Self? {
+        let q = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        let lower = q.lowercased()
+        if lower.hasPrefix("browser search ") { return Self(tool: "web", arg: String(q.dropFirst(15))) }
+        if lower.hasPrefix("ask page ") { return Self(tool: "page", arg: String(q.dropFirst(9))) }
+        guard !q.contains("|"), !privateRequest(q), q.count <= 240, !q.contains("\n"),
+              q.range(of: #"(?i)\b(then|and (?:save|draft|send|open|write|put)|on this (?:mac|page)|this website|this page|in safari|on my|in the folder)\b"#, options: .regularExpression) == nil else { return nil }
+        let stripped = q.replacingOccurrences(of: #"(?i)^(?:(?:hey|please|can you|can u|could you|would you|will you|could u|pls)[, ]+)*(?:find(?: me)?|look up|look for|search(?: the web)?(?: for)?|google|research|compare prices for|show me where to get)\s+"#, with: "", options: .regularExpression)
+        if stripped != q && !stripped.isEmpty { return Self(tool: "web", arg: stripped) }
+        return nil
+    }
+}
+
+struct WebHit: Identifiable {
+    let title: String
+    let url: URL
+    let snippet: String
+    var id: String { url.absoluteString }
+}
+
+extension WebTools {
+    func searchHits() async throws -> [WebHit] {
+        let values = try await evaluate("""
+            const hits = [];
+            for (const a of document.querySelectorAll('a[href]')) {
+              let u = new URL(a.href);
+              const redirect = u.hostname==='www.google.com' && u.pathname==='/url';
+              const h = a.querySelector('h3') || a.closest('h3') || (a.matches('[data-testid="result-title-a"],.result__a') ? a : null);
+              if ((!h && !redirect) || !a.getClientRects().length) continue;
+              const clean = s => (s || '').trim().replace(/\\s+/g,' ');
+              const title = clean((h || a).innerText).slice(0,175);
+              if (redirect) {
+                const target=u.searchParams.get('url') || u.searchParams.get('q');
+                if(target?.startsWith('https://')) { try { u=new URL(target); } catch { continue; } }
+              }
+              if (u.hostname==='maps.google.com' || /^(❯|›|more results|view all)/i.test(title)) continue;
+              if (!title || u.protocol !== 'https:' || (!redirect && u.hostname === location.hostname)) continue;
+              let snippet = '';
+              for(let e=a.parentElement, i=0; e && i<7; i++,e=e.parentElement){
+                if(e.querySelectorAll('h3').length>1 || e.querySelectorAll('a[href*="/url?"]').length>1) break;
+                const desc=e.querySelector('[data-sncf], .VwiC3b, [data-content-feature="1"], .result__snippet, [data-result="snippet"]');
+                if(desc && desc.innerText.trim()){snippet=desc.innerText.trim();break;}
+                const body=clean(e.innerText);
+                const label=clean(a.innerText);
+                if(body.startsWith(label) && body.length>label.length+20) {snippet=body.slice(label.length);break;}
+              }
+              const domain = clean(a.innerText).slice(title.length).trim().split(' ')[0];
+              const source = /^[a-z0-9.-]+[.][a-z]+$/i.test(domain) ? domain : '';
+              hits.push({title:source ? title+' · '+source : title,url:u.href,snippet:clean(snippet).slice(0,230)});
+              if(hits.length>=16) break;
+            }
+            return hits;
+            """)
+        var seen = Set<String>()
+        return (values as? [[String:String]] ?? []).compactMap { row -> WebHit? in
+            guard let raw = row["url"], let url = URL(string: raw), Self.allowed(url), url.scheme == "https",
+                  raw.count < 4096, seen.insert(raw).inserted, let title = row["title"] else { return nil }
+            return WebHit(title: title, url: url, snippet: row["snippet"] ?? "")
+        }.prefix(5).map { $0 }
+    }
+}
+
+@MainActor extension Session {
+    func approvePlan(_ title: String, _ detail: String) -> Bool {
+        let alert = NSAlert()
+        alert.messageText = title
+        alert.informativeText = detail
+        alert.addButton(withTitle: "Continue")
+        alert.addButton(withTitle: "Cancel")
+        Attention.ping()
+        defer { Attention.clear() }
+        return alert.runModal() == .alertFirstButtonReturn
+    }
+
+    func lookup(_ query: String, inferred: Bool) async throws -> String {
+        guard !query.isEmpty else { throw ActionError("What should I search for?") }
+        if inferred || Intent.privateRequest(query) || query.count > 240 {
+            guard approvePlan("Search Google in the built-in browser?", query) else { return "Cancelled." }
+        }
+        currentTrip = nil
+        webHits = []
+        if useSafari { return try await lookupInSafari(query) }
+        busy = "Searching the web…"
+        var c = URLComponents(string: "https://www.google.com/search")!
+        c.queryItems = [URLQueryItem(name:"q",value:query),URLQueryItem(name:"hl",value:"en")]
+        c.percentEncodedQuery = c.percentEncodedQuery?.replacingOccurrences(of:"+",with:"%2B")
+        try browser.open(c.url!)
+        page = "Browser"
+        try await checkBrowser()
+        for attempt in 0..<6 {
+            try await checkpoint()
+            guard let address = browser.webView.url, address.host == "www.google.com", address.path == "/search",
+                  let sent = URLComponents(url:address, resolvingAgainstBaseURL:false)?.queryItems?.first(where: { $0.name == "q" })?.value,
+                  sent == query || sent.replacingOccurrences(of:"+",with:" ") == query else {
+                return "The page changed. Review it in Browser before continuing."
+            }
+            let hits = try await browser.searchHits()
+            if !hits.isEmpty {
+                webHits = hits
+                page = "Assistant"
+                let lines = hits.enumerated().map { index, hit in
+                    "\(index+1). \(hit.title)" + (hit.url.host == "www.google.com" ? "" : " · " + (hit.url.host ?? "")) + (hit.snippet.isEmpty ? "" : "\n" + hit.snippet)
+                }
+                return "Web results for “" + query + "”\n\n" + lines.joined(separator: "\n\n") + "\n\nOpen a result below to check details on the site."
+            }
+            if attempt < 5 { try await Task.sleep(for: .milliseconds(300)); try await checkBrowser() }
+        }
+        return "I opened the search but couldn’t extract individual results. Review the page in Browser."
+    }
+
+    /// Safari mode: the search runs in the user's real Safari window. Reading it back needs
+    /// Safari ▸ Develop ▸ Allow JavaScript from Apple Events; without it we just open the page.
+    func lookupInSafari(_ query: String) async throws -> String {
+        busy = "Searching in Safari…"
+        var c = URLComponents(string: "https://www.google.com/search")!
+        c.queryItems = [URLQueryItem(name:"q",value:query),URLQueryItem(name:"hl",value:"en")]
+        try await SafariTools.open(c.url!)
+        try await Task.sleep(for: .seconds(2))
+        guard let page = try? await SafariTools.currentPage() else {
+            return "Opened Google for “\(query)” in Safari. Turn on Develop ▸ Allow JavaScript from Apple Events if you want me to read results back."
+        }
+        return try await summarize(page.text, goal: query)
+    }
+
+    func openHit(_ index: Int) async throws -> String {
+        guard webHits.indices.contains(index) else { throw ActionError("Choose one of the listed results.") }
+        let hit = webHits[index]
+        busy = "Opening \(hit.url.host ?? "result")…"
+        page = "Browser"
+        try browser.open(hit.url)
+        try await checkBrowser()
+        return "Opened \(hit.title). Ask about this page below."
+    }
+
+    func inferAction(_ request: String) async throws -> String {
+        busy = "Choosing a tool…"
+        let raw = try await model(["mode":"plan","text":request])
+        let plan = try Intent.decode(raw, request: request)
+        let text: String
+        switch plan.tool {
+        case "web":
+            text = try await lookup(plan.arg, inferred: true)
+        case "page":
+            guard approvePlan("Read the current browser page locally?", browser.webView.url?.host ?? "NOCA browser") else { return "Cancelled." }
+            text = try await runNativeStep("Ask page " + request,tool:nil) ?? "No page open."
+        case "windows","cursor","display","time":
+            text = try await model(["tool":plan.tool,"text":request])
+        case "chat":
+            return try await model(["tool":"chat","text":request])
+        case "clarify":
+            return "What should I work with? Give me a website, a file in a selected folder, or an app and the action you want."
+        default:
+            let commands = ["calendar":"Calendar today","tabs":"List Safari tabs","files":"Search | "+plan.arg,
+                            "read":"Read | "+plan.arg,"launch":"Open app "+plan.arg]
+            if ["files","read","launch"].contains(plan.tool) && (plan.arg.isEmpty || plan.arg.contains("|")) {
+                throw ActionError("Which file or app do you mean?")
+            }
+            if ["files","read","calendar","tabs"].contains(plan.tool), let preview = commands[plan.tool] {
+                guard approvePlan("Use this local tool?", preview) else { return "Cancelled." }
+            }
+            let command: String
+            if let draft = Intent.drafts[plan.tool], !plan.arg.isEmpty { command = draft + plan.arg }
+            else if let action = commands[plan.tool] { command = action }
+            else { throw ActionError("Please include the text you want to draft.") }
+            guard let value = try await runNativeStep(command, tool:nil) else { throw ActionError("No matching action.") }
+            text = value
+        }
+        guard !plan.then.isEmpty, text != "Cancelled.", !text.isEmpty else { return text }
+        try await checkpoint()
+        if plan.then == "save" {
+            return text + "\n\n" + (try files.save(text, name:"NOCA results.txt"))
+        }
+        if let prefix = Intent.drafts[plan.then] {
+            let action = try await MacTools.handle(prefix + String(text.prefix(3000))) ?? "Draft unavailable."
+            return text + "\n\n" + action
+        }
+        return text
+    }
+}
+
+extension WebTools {
+    // Keep references in WebKit's isolated world. User text is passed as data.
+    func control(_ requested: String, value: String? = nil) async throws -> String {
+        try await waitUntilReady()
+        let snapshot = try await currentPage()
+        let label = requested.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !label.isEmpty, label.count < 150 else { throw Failure.message("Give the exact visible control name.") }
+        let name = UUID().uuidString
+        let result = try await evaluate("""
+            const norm = s => (s || '').trim().replace(/[→↗›»]+$/g,'').trim().replace(/\\s+/g,' ').toLowerCase();
+            const title = e => norm(e.getAttribute('aria-label') || e.labels?.[0]?.innerText || e.innerText || e.placeholder || e.title || (e.type==='submit'?e.value:''));
+            const selector = fill ? 'textarea,input[type=text],input[type=search],input:not([type])' : 'button,a[href],[role=button],input[type=submit],input[type=button]';
+            const matches = [...document.querySelectorAll(selector)].filter(e=>e.getClientRects().length && !e.disabled && title(e)===norm(label));
+            if(matches.length!==1) return 'No unique visible match. Use the exact label or take over in Browser.';
+            const e=matches[0];
+            if (fill && (e.readOnly || /password|card|secret|otp|verification|one.time|pin|token|cc-|cvv/i.test([e.autocomplete,e.name,e.id,title(e)].join(' ')))) return 'Enter sensitive values yourself in Browser.';
+            if(!fill && /^(pay|confirm payment|place order|buy|book now|send|publish|delete|erase|transfer|sign in|log in|allow|grant|accept|agree)\\b/i.test(title(e))) return 'Please complete this action yourself in Browser.';
+            if(e.href && !/^https?:/.test(e.href)) return 'Unsupported link.';
+            globalThis.__nocaPending={e,name,title,original:title(e),href:e.href,location:location.href};
+            return '';
+            """, arguments:["fill":value != nil,"label":label,"name":name])
+        guard let message = result as? String, message.isEmpty else { throw Failure.message(result as? String ?? "Couldn’t locate that control.") }
+        let alert = NSAlert()
+        alert.messageText = value == nil ? "Click “\(label)”?" : "Fill “\(label)”?"
+        alert.informativeText = (snapshot.url.host ?? "Browser") + (value.map { "\n" + $0 } ?? "")
+        alert.addButton(withTitle:"Continue")
+        alert.addButton(withTitle:"Cancel")
+        Attention.ping()
+        defer { Attention.clear() }
+        guard alert.runModal() == .alertFirstButtonReturn else { return "Cancelled." }
+        try Task.checkCancellation()
+        guard webView.url == snapshot.url else { throw Failure.message("The page changed. Try again.") }
+        let applied = try await evaluate("""
+            const p=globalThis.__nocaPending;
+            delete globalThis.__nocaPending;
+            if(!p || p.name!==name || p.location!==location.href || !p.e.isConnected || p.e.disabled || !p.e.getClientRects().length || p.e.href!==p.href || p.title(p.e)!==p.original) return false;
+            if(fill) {
+              if(!['text','search','textarea'].includes(p.e.type)) return false;
+              p.e.focus(); p.e.value=value;
+              for(const type of ['input','change']) p.e.dispatchEvent(new Event(type,{bubbles:true}));
+              return p.e.value===value;
+            }
+            p.e.click(); return true;
+            """,arguments:["name":name,"fill":value != nil,"value":value ?? ""])
+        guard applied as? Bool == true else { throw Failure.message("The control changed. Check Browser before retrying.") }
+        return value == nil ? "Clicked \(label). Check Browser for the result." : "Filled \(label)."
+    }
+}

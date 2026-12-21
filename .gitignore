@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.cache/
+upstream/
+controllers
+noca
+*.app/
+launch/
+.DS_Store
+mac-local/train/*.jsonl
+mac-local/train/*/
+!mac-local/train/adapters/
+mac-local/train/*.log
+mac-local/train/*.out

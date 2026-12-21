@@ -1,0 +1,80 @@
+import Foundation
+
+@main struct Checks {
+    @MainActor static func main() async throws {
+        for (request, query) in [
+            ("can u find me movie tickets in paris tonight","movie tickets in paris tonight"),
+            ("Could you look up jazz gigs in Madrid?", "jazz gigs in Madrid?"),
+            ("Please find train times to Ghent", "train times to Ghent"),
+            ("Search for hiking", "hiking")
+        ] {
+            precondition(Intent.direct(Commands.normalize(request)) == Intent(tool:"web",arg:query))
+        }
+        for request in ["Find my email", "find my passwords", "find me ~/foo", "what is 4+7", "find files named invoice"] {
+            precondition(Intent.direct(Commands.normalize(request)) == nil)
+        }
+        let unsolicited = try Intent.decode(#"{"tool":"web","arg":"Louvre","then":"save"}"#,request:"when is the Louvre open?")
+        precondition(unsolicited.then == "")
+        let requested = try Intent.decode(#"{"tool":"calendar","arg":"","then":"note"}"#,request:"Put my appointments in a note")
+        precondition(requested.then == "note")
+        precondition((try? Intent.decode(#"{"tool":"shell","arg":"whoami","then":""}"#,request:"test")) == nil)
+        var trip = FlightRequest.parse("Find me flights from London to Amsterdam")!
+        precondition(trip.from == "London" && trip.to == "Amsterdam" && !trip.ready)
+        precondition(!trip.safari)
+        precondition(Commands.normalize("Open example.com") == "browser open example.com")
+        precondition(Commands.normalize("Open example.com in Safari") == "safari open example.com")
+        precondition(Commands.normalize("Search for hiking") == "browser search hiking")
+        precondition(NeedsUser.challenge(URL(string: "https://consent.google.com/")!, text: "", safari: false)?.target == .browser)
+        precondition(NeedsUser.challenge(URL(string: "https://example.com/login")!, text: "", safari: true)?.target == .safari)
+        precondition(NeedsUser.challenge(URL(string: "https://example.com")!, text: "Sign in", safari: false) == nil)
+        trip.datesChecked = true
+        precondition(trip.ready)
+        let df = DateFormatter()
+        df.locale = Locale(identifier: "en_US_POSIX")
+        df.dateFormat = "MMM d"
+        let sample = """
+        \(df.string(from: trip.departure)) \(df.string(from: trip.returning))
+        Round trip
+        London
+        Amsterdam
+        7:40 AM
+        STN
+        9:50 AM
+        AMS
+        €158
+        round trip
+        Nonstop1 hr 10 mineasyJet
+        6:25 AM
+        LHR
+        8:50 AM
+        AMS
+        €171
+        round trip
+        Nonstop1 hr 25 minBritish Airways
+        """
+        let report = try trip.report(url: trip.url, text: sample)
+        precondition(report.contains("min · easyJet") && report.contains("€158") && report.contains("British Airways"))
+        precondition((try? trip.report(url: trip.url, text: "London Amsterdam €100")) == nil)
+        precondition((try? trip.report(url: URL(string: "https://example.com")!, text: sample)) == nil)
+        for value in ["file:///etc/hosts", "http://127.0.0.1", "https://a.internal", "https://u:p@example.org"] {
+            precondition(!WebTools.allowed(URL(string: value)!))
+        }
+        let fm = FileManager.default
+        let book = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString).resolvingSymlinksInPath()
+        try fm.createDirectory(at: book, withIntermediateDirectories: false)
+        defer { try? fm.removeItem(at: book) }
+        let files = FileTools()
+        files.roots = [book]
+        try Data("hello".utf8).write(to: book.appendingPathComponent("sample.txt"))
+        try fm.createSymbolicLink(at: book.appendingPathComponent("link"), withDestinationURL: book.deletingLastPathComponent())
+        let list = try await files.handle("search | sample")
+        let contents = try await files.handle("read | sample.txt")
+        precondition(list?.contains("sample.txt") == true && contents == "hello")
+        for path in ["../escape", "link/outside"] {
+            do { _ = try await files.handle("read | " + path); fatalError("Escaped folder") } catch {}
+        }
+        files.revoke(book)
+        precondition(files.results.isEmpty)
+        print("Flight parsing, browser guardrails, file search, preview and revocation passed.")
+    }
+}

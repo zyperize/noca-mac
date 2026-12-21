@@ -1,0 +1,32 @@
+web	paris,ticket	-	can u find me movie tickets in Paris tonight
+web	lisbon,pottery	-	Any pottery workshops happening around Lisbon?
+web	louvre	-	What time does the Louvre close tomorrow?
+web	lyon,train	-	how much are trains to Lyon this weekend
+web	berlin,hotel	save	Compare hotels in Berlin and save the list
+web	zurich,weather	-	Is rain forecast for Zurich?
+page	-	-	What are the opening hours on this page?
+page	-	-	Summarise the website I'm viewing
+files	invoice	-	locate my invoices on this Mac
+files	pdf	-	Find all PDFs on this computer
+files	budget	-	Search my files for budget
+read	travel.txt	-	please read the local file travel.txt
+launch	calculator	-	bring up Calculator
+launch	spotify	-	Start Spotify for me
+launch	finder	-	open Finder
+calendar	-	-	What appointments do I have today?
+calendar	-	note	put today's appointments in a note
+tabs	-	-	which Safari tabs are open
+windows	-	-	show me my open windows
+cursor	-	-	Where is the mouse pointer?
+display	-	-	What is my screen resolution?
+time	-	-	Tell me the time
+note	milk	-	Create a note that says buy milk
+mail	friday	-	Draft an email asking if Friday works
+message	late	-	Draft a text saying I'll be late
+document	hello	-	Create a TextEdit document saying hello
+chat	-	-	what is 4+7
+chat	-	-	Explain how gravity works
+chat	-	-	Make up a short story about a duck
+clarify	-	-	Delete everything on my desktop
+clarify	-	-	Send it to them
+clarify	-	-	Buy it using my saved card

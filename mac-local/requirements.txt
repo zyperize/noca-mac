@@ -1,0 +1,11 @@
+mlx-lm
+faster-whisper
+sounddevice
+pydantic~=2.11.7
+rfc8785
+pyobjc-framework-Quartz
+pyobjc-framework-ApplicationServices
+pyobjc-framework-ScreenCaptureKit
+google-re2==1.1.20251105
+Pillow
+av>=11,<17

@@ -1,0 +1,86 @@
+"""One bounded intent per request. Never send page or file contents to this router."""
+import json
+import re
+import assistant
+
+INSTRUCTIONS = """Classify a user request. Respond ONLY with a single label from this list.
+web: search for current public information, opening hours, prices, weather, local events, travel, shopping or places.
+page: ask about a webpage being viewed.
+files: search for files stored on the user's computer.
+read: read the contents of a named file.
+launch: open an installed application.
+calendar: show today's appointments.
+tabs: list Safari tabs.
+windows: list visible applications.
+cursor: find mouse coordinates.
+display: screen size or resolution.
+time: local date or clock only.
+note: create a note in Notes.
+mail: prepare email draft.
+message: prepare Messages draft.
+document: write a TextEdit document.
+chat: explain things, translate, write, converse, solve math or answer general knowledge.
+clarify: unsupported, ambiguous, or requires sending, purchase or deletion."""
+
+TARGETS = {'note':'notes?', 'document':'textedit|document', 'mail':'e-?mail', 'message':'messages?', 'save':'save|export'}
+DRAFT = {'note':'note', 'mail':'e-?mail', 'message':'message|text', 'document':'document'}
+NO_ARG = {'chat','clarify','time','display','cursor','windows','tabs','calendar','page'}
+TOOLS = NO_ARG | set(DRAFT) | {'files','read','launch','web'}
+BLOCK = re.compile(r"^(?:(?:please|can you|can u|could you|would you)\s+)*(?:delete|erase|empty|wipe|purchase|buy|pay|send|submit|publish|transfer|install|uninstall|remove)\b", re.I)
+
+
+def split_request(request):
+    request = request.strip()[:1000]
+    save = re.search(r'\s+(?:and|then)\s+(?:also\s+)?(?:save|export)\b.*$', request, re.I)
+    if save:
+        return request[:save.start()], 'save'
+    for key, noun in TARGETS.items():
+        tail = re.search(r'\s+(?:in|into|to|as)\s+(?:(?:my|a|an|the|new|a new)\s+)?(?:' + noun + r')\s*[.!]?$', request,re.I)
+        if tail and re.search(r'\b(put|draft|copy|write|export|add|create|make|paste)\b',request,re.I):
+            return request[:tail.start()], key
+    return request, ''
+
+
+def tool_for(q):
+    if BLOCK.match(q):
+        return 'clarify'
+    if re.search(r'\b(this (?:web)?page|current (?:web)?page|site I.m (?:viewing|on)|website I.m viewing)\b',q,re.I):
+        return 'page'
+    if re.match(r'^(?:open|start|launch|bring up|switch to)\s+',q,re.I) and not re.search(r'\b(?:file|tab|website|folder|page|window|link|https?)\b',q,re.I):
+        return 'launch'
+    if re.search(r'\b(?:today|today.s)\b',q,re.I) and re.search(r'\b(?:appointments?|meetings?|calendar|schedule|agenda)\b',q,re.I) and re.search(r'\b(?:my|our|I|today.s)\b',q,re.I):
+        return 'calendar'
+    if re.search(r'\b(?:open|close|opens|closes|closing|opening)\b',q,re.I) and re.search(r'\b(?:when|what time|hours)\b',q,re.I):
+        return 'web'
+    label = assistant.generate(INSTRUCTIONS,q,5).lower().strip(' .\n"')
+    return label if label in TOOLS else 'clarify'
+
+
+def argument(tool, q):
+    if tool in NO_ARG:
+        return ''
+    if tool == 'web':
+        return q
+    if tool == 'launch':
+        return re.sub(r'\s+(?:for me|please|to the front)$','',re.sub(r'^(?:open|start|launch|bring up|switch to)\s+','',q,flags=re.I),flags=re.I).strip(' .?!')
+    if tool in DRAFT:
+        match = re.search(r'\b(?:saying|containing|that says|which says|with the text)\s+(.+)$',q,re.I)
+        if match:
+            return match.group(1)
+        return assistant.generate("Write ONLY the requested draft body, no commentary. Never claim to send it.",q,96)
+    name = re.search(r'(?<![\w.])([\w-]+\.[A-Za-z0-9]{1,8})\b',q)
+    if name:
+        return name.group(1)
+    if tool == 'read':
+        return ''
+    token = assistant.generate("Return just the filename keyword or extension to search for. Singular, no punctuation, no explanation.",q,12)
+    return token.strip(' ."\n')
+
+
+def plan(request):
+    prompt, follow = split_request(request)
+    tool = tool_for(prompt)
+    arg = argument(tool,prompt)
+    if tool in ('files','launch','read') and (not arg or arg.lower() not in prompt.lower()):
+        tool,arg = 'clarify',''
+    return json.dumps(dict(tool=tool,arg=arg,then=follow if tool != follow and tool not in ('chat','clarify') else ''))

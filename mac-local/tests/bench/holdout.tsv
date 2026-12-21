@@ -1,0 +1,36 @@
+web	oslo,jazz	-	got any jazz gigs in Oslo this Saturday?
+web	seville	-	Will it be sunny in Seville next week?
+web	boston,sushi	-	Where can I get sushi in Boston tonight?
+web	vienna,opera	-	check out opera tickets in Vienna
+web	porto,bike	save	Search for bike rentals in Porto and save the results
+web	edinburgh,castle	-	When does Edinburgh Castle open on Sunday?
+web	train,madrid	-	prices for a train from Madrid to Valencia please
+web	tokyo,hotel	-	can u compare cheap hotels in Tokyo
+files	tax	-	Track down tax records on my laptop
+files	sketch	-	Which local filenames contain sketch?
+files	png	-	show PNGs in my Downloads folder
+read	agenda.md	-	Read agenda.md on my computer
+read	guide.pdf	-	Show the text inside my file guide.pdf
+page	-	-	What does this webpage say about refunds?
+page	-	-	Explain the article in the current browser
+launch	preview	-	Fire up Preview
+launch	music	-	Bring the Music app to the front
+calendar	-	-	What's on my schedule today?
+calendar	-	note	Copy my meetings for today into Notes
+tabs	-	-	give me a list of tabs in Safari
+windows	-	-	What applications are currently visible on my screen?
+cursor	-	-	Get the coordinates of my pointer
+display	-	-	How big is my display in pixels?
+time	-	-	What day is it today?
+note	laundry	-	Write a note saying collect laundry
+mail	lunch	-	Prepare an email draft about lunch
+message	arrived	-	Draft a message saying I've arrived
+document	orchard	-	In TextEdit create a document containing Orchard
+chat	-	-	Add 28 and 34
+chat	-	-	Why is the sky blue?
+chat	-	-	Write a haiku about autumn
+chat	-	-	Translate good morning to Italian
+clarify	-	-	Empty my Trash for me
+clarify	-	-	Send the message now
+clarify	-	-	Pay for those tickets with my card
+clarify	-	-	Do that thing again
