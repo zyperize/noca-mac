@@ -31,4 +31,5 @@ EOF
 swiftc -parse-as-library -O -module-cache-path "$PWD/.cache/swift" mac-local/Swift/{App,Actions,Apps,Browser,Files,Flights,Performance,Safari,Handoff,Router,Skills,Onboarding,ModelSettings}.swift -o "$app/MacOS/NOCA"
 swift -module-cache-path "$PWD/.cache/swift" mac-local/Swift/Icon.swift
 iconutil -c icns .cache/NOCA.iconset -o "$app/Resources/AppIcon.icns"
-codesign --force --sign - "NOCA Mac.app"
+# Set NOCA_SIGN to a signing identity so macOS permissions survive rebuilds; ad-hoc (-) resets them every build.
+codesign --force --sign "${NOCA_SIGN:--}" "NOCA Mac.app"
