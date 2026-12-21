@@ -78,6 +78,9 @@ def skill_arg(q):
     m = re.fullmatch(r'(?:click|press|tap|hit)(?: on)?(?: the)? (.+?)(?: button)? (?:in|on|of) (?:the )?' + APP + r'(?: app)?', q, re.I)
     if m and not re.search(r'\b(?:and|then)\b', m.group(1) + ' ' + m.group(2)):
         return 'press ' + m.group(1).strip() + ' | ' + m.group(2).strip()
+    m = re.fullmatch(r'(?:type|write|enter|put)(?: out)? (.+?) (?:in|into|on) (?:the )?' + APP + r'(?: app)?', q, re.I)
+    if m and not re.search(r'\|', q):
+        return 'type ' + m.group(1).strip(' "\'') + ' | ' + m.group(2).strip()
     m = re.fullmatch(r'(?:close|shut)(?: all| every)?(?: of)?(?: my| the)? windows(?: (?:of|in|for|from) (?:the )?' + APP + r')?(?: app)?', q, re.I)
     if m:
         return 'close windows' + (' ' + m.group(1).strip() if m.group(1) else '')
@@ -95,6 +98,7 @@ def skill_arg(q):
 
 
 TEXT = re.compile(r"^(?:send (?:a |an )?(?:text|message|imessage) to|(?:text|message|imessage))\s+([A-Za-z][\w'-]*(?: (?-i:[A-Z][\w'-]*))?)\b[\s,:;-]*(.*)$", re.I)
+ORDER = re.compile(r"^(?:(?:please|can you|can u|could you|would you|do|yo|bro)\s+)*(?:order|get me|i want to order|i.d like to order)(?: me)?(?: a| an| some| the)?\s+(.{2,80})$", re.I)
 PLAY = re.compile(r"^(?:play|put on|watch|pull up)\s+(.+?)\s+(?:on|in|from|at)\s+(?:yt|youtube)\s*$|^(?:play|put on|watch)\s+(.+)$", re.I)
 
 
@@ -152,6 +156,8 @@ def site_arg(q):
 def tool_for(q):
     if skill_arg(q):
         return 'skill'
+    if ORDER.match(q.strip(' .?!')):
+        return 'web'
     if play_arg(q):
         return 'play'
     if site_arg(q):
@@ -201,6 +207,8 @@ def argument(tool, q):
     if tool == 'site':
         return site_arg(q)
     if tool == 'web':
+        if ORDER.match(q.strip(' .?!')):
+            return 'order ' + ORDER.match(q.strip(' .?!')).group(1).strip() + ' online delivery'
         # small model cleans typos/filler into a real search query; fall back to the raw text
         clean = assistant.generate("Rewrite the request as a short web search query. Fix typos. Keep every place, date and constraint. Output only the query.",q,32).strip(' ."\n')
         return clean if 3 <= len(clean) <= 200 else q

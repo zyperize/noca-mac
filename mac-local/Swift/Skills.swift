@@ -9,6 +9,7 @@ enum Skill: Equatable {
     case closeWindows(String?)      // nil = frontmost app
     case hide(String), quit(String), switchTo(String)
     case press(String, String)      // control name, app
+    case type(String, String)       // text, app
 
     static func parse(_ arg: String) -> Skill? {
         let w = arg.trimmingCharacters(in: .whitespaces).split(separator: " ", maxSplits: 1).map(String.init)
@@ -36,6 +37,10 @@ enum Skill: Equatable {
             let bits = rest.components(separatedBy: " | ")
             guard bits.count == 2, bits[0].count <= 60, !bits[0].isEmpty, let a = app(bits[1]) else { return nil }
             return .press(bits[0], a)
+        case ("type", _):
+            let bits = rest.components(separatedBy: " | ")
+            guard bits.count == 2, !bits[0].isEmpty, bits[0].count <= 500, let a = app(bits[1]) else { return nil }
+            return .type(bits[0], a)
         case ("hide",_): return app(rest).map { .hide($0) }
         case ("quit",_): return app(rest).map { .quit($0) }
         case ("switch",_): return app(rest).map { .switchTo($0) }
@@ -92,7 +97,7 @@ enum Skills {
             }
             let l = escape(label)
             return "tell application \"System Events\"\ntell process \"\(escape(app))\"\nrepeat 10 times\nif (count of windows) > 0 then exit repeat\ndelay 0.3\nend repeat\nset l to entire contents of window 1\nrepeat with i from 1 to count of l\nset e to item i of l\ntry\nif (role of e) is in {\"AXButton\", \"AXCheckBox\", \"AXRadioButton\", \"AXMenuButton\", \"AXPopUpButton\"} then\nif (name of e) is \"\(l)\" or (description of e) is \"\(l)\" or (title of e) is \"\(l)\" then\nclick e\nreturn \"Pressed \(l) in \(escape(app))\"\nend if\nend if\nend try\nend repeat\nreturn \"I couldn’t find a control called \(l) in \(escape(app)).\"\nend tell\nend tell"
-        case .screenshot: return ""
+        case .screenshot, .type: return ""
         }
     }
 
@@ -157,6 +162,7 @@ enum Skills {
         let me = Bundle.main.bundleIdentifier
         let frontApp = NSWorkspace.shared.frontmostApplication
         let front = (frontApp?.bundleIdentifier == me ? MacTools.target : frontApp)?.localizedName
+        if case .type(let text, let app) = skill { busy = "Typing in \(app)…"; return try await Typing.insert(text, in: app) }
         busy = "Running skill…"
         let result = try await Skills.run(skill, front: front)
         // The Accessibility tree had no control with that name: read the window instead.

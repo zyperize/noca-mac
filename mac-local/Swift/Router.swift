@@ -88,6 +88,7 @@ enum Rank {
         if q.contains("flight") && matches(h, ["kayak.com", "skyscanner.net", "skyscanner.com", "expedia.com", "google.com"]) { s += 3 }
         if q.contains("hotel") && matches(h, ["booking.com", "tripadvisor.com", "expedia.com", "kayak.com"]) { s += 3 }
         if q.range(of: #"\b(error|api|docs?|install|fix|how to|code|swift|python|javascript)\b"#, options: .regularExpression) != nil && matches(h, ["stackoverflow.com", "github.com", "developer.apple.com", "developer.mozilla.org", "docs.python.org", "learn.microsoft.com"]) { s += 3 }
+        if q.range(of: #"\\b(order|delivery|takeaway)\\b"#, options: .regularExpression) != nil && matches(h, ["ubereats.com", "doordash.com", "grubhub.com", "glovoapp.com", "just-eat.com", "justeat.com", "deliveroo.com", "wolt.com", "dominos.com", "pizzahut.com", "papajohns.com", "instacart.com", "uber.com"]) { s += 5 }
         if q.contains("youtube") || q.contains("video") || q.contains("trailer") { if h.contains("youtube.com") { s += 6 } }
         if q.range(of: #"\b(reddit|forum|opinions?|reviews?)\b"#, options: .regularExpression) != nil && matches(h, ["reddit.com"]) { s += 6 }
         if hit.url.absoluteString.range(of: #"[?&](gclid|msclkid|gad_source|utm_source=ad)"#, options: .regularExpression) != nil { s -= 20 }
@@ -194,7 +195,7 @@ extension WebTools {
                     guard let pick = duck ? Rank.best(hits, query) : 0 else { page = "Browser"; return "I couldn’t find a trustworthy result. Review the search in Browser." }
                     let others = duck ? hits.enumerated().filter { $0.offset != pick }.prefix(3).map { "\($0.offset + 1). " + Rank.host($0.element.url) } : []
                     let opened = try await openHit(pick)
-                    return opened + (duck ? " I picked " + Rank.host(hits[pick].url) + " as the most reputable result likely to answer “" + query + "”; ads are skipped." : " It was the top non-ad Google result for “" + query + "”.") + (others.isEmpty ? "" : " Say “open result N” for another: " + others.joined(separator: ", ") + ".")
+                    return opened + (query.hasPrefix("order ") ? " I’ll stop before paying: choose items, then add your address and card yourself and press Place order." : "") + (duck ? " I picked " + Rank.host(hits[pick].url) + " as the most reputable result likely to answer “" + query + "”; ads are skipped." : " It was the top non-ad Google result for “" + query + "”.") + (others.isEmpty ? "" : " Say “open result N” for another: " + others.joined(separator: ", ") + ".")
                 }
                 if attempt < 5 { try await Task.sleep(for: .milliseconds(400)); try await checkBrowser() }
             }
