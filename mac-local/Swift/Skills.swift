@@ -91,7 +91,7 @@ enum Skills {
                 throw ActionError("I won’t press “\(label)” for you. Do that one yourself.")
             }
             let l = escape(label)
-            return "tell application \"System Events\"\ntell process \"\(escape(app))\"\nset l to entire contents of window 1\nrepeat with i from 1 to count of l\nset e to item i of l\ntry\nif (role of e) is in {\"AXButton\", \"AXCheckBox\", \"AXRadioButton\", \"AXMenuButton\", \"AXPopUpButton\"} then\nif (name of e) is \"\(l)\" or (description of e) is \"\(l)\" or (title of e) is \"\(l)\" then\nclick e\nreturn \"Pressed \(l) in \(escape(app))\"\nend if\nend if\nend try\nend repeat\nreturn \"I couldn’t find a control called \(l) in \(escape(app)).\"\nend tell\nend tell"
+            return "tell application \"System Events\"\ntell process \"\(escape(app))\"\nrepeat 10 times\nif (count of windows) > 0 then exit repeat\ndelay 0.3\nend repeat\nset l to entire contents of window 1\nrepeat with i from 1 to count of l\nset e to item i of l\ntry\nif (role of e) is in {\"AXButton\", \"AXCheckBox\", \"AXRadioButton\", \"AXMenuButton\", \"AXPopUpButton\"} then\nif (name of e) is \"\(l)\" or (description of e) is \"\(l)\" or (title of e) is \"\(l)\" then\nclick e\nreturn \"Pressed \(l) in \(escape(app))\"\nend if\nend if\nend try\nend repeat\nreturn \"I couldn’t find a control called \(l) in \(escape(app)).\"\nend tell\nend tell"
         case .screenshot: return ""
         }
     }
@@ -131,6 +131,7 @@ enum Skills {
                 if p.terminationStatus != 0 {
                     let detail = e.trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "\n").first.map { String($0.prefix(120)) } ?? ""
                     if isShot { return cont.resume(throwing: Skills.needs(.screenRecording, "Switch NOCA Mac on under Screen Recording in the Settings window I just opened, then quit and reopen NOCA Mac so macOS applies it, and ask again.")) }
+                    if e.contains("Invalid index") || e.contains("-1728") { return cont.resume(throwing: ActionError("I can’t see an open window for that app on this desktop. If it is on another desktop or full screen, switch to it and ask again.")) }
                     if e.contains("-1743") { return cont.resume(throwing: Skills.needs(.automation, "Switch NOCA Mac on under Automation ▸ System Events in the Settings window I just opened, then quit and reopen NOCA Mac so macOS applies it, and ask again.")) }
                     if e.contains("-1719") || e.contains("-25211") || e.contains("not allowed") || e.contains("assistive") || detail.isEmpty {
                         return cont.resume(throwing: Skills.needs(.accessibility, "Switch NOCA Mac on under Accessibility in the Settings window I just opened, then quit and reopen NOCA Mac so macOS applies it, and ask again."))
@@ -154,7 +155,13 @@ enum Skills {
         let frontApp = NSWorkspace.shared.frontmostApplication
         let front = (frontApp?.bundleIdentifier == me ? MacTools.target : frontApp)?.localizedName
         busy = "Running skill…"
-        return try await Skills.run(skill, front: front)
+        let result = try await Skills.run(skill, front: front)
+        // The Accessibility tree had no control with that name: read the window instead.
+        if case .press(let label, let app) = skill, result.hasPrefix("I couldn’t find a control") {
+            busy = "Reading the \(app) window…"
+            return try await Ocr.press(label, in: app)
+        }
+        return result
     }
 }
 

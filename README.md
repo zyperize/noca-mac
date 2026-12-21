@@ -28,6 +28,19 @@ open "NOCA Mac.app"
 - Sidebar badge shows **Model running** after a successful self-test (also Activity ▸ Test model now, or `mac-local/.venv/bin/python mac-local/assistant.py --health`).
 - Browser page ▸ **Use Safari** drives your real Safari. Reading pages back needs Safari ▸ Develop ▸ Allow JavaScript from Apple Events.
 
+## Call it from other tools
+
+Off by default. Switch on **Tools ▸ Let other apps and agents call NOCA**, then:
+
+```bash
+python3 mac-local/noca_remote.py "open youtube"        # one request, prints the replies
+python3 mac-local/noca_remote.py --mcp                  # MCP stdio server (tool: noca_run) for Claude, Codex, Cursor
+```
+
+The API listens on `127.0.0.1` only, needs a private token stored in your user Library folder (mode 600), rejects browser origins, and runs requests through the same assistant as typing, so approvals and hard blocks still apply. It is not exposed to the internet; hosted assistants such as ChatGPT cannot reach it without a tunnel you set up yourself.
+
+When a control has no accessibility label (Calculator keys), NOCA reads the window with on-device Vision OCR and presses the matching element.
+
 ## How it was tuned
 
 The tool router is a LoRA fine-tune of the 1.7B model on ~500 synthetic requests (`AUG=1 python make_data.py`) (`mac-local/train/`). It lifted raw routing accuracy on the 36-prompt benchmark from 24/36 to 34/36 (the shipped adapter used round 2 of four, picked by that score, so treat it as an optimistic estimate). Rounds with more data or iterations got worse (overfit). The adapter is applied only to routing; chat uses the base model.

@@ -371,6 +371,7 @@ struct Tools: View {
             }
             Section("AI model") { ModelSettings() }
             Section("Permissions") { PermissionsPanel(); Divider(); AutoModeSetting() }
+            Section("For other apps") { RemoteSetting(session: session) }
             Section("Attention") { NotificationSetting() }
             Section("NOCA command line") {
                 row("Interactive console", "terminal", "tui")
@@ -465,6 +466,7 @@ struct Tools: View {
                 if let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
                    app.processIdentifier != getpid(), app.activationPolicy == .regular { MacTools.target = app }
             }
+            .onAppear { RemoteServer.shared.apply(session) }
             .onReceive(NotificationCenter.default.publisher(for: .init("showWelcome"))) { _ in showWelcome = true }
             .onReceive(NotificationCenter.default.publisher(for: .init("showTour"))) { _ in showTour = true }
             .sheet(isPresented: $showTour) { Tutorial(session: session, shown: $showTour) }
