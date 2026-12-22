@@ -4,7 +4,7 @@ A local assistant for Windows 10/11 x64. No GPU, no account, no API key. A port 
 
 ## Install
 
-Needs Python 3.12 (`winget install Python.Python.3.12`), about 2 GB of disk and 8 GB of RAM.
+Needs Python 3.12 (`winget install Python.Python.3.12`), about 3.5 GB of disk and 8 GB of RAM.
 
 ```powershell
 git clone https://github.com/zyperize/noca-mac.git

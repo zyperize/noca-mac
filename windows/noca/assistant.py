@@ -1,7 +1,7 @@
 """Windows model engine. Stands in for mac-local/assistant.py, so planner.py and worker.py run unchanged.
 
 llama.cpp's llama-server runs on loopback with a random key: one process for text, one for the router
-(the same model file, returning the hidden state the router head was trained on)."""
+(a copy cut after the layer the router head was trained on)."""
 import atexit
 import json
 import os
@@ -13,6 +13,8 @@ import time
 import urllib.request
 from functools import cache
 from pathlib import Path
+
+from truncate import truncate
 
 HERE = Path(__file__).resolve().parent
 HOME = Path(os.environ.get("NOCA_HOME") or Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "NOCA")
@@ -31,11 +33,14 @@ def _server(router_depth=None):
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
     key = secrets.token_hex(24)
-    args = [SERVER, "-m", str(MODEL_FILE), "--host", "127.0.0.1", "--port", str(port), "-c", "4096", "-np", "1", "--no-webui"]
+    model = MODEL_FILE
+    if router_depth:  # a copy of the model cut after that layer, made once
+        model = MODEL_FILE.with_name(f"{MODEL_FILE.stem}.router{router_depth}.gguf")
+        if not model.exists():
+            truncate(MODEL_FILE, model, router_depth)
+    args = [SERVER, "-m", str(model), "--host", "127.0.0.1", "--port", str(port), "-c", "4096", "-np", "1", "--no-webui"]
     if router_depth:
         args += ["--embedding", "--pooling", "last", "-b", "1024", "-ub", "1024"]
-        if router_depth < 28:
-            args += ["--override-kv", f"qwen3.block_count=int:{router_depth}"]
     else:
         args += ["--jinja"]
     HOME.mkdir(parents=True, exist_ok=True)
