@@ -3,6 +3,7 @@ import json
 import os
 import re
 import time
+import unicodedata
 import urllib.parse
 import webbrowser
 from pathlib import Path
@@ -23,6 +24,12 @@ NOT_PORTED = {"message": "Text message drafts are not supported on Windows.",
               "calendar": "Reading your calendar is not supported on Windows yet.",
               "tabs": "Listing or reading your browser tabs is not supported on Windows yet."}
 ORDER_NOTE = " I stop before paying: choose items and enter your address and card yourself."
+
+
+def showable(detail):
+    """Can a yes/no dialog show all of this? No hidden characters, and short enough that nothing scrolls away."""
+    hidden = any(unicodedata.category(c).startswith("C") and c not in "\n\t" for c in detail)
+    return not hidden and sum(len(line) // 60 + 1 for line in detail.split("\n")) <= 25
 
 
 def normalize(text):

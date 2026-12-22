@@ -9,9 +9,8 @@ WINDOWS = os.name == "nt"
 # AppData and Startup hold credentials and auto-run entries; the rest is the system.
 BLOCKED = {"appdata", "application data", "local settings", "startup", "start menu", "$recycle.bin",
            "windows", "program files", "program files (x86)", "programdata", "system volume information", "library"}
-# Files Windows runs on a double click: never written or renamed into being.
-RUNNABLE = set((".exe .com .scr .pif .cpl .msi .msp .bat .cmd .ps1 .psm1 .vbs .vbe .js .jse .wsf .wsh .hta .lnk .url "
-                ".reg .jar .py .pyw .dll .scf .inf .msc .appref-ms .application .library-ms .settingcontent-ms").split())
+# An allow list: a list of dangerous types is never complete. Only these can be created or renamed into being.
+PLAIN = set(".txt .md .csv .tsv .json .log .yaml .yml .ini .xml .rtf .srt".split())
 DEVICE = re.compile(r"^(con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³]|conin\$|conout\$)(\..*)?$", re.I)
 
 
@@ -99,8 +98,8 @@ class Files:
 
     def target(self, raw):
         path = self.checked(raw)
-        if path.suffix.lower() in RUNNABLE:
-            raise Refused("I don’t create programs or scripts.")
+        if path.suffix.lower() not in PLAIN:
+            raise Refused("I only create plain text types such as .txt, .md or .csv, never programs or scripts.")
         return path
 
     def _item(self, raw):
@@ -143,7 +142,9 @@ class Files:
 
     def move(self, source, destination, copy=False):
         src = self._item(source)
-        dst = self.target(destination) if src.is_file() else self.checked(destination)
+        dst = self.checked(destination)
+        if src.is_file() and dst.suffix.lower() != src.suffix.lower():
+            dst = self.target(destination)  # a new file type must be a plain one
         if os.path.lexists(dst) or inside(dst, src):
             raise Refused("The destination already exists or is inside the source.")
         if copy:

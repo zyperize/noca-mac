@@ -63,10 +63,15 @@ class Routing(unittest.TestCase):
         for text in (f"read | {folder / 'a.txt'}", "search | a", f"summarize | {folder / 'a.txt'}"):
             self.assertEqual(self.core.handle(text, remote=True), "Cancelled.", text)
         self.answer = True
-        for name in ("x.bat", "x.PS1", "x.lnk"):
-            self.assertIn("programs or scripts", self.core.handle(f"create | {folder / name} | calc"))
+        for name in ("x.bat", "x.PS1", "x.lnk", "x.pyz", "x.chm", "x.unknown", "noextension"):
+            self.assertIn("programs or scripts", self.core.handle(f"create | {folder / name} | calc"), name)
         self.assertIn("programs or scripts", self.core.handle(f"rename | {folder / 'a.txt'} | {folder / 'a.cmd'}"))
         self.assertEqual(sorted(p.name for p in folder.iterdir()), ["a.txt"])
+
+    def test_dialog_never_hides_content(self):
+        self.assertTrue(core.showable("C:\\x.txt\n\nwith this text:\nhello"))
+        for detail in ("a\n" * 40, "x" * 2000, "safe\u202eexe", "a\u200bb", "a\rb"):
+            self.assertFalse(core.showable(detail), repr(detail[:20]))
 
     def test_sites(self):
         self.assertIn("Opened", self.core.handle("open youtube"))

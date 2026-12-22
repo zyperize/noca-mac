@@ -10,7 +10,7 @@ import queue
 import threading
 
 import assistant
-from core import Core
+from core import Core, showable
 from remote import Remote
 
 
@@ -35,8 +35,8 @@ def main():
         def ask():
             root.deiconify()
             root.lift()
-            if len(detail) > 1500:  # never ask for a yes to something that can't be shown in full
-                messagebox.showwarning(title, "Too long to show for approval, so I did nothing.", parent=root)
+            if not showable(detail):  # never ask for a yes to something that can't be shown in full
+                messagebox.showwarning(title, "It is too long, or has hidden characters, to show for approval. I did nothing.", parent=root)
                 done.set()
                 return
             answer.append(messagebox.askokcancel(title, detail, default=messagebox.CANCEL, parent=root))
