@@ -328,9 +328,8 @@ extension WebTools {
             const e=matches[0];
             if (fill && (e.readOnly || /password|card|secret|otp|verification|one.time|pin|token|cc-|cvv/i.test([e.autocomplete,e.name,e.id,title(e)].join(' ')))) return 'Enter sensitive values yourself in Browser.';
             if(!fill && /^(pay|confirm payment|place order|buy|book now|send|publish|delete|erase|transfer|sign in|log in|allow|grant|accept|agree)\\b/i.test(title(e))) return 'Please complete this action yourself in Browser.';
-            // Real links to another page may say "Blog post"; links that act as buttons may not.
-            const goes = e.href && e.getAttribute('role')!=='button' && !e.hasAttribute('onclick') && e.href.split('#')[0]!==location.href.split('#')[0];
-            if(!fill && !goes && new RegExp(blocked,'i').test(title(e))) return 'Please complete this action yourself in Browser.';
+            // Links too: a page can make a button look like a link.
+            if(!fill && new RegExp(blocked,'i').test(title(e))) return 'Please complete this action yourself in Browser.';
             if(e.href && !/^https?:/.test(e.href)) return 'Unsupported link.';
             globalThis.__nocaPending={e,name,title,original:title(e),href:e.href,location:location.href};
             return '';
