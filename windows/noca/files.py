@@ -9,6 +9,9 @@ WINDOWS = os.name == "nt"
 # AppData and Startup hold credentials and auto-run entries; the rest is the system.
 BLOCKED = {"appdata", "application data", "local settings", "startup", "start menu", "$recycle.bin",
            "windows", "program files", "program files (x86)", "programdata", "system volume information", "library"}
+# Files Windows runs on a double click: never written or renamed into being.
+RUNNABLE = set((".exe .com .scr .pif .cpl .msi .msp .bat .cmd .ps1 .psm1 .vbs .vbe .js .jse .wsf .wsh .hta .lnk .url "
+                ".reg .jar .py .pyw .dll .scf .inf .msc .appref-ms .application .library-ms .settingcontent-ms").split())
 DEVICE = re.compile(r"^(con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³]|conin\$|conout\$)(\..*)?$", re.I)
 
 
@@ -94,6 +97,12 @@ class Files:
             raise Refused("That path is outside the folders you added.")
         return path
 
+    def target(self, raw):
+        path = self.checked(raw)
+        if path.suffix.lower() in RUNNABLE:
+            raise Refused("I don’t create programs or scripts.")
+        return path
+
     def _item(self, raw):
         path = self.checked(raw)
         if any(inside(r, path) for r in self.roots):
@@ -127,13 +136,14 @@ class Files:
             raise Refused("That is not a text or PDF file.") from None
 
     def create(self, raw, text):
-        path = self.checked(raw)
+        path = self.target(raw)
         with open(path, "x", encoding="utf-8") as f:
             f.write(text)
         return path
 
     def move(self, source, destination, copy=False):
-        src, dst = self._item(source), self.checked(destination)
+        src = self._item(source)
+        dst = self.target(destination) if src.is_file() else self.checked(destination)
         if os.path.lexists(dst) or inside(dst, src):
             raise Refused("The destination already exists or is inside the source.")
         if copy:

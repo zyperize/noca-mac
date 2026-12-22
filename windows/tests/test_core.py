@@ -55,6 +55,19 @@ class Routing(unittest.TestCase):
         with mock.patch.object(core.os, "startfile", create=True, side_effect=AssertionError("ran it")):
             self.assertIn("does not exist", self.core.handle(f"reveal | {folder / 'tool.exe' / 'x'}"))
 
+    def test_remote_reads_and_programs(self):
+        folder = self.base / "docs"
+        folder.mkdir()
+        (folder / "a.txt").write_text("private")
+        self.core.add_folder(folder)
+        for text in (f"read | {folder / 'a.txt'}", "search | a", f"summarize | {folder / 'a.txt'}"):
+            self.assertEqual(self.core.handle(text, remote=True), "Cancelled.", text)
+        self.answer = True
+        for name in ("x.bat", "x.PS1", "x.lnk"):
+            self.assertIn("programs or scripts", self.core.handle(f"create | {folder / name} | calc"))
+        self.assertIn("programs or scripts", self.core.handle(f"rename | {folder / 'a.txt'} | {folder / 'a.cmd'}"))
+        self.assertEqual(sorted(p.name for p in folder.iterdir()), ["a.txt"])
+
     def test_sites(self):
         self.assertIn("Opened", self.core.handle("open youtube"))
         self.assertEqual(self.opened, ["https://www.youtube.com"])

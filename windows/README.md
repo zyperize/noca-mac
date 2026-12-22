@@ -32,7 +32,8 @@ File commands: `search for files…`, `read file <path>`, `create | path | text`
 ## Safety
 
 - It never pays, buys, sends, deletes, orders or fills in a form. Recycle Bin only.
-- It asks before closing apps, locking, changing files, and before searches it inferred.
+- It asks before closing apps, locking, changing files, and before searches it inferred. File reads requested over the API ask too.
+- It will not create, or rename a file into, a program or script.
 - Files: no network or device paths, links, junctions, `AppData`, `Startup`, system folders or dot-folders.
 - Web: public `http`/`https` only; local addresses and passwords in addresses are refused.
 - Local API is off at every start. When on: `127.0.0.1` only, random token, Host checked, browser origins refused.

@@ -50,14 +50,16 @@ class Core:
             saved = []
         self.files = file_guard.Files(saved)
         self.open_url = opener or webbrowser.open
-        self.hits, self.page_url = [], None
+        self.hits, self.page_url, self.remote = [], None, False
 
     def add_folder(self, folder):
         self.files.add(folder)
         self.settings.parent.mkdir(parents=True, exist_ok=True)
         self.settings.write_text(json.dumps({"folders": [str(r) for r in self.files.roots]}), "utf-8")
 
-    def handle(self, text):
+    def handle(self, text, remote=False):
+        """remote: the request came from the local API, so reading files needs a yes at the PC."""
+        self.remote = remote
         try:
             return self._handle(text.strip()[:2000]) or "No results."
         except Exception as error:  # every failure reaches the user as a sentence
@@ -106,6 +108,9 @@ class Core:
             return skills.launch(arg) if skills.WINDOWS else "That only works on Windows."
         if command == "page":
             return self._page(arg)
+        if self.remote and command in ("search", "read", "summarize") and not self.confirm(
+                f"Let another program {command} your files?", arg):
+            return "Cancelled."
         if command == "search":
             found = self.files.search(arg)
             return "\n".join([f"{len(found)} results"] + found)
@@ -128,8 +133,8 @@ class Core:
         if len(args) < 2:
             return f"Use {command} | path | " + ("text." if command == "create" else "destination.")
         if command == "create":
-            path, body = self.files.checked(arg), text.split("|", 2)[2].strip()
-            if not self.confirm("Create this file?", str(path)):
+            path, body = self.files.target(arg), text.split("|", 2)[2].strip()
+            if not self.confirm("Create this file?", f"{path}\n\nwith this text:\n{body}"):
                 return "Cancelled."
             return f"Created {self.files.create(path, body)}"
         source, destination = self.files.checked(arg), self.files.checked(args[1])

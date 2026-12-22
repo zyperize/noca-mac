@@ -35,7 +35,11 @@ def main():
         def ask():
             root.deiconify()
             root.lift()
-            answer.append(messagebox.askokcancel(title, detail[:1500], default=messagebox.CANCEL, parent=root))
+            if len(detail) > 1500:  # never ask for a yes to something that can't be shown in full
+                messagebox.showwarning(title, "Too long to show for approval, so I did nothing.", parent=root)
+                done.set()
+                return
+            answer.append(messagebox.askokcancel(title, detail, default=messagebox.CANCEL, parent=root))
             done.set()
 
         ui.put(ask)
@@ -57,13 +61,13 @@ def main():
         log.configure(state="disabled")
         log.see("end")
 
-    def run(text):
+    def run(text, remote_call=True):
         """Run one request on this thread. None means busy."""
         if not busy.acquire(blocking=False):
             return None
         try:
             ui.put(lambda: (say("You", text), status.configure(text="Working… the first request loads the model.")))
-            reply = core.handle(text)
+            reply = core.handle(text, remote_call)
             ui.put(lambda: (say("NOCA", reply), status.configure(text="Ready.")))
             return reply
         finally:
@@ -73,7 +77,7 @@ def main():
         text = entry.get().strip()
         if text and not busy.locked():
             entry.delete(0, "end")
-            threading.Thread(target=run, args=(text,), daemon=True).start()
+            threading.Thread(target=run, args=(text, False), daemon=True).start()
         elif text:
             status.configure(text="Still working on the last request.")
 

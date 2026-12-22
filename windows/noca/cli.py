@@ -1,5 +1,6 @@
 """The Mac repo's noca_remote.py client and MCP server, pointed at the Windows token file."""
 import sys
+import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -10,6 +11,8 @@ import assistant
 import noca_remote
 
 noca_remote.CFG = str(assistant.HOME / "remote.json")
+# the token goes to 127.0.0.1 only, never to a configured proxy
+urllib.request.install_opener(urllib.request.build_opener(urllib.request.ProxyHandler({})))
 
 if sys.argv[1:] == ["--mcp"]:
     noca_remote.mcp()
