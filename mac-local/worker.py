@@ -9,11 +9,16 @@ def excerpt(text, goal, limit=6500):
     """Fit a long page into the model: its opening plus the passages sharing most words with the goal, in page order."""
     if len(text) <= limit:
         return text
-    words = {w for w in re.findall(r"\w+", goal.lower()) if len(w) > 3} - {"this", "page", "what", "does", "about", "summarize", "article", "website"}
+    words = {w for w in re.findall(r"\w+", goal.lower()) if len(w) > 3} - {"this", "page", "what", "does", "about", "summarize", "article", "website",
+                                                                  "many", "much", "have", "there", "where", "when", "which", "with", "from", "tell", "according"}
     parts = [text[i:i + 500] for i in range(1500, len(text), 500)]
-    score = lambda i: sum(w in parts[i].lower() for w in words)
-    keep = sorted(sorted(range(len(parts)), key=lambda i: -score(i))[:(limit - 1500) // 500])  # ties keep page order
-    return text[:1500] + "".join(parts[i] for i in keep)
+    seen = {w: sum(w in p.lower() for p in parts) for w in words}
+    score = [sum(1 / seen[w] for w in words if w in p.lower()) for p in parts]  # rare words say more than "many" or "have"
+    keep = []
+    for i in sorted((i for i in range(len(parts)) if score[i] and score[i] >= max(score) / 2), key=lambda i: -score[i]):
+        keep += [n for n in (i, i - 1, i + 1) if 0 <= n < len(parts) and n not in keep]  # neighbours finish cut sentences
+    # nothing matches: plain start of the page. Otherwise no filler, it drowns the answer for a small model.
+    return text[:1500] + "\n".join(parts[i] for i in sorted(keep[:6])) if keep else text[:limit]
 
 
 def handle(data):
