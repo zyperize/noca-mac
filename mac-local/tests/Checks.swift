@@ -90,6 +90,23 @@ import Foundation
         for path in ["../escape", "link/outside"] {
             do { _ = try await files.handle("read | " + path); fatalError("Escaped folder") } catch {}
         }
+        // Auto mode, new files: neither letter case nor a linked folder may get past the path check.
+        UserDefaults.standard.set(true, forKey: "autoMode")
+        for folder in ["Library", "library", "LIBRARY", ".ssh"] {
+            do { _ = try await files.handle("create | ~/\(folder)/noca-check-missing/x | x"); fatalError("Reached " + folder) }
+            catch { precondition(error.localizedDescription.contains("app data"), "\(folder): \(error.localizedDescription)") }
+        }
+        let outside = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString).resolvingSymlinksInPath()
+        try fm.createDirectory(at: outside, withIntermediateDirectories: true)
+        try fm.createSymbolicLink(at: book.appendingPathComponent("away"), withDestinationURL: outside)
+        for path in ["away/new.txt", "away/a/new.txt"] {
+            do { _ = try await files.handle("create | " + path + " | x"); fatalError("Followed a link") }
+            catch { precondition(error.localizedDescription.contains("symbolic link"), error.localizedDescription) }
+        }
+        _ = try await files.handle("create | allowed.txt | x")
+        precondition(fm.fileExists(atPath: book.appendingPathComponent("allowed.txt").path))
+        try fm.removeItem(at: outside)
+        UserDefaults.standard.set(false, forKey: "autoMode")
         files.revoke(book)
         precondition(files.results.isEmpty)
         let hits = [

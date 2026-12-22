@@ -36,11 +36,18 @@ import UniformTypeIdentifiers
               u.resolvingSymlinksInPath().standardizedFileURL.path == u.path else {
             throw failure("Path is outside an authorized folder or contains a symbolic link.")
         }
+        // A file that does not exist yet is never resolved above, so check its nearest existing parent for links too.
+        var parent = u
+        while parent.path != "/", !fm.fileExists(atPath: parent.path) { parent.deleteLastPathComponent() }
+        guard parent.resolvingSymlinksInPath().standardizedFileURL.path.caseInsensitiveCompare(parent.path) == .orderedSame else {
+            throw failure("Path is outside an authorized folder or contains a symbolic link.")
+        }
         guard root.path != "/" else { throw failure("Select a folder below the filesystem root.") }
+        // The disk ignores letter case, so this check must too.
         // Auto mode reaches the home folder, but never credential or app-data locations (.ssh, .aws, .config, Library, ...) unless you chose that folder yourself.
         if !roots.contains(where: { u.path == $0.path || u.path.hasPrefix($0.path + "/") }) {
             let rel = u.path.dropFirst(root.path.count).split(separator: "/")
-            if rel.contains(where: { $0.hasPrefix(".") || $0 == "Library" }) {
+            if rel.contains(where: { $0.hasPrefix(".") || $0.lowercased() == "library" }) {
                 throw failure("That location can hold passwords or app data, so I don’t open it on my own. Choose the folder yourself under Files if you want it.")
             }
         }
