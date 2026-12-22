@@ -11,10 +11,9 @@ BLOCKED = {"appdata", "application data", "local settings", "startup", "start me
            "windows", "program files", "program files (x86)", "programdata", "system volume information", "library"}
 # An allow list: a list of dangerous types is never complete. Only these can be created or renamed into being.
 PLAIN = set(".txt .md .csv .tsv .json .log .yaml .yml .xml .rtf .srt".split())
-# Never copied or renamed into being, even when the type does not change (a planted .dll is as bad as a new one).
-RUNNABLE = set((".exe .com .scr .pif .cpl .dll .msi .msp .msix .appx .appinstaller .bat .cmd .ps1 .psm1 .vbs .vbe .js .jse .wsf .wsh "
-                ".hta .lnk .url .reg .jar .py .pyw .pyz .chm .inf .msc .scf .appref-ms .application .library-ms .search-ms "
-                ".settingcontent-ms .iso .img .vhd .vhdx .xll .gadget").split())
+# Also movable and copyable, keeping their type. Anything not listed (programs, scripts, shortcuts, images of disks) stays put.
+INERT = PLAIN | set((".pdf .docx .xlsx .pptx .odt .ods .odp .epub .jpg .jpeg .png .gif .bmp .webp .heic .tif .tiff "
+                     ".mp3 .wav .m4a .flac .ogg .mp4 .mov .mkv .avi .zip .7z").split())
 SHELL_NAMES = {"desktop.ini", "autorun.inf"}  # Explorer acts on these by name
 DEVICE = re.compile(r"^(con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³]|conin\$|conout\$)(\..*)?$", re.I)
 
@@ -146,17 +145,18 @@ class Files:
         return path
 
     def move(self, source, destination, copy=False):
-        src = self._item(source)
-        dst = self.checked(destination)
-        if src.is_file():
-            kind = dst.suffix.lower()
-            if kind != src.suffix.lower() or kind in RUNNABLE or dst.name.lower() in SHELL_NAMES:
-                self.target(destination)  # a new type must be a plain one; programs and shell files are refused
-        if os.path.lexists(dst) or inside(dst, src):
-            raise Refused("The destination already exists or is inside the source.")
+        """Single documents and media files only. Folders could carry programs along, so they stay where they are."""
+        src, dst = self._item(source), self.checked(destination)
+        if not src.is_file():
+            raise Refused("I only move or copy single files, not folders.")
+        kind = dst.suffix.lower()
+        if src.suffix.lower() not in INERT or kind not in INERT or dst.name.lower() in SHELL_NAMES:
+            raise Refused("I only move or copy documents and media files, never programs or scripts.")
+        if kind != src.suffix.lower():
+            self.target(destination)  # a new type must be a plain text one
+        if os.path.lexists(dst):
+            raise Refused("The destination already exists.")
         if copy:
-            if not src.is_file():
-                raise Refused("I only copy single files.")
             with open(src, "rb") as a, open(dst, "xb") as b:
                 shutil.copyfileobj(a, b)
         else:

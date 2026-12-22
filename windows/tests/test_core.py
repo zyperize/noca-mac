@@ -70,9 +70,12 @@ class Routing(unittest.TestCase):
             (folder / name).touch()
             for verb in ("copy", "rename"):
                 self.assertIn("never programs", self.core.handle(f"{verb} | {folder / name} | {folder / to}"), to)
+        (folder / "sub").mkdir()
+        (folder / "sub" / "evil.dll").touch()
+        self.assertIn("not folders", self.core.handle(f"move | {folder / 'sub'} | {folder / 'sub2'}"))
         (folder / "p.jpg").touch()
         self.assertIn("Done", self.core.handle(f"rename | {folder / 'p.jpg'} | {folder / 'q.jpg'}"))
-        self.assertEqual(sorted(p.name for p in folder.iterdir()), ["a.txt", "q.jpg", "t.dll", "t.exe", "t.lnk"])
+        self.assertEqual(sorted(p.name for p in folder.iterdir()), ["a.txt", "q.jpg", "sub", "t.dll", "t.exe", "t.lnk"])
 
     def test_dialog_never_hides_content(self):
         self.assertTrue(core.showable("C:\\x.txt\n\nwith this text:\nhello"))
