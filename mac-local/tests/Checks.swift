@@ -39,6 +39,10 @@ import Foundation
             precondition((try? Skills.script(.press(label, "Mail"), front: nil)) == nil, label)
         }
         for label in ["Equals", "Display", "Posture", "Back"] { precondition((try? Skills.script(.press(label, "Mail"), front: nil)) != nil, label) }
+        for text in ["what is this", "Highlight address in Safari", "highlight code in Messages.", "where's the save button", "status", "what are you doing"] {
+            precondition(!RemoteServer.shareable(["SECRET"], for: text).contains("SECRET"), text)
+        }
+        precondition(RemoteServer.shareable(["Opened."], for: "open youtube") == ["Opened."])
         let volumeScript = try Skills.script(.volumeSet(30), front: nil)
         precondition(volumeScript.contains("output volume 30"))
         precondition((try? Skills.script(.closeWindows(nil), front: nil)) == nil)
