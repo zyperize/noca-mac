@@ -24,7 +24,7 @@ open "NOCA Mac.app"
 
 - `⌃⌥Space` opens the assistant from anywhere; `⌘D` dictates.
 - Try: “What is my screen resolution?”, “Open Calculator”, “Find me flights to Amsterdam”.
-- **Your own model.** Tools ▸ AI model: keep the trained Qwen3 1.7B (with or without its router adapter), or choose *My own model* and enter any MLX repo from Hugging Face (e.g. `mlx-community/Qwen3-4B-4bit`) or a local folder. Nothing downloads until you press *Download & use*; the choice is saved only if the model passes a test generation. Custom models run without the trained adapter, so routing may be less accurate (Qwen3-0.6B-4bit tested: loads and answers). Command line: `NOCA_MODEL=<repo-or-folder> mac-local/.venv/bin/python mac-local/assistant.py --download`.
+- **Your own model.** Tools ▸ AI model: keep the trained Qwen3 1.7B (with or without its trained router), or choose *My own model* and enter any MLX repo from Hugging Face (e.g. `mlx-community/Qwen3-4B-4bit`) or a local folder. Nothing downloads until you press *Download & use*; the choice is saved only if the model passes a test generation. Custom models run without the trained router, so routing may be less accurate (Qwen3-0.6B-4bit tested: loads and answers). Command line: `NOCA_MODEL=<repo-or-folder> mac-local/.venv/bin/python mac-local/assistant.py --download`.
 - Sidebar badge shows **Model running** after a successful self-test (also Activity ▸ Test model now, or `mac-local/.venv/bin/python mac-local/assistant.py --health`).
 - Browser page ▸ **Use Safari** drives your real Safari. Reading pages back needs Safari ▸ Develop ▸ Allow JavaScript from Apple Events.
 
@@ -43,7 +43,19 @@ When a control has no accessibility label (Calculator keys), NOCA reads the wind
 
 ## How it was tuned
 
-The tool router is a LoRA fine-tune of the 1.7B model on ~500 synthetic requests (`AUG=1 python make_data.py`) (`mac-local/train/`). It lifted raw routing accuracy on the 36-prompt benchmark from 24/36 to 34/36 (the shipped adapter used round 2 of four, picked by that score, so treat it as an optimistic estimate). Rounds with more data or iterations got worse (overfit). The adapter is applied only to routing; chat uses the base model.
+Exact patterns ("volume to 30", "open youtube") run first. Everything else goes to a small classifier that reads the 1.7B model's own hidden state at layer 19 and returns a probability for each of 18 outcomes, including `unsupported`. Below 50% the app asks instead of guessing. The classifier is a 75 KB file trained on about 750 hand-written requests plus noisy copies; the language model itself is not modified.
+
+On 218 requests written before training and scored once at the end (`mac-local/tests/router/test.tsv`), counting "can't do that" and "what do you mean?" as the same answer:
+
+| Router | Correct | Requests it can't do (35, unseen kinds) | Median time |
+|---|---|---|---|
+| Previous LoRA router with regexes | 67.0% | 1 | 713 ms |
+| Plain 1.7B, old prompt, no regexes | 46.3% | not reported | 75 ms |
+| **Classifier with exact patterns** | **94.0%** | **31** | **43 ms** |
+
+A retrained LoRA (scale 2, one-line prompt) reached 95.9% without patterns, against 94.5% for the classifier alone: 3 requests apart, too close to call. Train and test requests share an author, so expect somewhat less on real use. Log real misses in `mac-local/tests/router/failures.tsv`.
+
+Retrain in about a minute: `cd mac-local/train && ../.venv/bin/python make_data.py && ../.venv/bin/python train_head.py`, then `../.venv/bin/python ../tests/router/eval.py plan dev`. Keep `test` for final comparisons.
 
 ## Limits
 
@@ -51,4 +63,4 @@ A 1.7B model still gets facts wrong. Use it to operate your Mac, and check anyth
 
 ## License
 
-Apache-2.0. Depends on [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA) (Apache-2.0), fetched at install time. "NOCA" is NVIDIA's project name; this is an independent community front end, not affiliated with or endorsed by NVIDIA. The routing adapter is a derivative of Qwen3-1.7B (Apache-2.0).
+Apache-2.0. Depends on [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA) (Apache-2.0), fetched at install time. "NOCA" is NVIDIA's project name; this is an independent community front end, not affiliated with or endorsed by NVIDIA. The routing classifier is trained on hidden states of Qwen3-1.7B (Apache-2.0).
