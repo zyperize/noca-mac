@@ -36,6 +36,6 @@ jobs:
           "HEAD-BEGIN"
           [Convert]::ToBase64String([IO.File]::ReadAllBytes("windows/router_head.npz"))
           "HEAD-END"
-      - name: Server logs
+      - name: Server logs (on failure)
         if: failure()
         run: Get-Content "$env:LOCALAPPDATA\NOCA\llama-*.log" -Tail 60
