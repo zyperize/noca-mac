@@ -22,29 +22,15 @@ APPS = {
 TOOLS = ["display", "cursor", "windows", "time", *APPS, "chat"]
 
 
-ADAPTER = Path(__file__).resolve().parent / "train" / "adapters"
-
-
 @cache
 def brain():
     from mlx_lm import load
-    # The shipped router adapter was trained on Qwen3-1.7B only; any other model runs without it.
-    tuned = MODEL == DEFAULT_MODEL and os.environ.get("NOCA_ADAPTER") != "off" and (ADAPTER / "adapters.safetensors").exists()
-    return load(MODEL, adapter_path=str(ADAPTER) if tuned else None)
+    return load(MODEL)
 
 
-def lora(model, on):
-    """The router adapter only knows labels; switch it off for chat, drafts and summaries."""
-    for _, m in model.named_modules():
-        if hasattr(m, "lora_a") and hasattr(m, "scale"):
-            m.__dict__.setdefault("_scale", m.scale)
-            m.scale = m._scale if on else 0.0
-
-
-def generate(system, request, limit, think=False, router=False):
+def generate(system, request, limit, think=False):
     from mlx_lm import generate as infer
     model, tokenizer = brain()
-    lora(model, router)
     prompt = tokenizer.apply_chat_template(
         [{"role": "system", "content": system}, {"role": "user", "content": request}],
         tokenize=False, add_generation_prompt=True, enable_thinking=think)
@@ -52,39 +38,59 @@ def generate(system, request, limit, think=False, router=False):
     return re.sub(r"<think>.*?(</think>|$)", "", out, flags=re.S).strip()
 
 
+HEAD = Path(__file__).resolve().parent / "train" / "router_head.npz"
+
+
 @cache
-def _router_prefix(system):
-    """Token ids and KV cache of the fixed system prompt, so each routing call only pays for the request."""
+def _router(system, depth):
+    """Runs the first `depth` layers of the resident model; the fixed prompt is cached so a call only pays for the request."""
     import mlx.core as mx
-    from mlx_lm.models.cache import can_trim_prompt_cache, make_prompt_cache
+    from mlx_lm.models.base import create_attention_mask
+    from mlx_lm.models.cache import make_prompt_cache, trim_prompt_cache
     model, tokenizer = brain()
-    head = tokenizer.apply_chat_template([{"role": "system", "content": system}, {"role": "user", "content": "\0"}],
-                                         tokenize=False, add_generation_prompt=True, enable_thinking=False).split("\0")[0]
-    ids = tokenizer.encode(head, add_special_tokens=False)
-    kv = make_prompt_cache(model)
-    model(mx.array([ids]), cache=kv)
-    mx.eval([c.state for c in kv])
-    return ids, kv if can_trim_prompt_cache(kv) else None
+    inner = model.model
+    kv = make_prompt_cache(model)[:depth]
+
+    def run(ids):
+        h = inner.embed_tokens(mx.array([ids]))
+        mask = create_attention_mask(h, kv[0])
+        for layer, c in zip(inner.layers, kv):
+            h = layer(h, mask, c)
+        return h[0, -1].astype(mx.float32)
+
+    def text(request):
+        return tokenizer.apply_chat_template([{"role": "system", "content": system}, {"role": "user", "content": request}],
+                                             tokenize=False, add_generation_prompt=True, enable_thinking=False)
+    encode = lambda s: tokenizer.encode(s, add_special_tokens=False)
+    prefix = text("\0").split("\0")[0]
+    mx.eval(run(encode(prefix)))
+
+    def hidden(request):
+        ids = encode(text(request)[len(prefix):])
+        h = run(ids)
+        mx.eval(h)
+        trim_prompt_cache(kv, len(ids))
+        return h
+    return hidden
 
 
-def label_probs(system, request, labels):
-    """Probability of each label as the whole answer, from one forward pass. Labels need distinct first tokens."""
+@cache
+def _head():
+    """The trained classifier, or None when it does not match the chosen model."""
     import mlx.core as mx
-    from mlx_lm.models.cache import trim_prompt_cache
-    model, tokenizer = brain()
-    lora(model, True)
-    prompt = tokenizer.apply_chat_template([{"role": "system", "content": system}, {"role": "user", "content": request}],
-                                           tokenize=False, add_generation_prompt=True, enable_thinking=False)
-    ids = tokenizer.encode(prompt, add_special_tokens=False)
-    head, kv = _router_prefix(system)
-    if kv is None or ids[:len(head)] != head:
-        logits = model(mx.array([ids]))[0, -1]
-    else:
-        logits = model(mx.array([ids[len(head):]]), cache=kv)[0, -1]
-        trim_prompt_cache(kv, len(ids) - len(head))
-    first = [tokenizer.encode(l, add_special_tokens=False)[0] for l in labels]
-    assert len(set(first)) == len(labels), "labels share a first token"
-    return dict(zip(labels, mx.softmax(logits[mx.array(first)].astype(mx.float32)).tolist()))
+    if MODEL != DEFAULT_MODEL or os.environ.get("NOCA_ADAPTER") == "off" or not HEAD.exists():
+        return None
+    d = mx.load(str(HEAD))
+    return d["weight"].astype(mx.float32), d["bias"].astype(mx.float32), int(d["depth"].item()), bytes(d["labels"].tolist()).decode().split()
+
+
+def label_probs(system, request):
+    """{label: probability} for a request, or None when there is no classifier for this model."""
+    import mlx.core as mx
+    if _head() is None:
+        return None
+    weight, bias, depth, labels = _head()
+    return dict(zip(labels, mx.softmax(weight @ _router(system, depth)(request) + bias).tolist()))
 
 
 def health():

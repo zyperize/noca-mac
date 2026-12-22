@@ -272,11 +272,11 @@ extension WebTools {
         case "chat":
             return try await model(["tool":"chat","text":request])
         case "unsupported":
-            return "I can’t do that one yet. Timers, reminders, Do Not Disturb, brightness, sleep and restart, wallpaper and Bluetooth or Wi-Fi switches aren’t built. If you want, say “search” and what to look up and I’ll find a good page."
+            return "I can’t do that one. I don’t control timers, reminders, calls, media or device settings, and I never buy, send or delete for you. If you want to read about it instead, say “search” and what to look up."
         case "clarify":
             choices = [
-                Choice(title: "Search the web", detail: "Google, in NOCA’s own browser", summary: "Look up “\(request)” and show the best results as cards.", command: "browser search " + request),
                 Choice(title: "Just answer", detail: "The local model", summary: "Treat it as a question or a writing task and answer here, with no tools.", command: "chat: " + request),
+                Choice(title: "Search the web", detail: "Google, in NOCA’s own browser", summary: "Look up “\(request)” and show the best results as cards.", command: "browser search " + request),
             ]
             return "I wasn’t sure what you meant, so here are two things I can do with that."
         default:

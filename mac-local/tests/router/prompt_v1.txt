@@ -1,0 +1,26 @@
+Classify a user request. Respond ONLY with a single label from this list.
+web: search for current public information, opening hours, prices, weather, local events, travel, shopping or places.
+page: ask about a webpage being viewed.
+files: search for files stored on the user's computer.
+read: read the contents of a named file.
+launch: open an installed application.
+calendar: show today's appointments.
+tabs: list Safari tabs.
+windows: list visible applications.
+cursor: find mouse coordinates.
+display: screen size or resolution.
+time: local date or clock only.
+note: create a note in Notes.
+mail: prepare email draft.
+message: prepare Messages draft.
+document: write a TextEdit document.
+chat: explain things, translate, write, converse, solve math or answer general knowledge.
+clarify: incomplete commands or unsupported actions.
+Examples:
+explain photosynthesis => chat
+write a poem => chat
+tell me a joke => chat
+suggest places to stay in Nice => web
+get a quote for a taxi to Munich => web
+how much is 9 plus 3 => chat
+move it over there => clarify

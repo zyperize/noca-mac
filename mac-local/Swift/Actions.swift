@@ -171,7 +171,11 @@ enum Commands {
             throw NeedsUser.folder
         }
         if let response = try await files.handle(command) { return response }
-        if let response = try await MacTools.handle(command) { return response }
+        if let response = try await MacTools.handle(command) {
+            // "open youtube", "open the second link": not an installed app, so let the planner decide unless an app was named outright.
+            if response == MacTools.noApp && !raw.lowercased().hasPrefix("open app ") { return nil }
+            return response
+        }
         return nil
     }
 }
@@ -259,7 +263,7 @@ struct ActivityPanel: View {
 
     func summarize(_ text: String, goal: String) async throws -> String {
         busy = "Reading locally…"
-        return try await model(["mode": "summary", "text": String(goal.prefix(500)), "source": String(text.prefix(6500))])
+        return try await model(["mode": "summary", "text": String(goal.prefix(500)), "source": String(text.prefix(60000))])
     }
 
     func checkBrowser() async throws {

@@ -4,32 +4,33 @@ import re
 import assistant
 
 INSTRUCTIONS = """Classify a user request. Respond ONLY with a single label from this list.
-web: search for current public information, opening hours, prices, weather, local events, travel, shopping or places.
-page: ask about a webpage being viewed.
-files: search for files stored on the user's computer.
+web: current public information, opening hours, prices, weather, local events, news, travel, shopping or places.
+page: ask about the webpage being viewed.
+files: search for files stored on this computer.
 read: read the contents of a named file.
 launch: open an installed application.
-calendar: show today's appointments.
+calendar: look at today's appointments.
 tabs: list Safari tabs.
 windows: list visible applications.
 cursor: find mouse coordinates.
 display: screen size or resolution.
 time: local date or clock only.
 note: create a note in Notes.
-mail: prepare email draft.
-message: prepare Messages draft.
+mail: write an email draft.
+message: write a text message draft.
 document: write a TextEdit document.
-chat: explain things, translate, write, converse, solve math or answer general knowledge.
-clarify: incomplete commands or unsupported actions.
+chat: explain, translate, write, converse, solve math or answer general knowledge.
+clarify: incomplete requests, or ones that point at something not named.
+unsupported: clear requests to do or control something not listed above, such as timers, reminders, device settings, calls, playing media, changing files, buying, sending or deleting.
 Examples:
 explain photosynthesis => chat
-write a poem => chat
-tell me a joke => chat
 suggest places to stay in Nice => web
-get a quote for a taxi to Munich => web
 how much is 9 plus 3 => chat
-move it over there => clarify"""
+move it over there => clarify
+start a timer => unsupported
+how do timers work => chat"""
 
+FLOOR = 0.5  # below this confidence the app asks instead of guessing
 TARGETS = {'note':'notes?', 'document':'textedit|document', 'mail':'e-?mail', 'message':'messages?', 'save':'save|export'}
 DRAFT = {'note':'note', 'mail':'e-?mail', 'message':'message|text', 'document':'document'}
 NO_ARG = {'unsupported','chat','clarify','time','display','cursor','windows','tabs','calendar','page'}
@@ -99,7 +100,7 @@ def skill_arg(q):
 
 UNSUPPORTED = re.compile(r"\b(?:(?:set|start|make|create|add)\b.*\b(?:timers?|alarms?|stopwatch)|(?:timers?|alarms?)\b.*\b(?:for|at)\s+\d|remind(?:er)?s?\b.*\b(?:me|to)\b|remind me|do not disturb|don.t disturb|\bdnd\b|focus mode|(?:brightness|dimmer|brighter)|(?:put|send|set)\b.*\b(?:mac|computer|laptop)\b.*\bsleep|\bsleep\b.*\b(?:my|the)\s+(?:mac|computer|laptop)|(?:shut ?down|restart|reboot)\b.*\b(?:mac|computer|laptop)|(?:change|set|switch)\b.*\b(?:wallpaper|desktop background)|(?:turn|switch|toggle)\b.*\b(?:on|off)\b.*\b(?:bluetooth|wi-?fi|airdrop)|(?:connect|pair)\b.*\b(?:airpods|bluetooth|headphones|speaker))\b", re.I)
 TEXT = re.compile(r"^(?:send (?:a |an )?(?:text|message|imessage) to|(?:text|message|imessage))\s+([A-Za-z][\w'-]*(?: (?-i:[A-Z][\w'-]*))?)\b[\s,:;-]*(.*)$", re.I)
-ORDER = re.compile(r"^(?:(?:please|can you|can u|could you|would you|do|yo|bro)\s+)*(?:order|get me|i want to order|i.d like to order)(?: me)?(?: a| an| some| the)?\s+(.{2,80})$", re.I)
+ORDER = re.compile(r"^(?:(?:please|can you|can u|could you|would you|do|yo|bro)\s+)*(?:order|i want to order|i.d like to order)(?: me)?(?: a| an| some| the)?\s+(?!(?:this|that|it|these|those)\b)(.{2,80})$", re.I)
 PLAY = re.compile(r"^(?:play|put on|watch|pull up)\s+(.+?)\s+(?:on|in|from|at)\s+(?:yt|youtube)\s*$|^(?:play|put on|watch)\s+(.+)$", re.I)
 
 
@@ -157,8 +158,6 @@ def site_arg(q):
 def tool_for(q):
     if skill_arg(q):
         return 'skill'
-    if UNSUPPORTED.search(q) and not site_arg(q):
-        return 'unsupported'
     if ORDER.match(q.strip(' .?!')):
         return 'web'
     if play_arg(q):
@@ -168,8 +167,15 @@ def tool_for(q):
     if TEXT.match(re.sub(FILLER, '', q.strip(' .?!'), flags=re.I)) and text_arg(q):
         return 'text'
     low = q.lower().strip(" .?!")
+    probs = assistant.label_probs(INSTRUCTIONS, q)
+    if probs:
+        label = max(probs, key=probs.get)
+        return label if probs[label] >= FLOOR else 'clarify'
+    # A model of the user's own has no trained classifier: lean on patterns, then ask it for the label.
     if len(low.split()) < 2 and low not in {"hello", "hey", "hi", "thanks"}:
         return 'clarify'
+    if UNSUPPORTED.search(q):
+        return 'unsupported'
     if re.search(r'\b(?:do|move|handle|change|repeat) (?:it|that|this)\b',low):
         return 'clarify'
     if re.search(r'\b(?:draft|create|make|compose|write|prepare|start)\b',low):
@@ -194,7 +200,7 @@ def tool_for(q):
         return 'calendar'
     if re.search(r'\b(?:open|close|opens|closes|closing|opening)\b',q,re.I) and re.search(r'\b(?:when|what time|hours)\b',q,re.I):
         return 'web'
-    label = assistant.generate(INSTRUCTIONS,q,5,router=True).lower().strip(' .\n"')
+    label = assistant.generate(INSTRUCTIONS,q,5).lower().strip(' .\n"')
     return label if label in TOOLS else 'clarify'
 
 
@@ -243,7 +249,7 @@ def argument(tool, q):
 
 def plan(request):
     prompt, follow = split_request(request)
-    tool = 'clarify' if BLOCK.match(prompt) else tool_for(prompt)
+    tool = 'unsupported' if BLOCK.match(prompt) else tool_for(prompt)
     arg = argument(tool,prompt)
     if tool in ('files','launch','read') and (not arg or arg.lower() not in prompt.lower()):
         tool,arg = 'clarify',''

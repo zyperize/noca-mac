@@ -60,6 +60,7 @@ import EventKit
         return alert.runModal() == .alertFirstButtonReturn
     }
 
+    static let noApp = "Installed app not found."
     static func handle(_ text: String) async throws -> String? {
         let command = text.trimmingCharacters(in: .whitespacesAndNewlines)
         let lower = command.lowercased()
@@ -69,7 +70,7 @@ import EventKit
             guard !name.contains("/") else { return "Use an installed app name." }
             let locations = ["/Applications", "/System/Applications", "/System/Applications/Utilities", NSHomeDirectory() + "/Applications"]
             let match = locations.lazy.compactMap { try? FileManager.default.contentsOfDirectory(at: URL(fileURLWithPath: $0), includingPropertiesForKeys: nil) }.flatMap { $0 }.first { $0.pathExtension == "app" && $0.deletingPathExtension().lastPathComponent.caseInsensitiveCompare(name) == .orderedSame }
-            guard let url = match ?? NSWorkspace.shared.urlForApplication(withBundleIdentifier: name) else { return "Installed app not found." }
+            guard let url = match ?? NSWorkspace.shared.urlForApplication(withBundleIdentifier: name) else { return noApp }
             guard confirmAction(command + "\n" + url.path) else { return "Cancelled." }
             let config = NSWorkspace.OpenConfiguration()
             config.activates = focusSteal

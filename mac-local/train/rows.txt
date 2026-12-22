@@ -1,0 +1,784 @@
+# Hand-written router training rows. `label:` starts a block, one request per line.
+# Never add a request from tests/router. Intents tagged `oos` there are held out on purpose: do not add them here.
+web:
+find me theatre tickets for tonight
+can u find me tickets to the Ajax game
+get me some tickets for the ballet, where are they sold
+where do i download Firefox
+download link for VLC
+where can I install Zoom from
+final score in the Celtics game
+what was the score in the derby
+boxing results from saturday
+is it cold outside
+warm enough for shorts today?
+is it windy out today
+sunny today or not
+can you find me a hostel in Lviv
+find me a good dentist
+movie times for tonight
+who scored last night
+get directions to the stadium
+how do I get to the airport by bus
+is it going to rain in Lyon tomorrow afternoon
+temperature in Reykjavik right now
+whats the weather
+will the heatwave end soon
+sunset time in Lisbon tonight
+air quality in Delhi today
+what's on at the cinema in Cork tonight
+any food festivals in Turin next month
+who is headlining Primavera Sound
+is there a flea market in Berlin on Sunday
+things to do in Ghent with kids
+f1 results
+who won the tennis yesterday
+when is the next world cup
+ligue 1 table
+is the match on tv tonight
+how much is a return flight to Oslo in June
+flights from Boston to Denver on friday
+train tickets Milan to Bologna tomorrow
+overnight bus Prague to Budapest
+do I need a visa for Vietnam
+hotels in Kyoto under 90 a night
+airbnb in Seville for six people
+how late does the metro run in Athens
+rental car in Malta for a week
+petrol prices near me
+bitcoin price
+euro to dollar
+gold price per ounce today
+how much is a used Honda Civic
+apple share price
+what does a new roof cost these days
+whats the minimum wage in France now
+who is the prime minister of Japan
+who runs OpenAI at the moment
+latest iOS version
+what's new in Swift
+did the budget pass
+headlines this morning
+what happened with the Boeing strike
+is instagram down
+is there a pharmacy open near me
+plumber in Croydon
+best ramen in Osaka
+vegan brunch spots around Shoreditch
+barber open on mondays
+nearest petrol station
+somewhere quiet to work in Lisbon
+when does Lidl open tomorrow
+what are the Rijksmuseum opening hours
+is the bank open on Good Friday
+closing time for the Botanical Garden
+phone number for British Gas
+address of the Danish embassy in Rome
+buy running socks online
+good laptop for students under 600
+noise cancelling headphones reviews
+is the Kindle Paperwhite worth it
+where to buy a cheap standing desk
+compare Dyson and Shark vacuums
+second hand cameras in Glasgow
+coupons for Domino's
+gift ideas for a 60 year old gardener
+best alarm app for android
+which smart bulb should i buy
+cheap bluetooth speaker recommendations
+wifi extender that actually works
+best screen brightness for reading, any studies
+best reminder app for iphone
+timer switch for a plug, where can I buy one
+wallpaper shops in Leeds
+mattress for better sleep reviews
+light therapy lamp prices
+look up how tall the Shard is
+google the lyrics to that Adele song
+search online for a banana bread recipe
+find me a yoga class near Bondi
+look for jobs in marine biology
+can you look up train strikes in Italy
+search for apartments to rent in Porto
+find reviews for the Hotel Lutetia
+tell me about the new Dune movie
+when does the new Zelda come out
+is Taylor Swift touring next year
+who died today
+what's trending on twitter
+moon phase tonight
+tide times in Brighton
+earthquake just now?
+covid rules for travelling to China
+how much does a passport renewal cost
+how long is the queue at the Louvre usually
+population of Lagos this year
+university open days in October
+flight status BA286
+where is my nearest recycling centre
+concert tickets for Coldplay in Madrid
+ski resorts open in November
+electric car grants in Germany
+cheapest way to get from Nice to Monaco
+do they sell oat milk at Aldi
+which phone has the best camera right now
+get me the cheapest train to Hamburg
+get a price for moving house to Bristol
+price of eggs
+what time is the eclipse
+time in Los Angeles
+what time is kickoff in Madrid
+when do the clocks change
+when does Ramadan start next year
+is there an app for identifying plants
+software to edit pdf files free
+where to print photos cheaply
+page:
+summarise this page
+what's this page about
+what is this article saying
+sum up the article I've got open
+explain this webpage to me
+tl;dr of this site
+what does the site in front of me say about delivery
+does this page list any prices
+what's the return policy on this site
+is there an email address on this page
+who is the author of this page
+when was this article published
+what are the ingredients on this page
+pull the key facts out of this article
+what does the page say about side effects
+does the article mention Denmark
+give me the highlights of what I'm looking at in the browser
+what company runs this website
+are there any reviews on this page
+what's the conclusion of the piece I have open
+according to this site is breakfast included
+rewrite this page in simpler words
+is this website saying the event is cancelled
+what are the steps on this page
+answer my question from the open page: is it free
+how long is the course on this page
+what's the address listed on this website
+read this webpage and tell me what matters
+any deadlines on the page I'm viewing
+what does this blog post recommend
+files:
+where are the photos from the barbecue on this computer
+which folder has my payslips
+find my tax documents
+look for my resume on this Mac
+where is the lease pdf
+where did I save the budget spreadsheet
+find files called holiday
+search my computer for passport
+show me all the word documents on this laptop
+which pictures are on my desktop
+any csv files in downloads
+i cant find my essay on my mac
+search my documents for insurance
+locate the file named invoice_0231
+is there a video from the wedding on my computer
+look on my hard drive for the old logo
+find the keynote slides for the pitch
+what's in my downloads folder
+list the pdfs on my desktop
+I saved a recipe somewhere in my documents find it
+dig up the contract with the painter
+find that screenshot from yesterday on my mac
+where are my voice memos saved on this computer
+have I got a copy of my birth certificate on here
+find heic photos on my laptop
+look in my files for anything about the mortgage
+where's the zip I downloaded
+find the folder with my school stuff
+got any files about flights to Peru on this mac
+is my cover letter on this machine
+find docs mentioning warranty
+show files with draft in the name
+read:
+show me what draft.txt says
+what does summary.md say
+show me what's in log.txt
+tell me what essay.docx says
+display the text of budget.txt
+read notes.txt
+open report.pdf and read it to me
+what does budget.csv say
+show the contents of readme.md
+preview letter.docx
+what's written in ideas.txt
+print out the text of log.txt here
+read my file plan.md
+let me see what's inside data.json
+read the file called shopping.txt
+view the text in terms.pdf
+show me the first part of story.rtf
+whats in passwords-hint.txt
+read chapter1.md to me
+look inside setup.cfg
+contents of agenda.docx please
+can you read invoice-22.pdf
+tell me what summary.txt contains
+launch:
+open the Uber app
+start the Podcasts app
+open Calculator
+launch Xcode
+start Safari
+open up Chrome
+bring up Finder
+switch to Notes
+get Word open
+i want to open Excel
+run Final Cut
+fire up Steam
+open the Music app
+open Reminders
+open the Clock app
+start Messages for me
+pull up Telegram
+can you open Preview
+open System Settings
+load up Photoshop
+boot up Minecraft
+go to the Calendar app
+opn vscode
+lauch chrome
+start Zoom
+give me TextEdit
+i need Pages open
+show me the Maps app
+open App Store
+open Notion please
+get Obsidian running
+switch over to Teams
+open the Weather app
+bring Firefox to the front
+open voice memos
+start up Logic
+open Shortcuts
+calendar:
+what's on my calendar today
+do I have meetings today
+show my agenda for today
+what appointments have I got
+any events today
+what am I doing today
+is my afternoon free
+how many meetings do I have today
+what's next on my calendar
+do i have anything this evening
+read me today's schedule
+what time is my first appointment
+am I free at three today
+when's my last meeting today
+whats my agenda
+check my calendar
+run me through my day
+tabs:
+list my safari tabs
+what tabs are open
+show safari tabs
+which websites do I have open in safari
+name the tabs in my browser
+read out my open tabs
+give me every tab I've got open
+what pages are open in Safari right now
+count my tabs
+show the open tabs
+do I have a tab open for Gmail
+wich tabs are opn
+windows:
+which apps are open
+list visible windows
+what programs are running
+what's open on my mac
+what applications do I have up
+show me which windows are visible
+list everything open on the desktop right now
+what apps am I using
+tell me the open apps
+is anything else running on my screen
+which programs have windows open
+whats running
+cursor:
+where is my mouse
+what are the cursor coordinates
+find the pointer position
+where on the screen is the pointer
+mouse location
+tell me where the cursor is
+coordinates of the mouse please
+position of my cursor
+i can't find the mouse arrow
+wheres the pointer at
+current mouse x y
+display:
+what is my screen resolution
+how big is my display
+what's the monitor size
+how wide is my screen
+display dimensions
+what res am I on
+is my screen 4k
+how many monitors are connected and what size
+screen width and height
+size of this display
+resolution?
+is this a retina display
+time:
+what time is it
+what is today's date
+tell me the clock time
+time please
+what's the date today
+which day of the week is it
+what year is it
+got the time?
+is it past noon yet
+what month are we in
+date?
+current time
+how late is it
+is it monday
+whats the time now
+note:
+write down that the rent is due on the fifth
+write down that Maya likes tulips
+write this in my notes, order more filters
+note that i lent Joe a drill
+keep a note that the spare key is with Ivy
+write down my locker code 5521
+put down in my notes that the show starts at eight
+make a note saying buy milk
+create a note about the meeting
+add a note called ideas
+note down that the key is under the mat
+put this in my notes: call the vet
+jot this down, flight lands at 7
+new note: gift ideas
+take a note
+save a note with the door code
+make a note about what the doctor said
+write a note reminding me what size filter I need
+start a note for the garden project
+add to notes that the car needs oil
+note that rent goes up in may
+remember this for me in notes: locker 118
+write down the recipe idea, lime and chilli
+quick note, ask Ben about the van
+stick this in notes: gate B12
+nota: buy stamps
+make a not saying pick up parcel
+mail:
+draft an email to my landlord about rent
+write an email to the team about Friday
+prepare an email asking for a refund
+compose an email to the council about the bins
+email the gym saying I want to cancel
+write a mail to support about a broken charger
+help me write an email to my teacher
+I need to email my accountant about receipts
+draft a follow up email after the interview
+write a complaint email to the airline
+email Laura about the budget
+put together an email inviting people to the party
+draft a reply email saying yes to the offer
+can you do an email apologising for the delay
+emial to the bank about a lost card
+write a short email introducing myself to the new team
+email saying I accept the quote
+draft an e-mail to the hotel about late check in
+message:
+write a text for my aunt thanking her
+draft a message to mom saying I am late
+write a text to Sam about dinner
+prepare a message saying thanks
+write an imessage to Leo about football
+help me text my landlord
+compose a text saying I can't make it
+draft a whatsapp to the group about saturday
+message for Nina saying good luck
+word a text to my ex about the keys
+write a message telling my brother the news
+make a text to the babysitter about friday
+write a sms to the driver saying I'm outside
+a message to my neighbour about the noise
+text to say congrats to Omar
+draft an apology text
+document:
+write a textedit document with my packing list
+create a document about project goals
+start a document called plan
+new document with the guest list
+make a document for my book notes
+type up a document about the house rules
+open a new textedit file with a to do list
+create a doc listing my passwords hints
+write up a document with interview questions
+make a text document with the lyrics I wrote
+draft a document describing the garden layout
+document for the kids chores please
+begin a new doc about the trip budget
+put my workout plan in a new document
+chat:
+how does a computer virus work
+why do laptops get hot
+what is an operating system
+how do banks make money
+how do you copy and paste
+why do songs get stuck in your head
+how do taxis meter work
+explain how vaccines work
+what is the difference between RAM and storage
+why is the sky blue
+write a haiku about rain
+tell me a fun fact about octopuses
+translate good morning into Italian
+how do I reverse a string in Python
+give me a pep talk
+what is 15 percent of 240
+who wrote Don Quixote
+what does GDP mean
+summarize the plot of Hamlet
+help me name my cat
+why do cats purr
+what is the capital of Canada
+define entropy simply
+how many ounces in a pound
+what is machine learning
+how does a battery work
+when did world war two end
+what's the square root of 144
+9 times 13
+convert 10 miles to km
+if I save 50 a week how much is that in a year
+how do planes stay up
+what's the meaning of ubiquitous
+synonym for happy
+how do you spell necessary
+is a tomato a fruit
+write a poem about my grandmother's kitchen
+write a two line story about a lost sock
+come up with a slogan for a coffee cart
+suggest a title for my podcast about history
+rewrite this nicer: I can't come
+fix the grammar: he don't like it
+how do I ask for a raise
+how do I calm down before an exam
+what should I cook with rice and eggs
+ideas for a rainy afternoon
+should I learn piano or guitar
+hello
+hi there
+good morning
+thank you
+you're funny
+lol
+who are you
+what are you able to do
+do you remember what I said yesterday
+are you listening to me all the time
+tell me a riddle
+sing me a song
+do you have feelings
+what's a semicolon for
+what is an api
+how do I undo a commit in git
+regex for an email address
+difference between let and var
+explain recursion
+what does http 404 mean
+how do alarms wake you up
+how does a kitchen timer work
+what is bluetooth low energy
+what is a wifi password for
+what is a screen saver for
+what does dimming a screen do to battery life
+what's the point of dark mode
+why does restarting a computer fix things
+how do reminders help memory
+what does focus mean in photography
+how do I remember people's names
+how many hours should a teenager sleep
+why do phones have airplane mode
+how do you write a formal email
+what makes a good text message
+what is a spreadsheet
+how do calendars deal with leap years
+what is a mouse pad for
+why is it called a browser tab
+what is a file extension
+what does deleting a file actually do
+how do people pay with crypto
+is it rude to not reply to a message
+who was Cleopatra
+how far is the moon
+what language do they speak in Brazil
+how many players in a rugby team
+what's the boiling point of water
+how do you make pancakes
+what is the tallest animal
+tell me about the French Revolution
+translate where is the station to German
+what does c'est la vie mean
+wat is photosynthsis
+expain gravity plz
+im sad today
+i had a bad day
+what do you think about pineapple on pizza
+pros and cons of living alone
+give me a workout for beginners
+quiz me on capitals
+clarify:
+do it
+move it over there
+fix that
+do that again
+handle this
+change it
+go
+um
+the thing from before
+this one
+the other one
+no the left one
+open it
+close that
+the same as last time
+show me that
+can you do this for me
+what about the other
+and also
+wait
+i need
+could you maybe
+not sure
+the big one
+put that in there
+send it over
+again
+yes
+no
+okay
+one more time
+back
+next
+turn it
+make it
+make it bigger or whatever
+use the other
+like before
+swap them
+let's go with number two
+i want the
+find the
+open the
+set the
+is it
+where's the
+like I said
+you know what I mean
+that thing with the
+blah
+test
+tell them
+reply to him
+ask her
+give it to them
+remove it
+get it
+finish it
+can you help
+help me with this
+i have a question
+what about tomorrow
+maybe later
+for the kids
+on monday
+same but smaller
+unsupported:
+put all my screenshots in a folder
+sort my desktop into folders
+copy these files to the external drive
+duplicate this folder
+tidy up my desktop
+group my documents by year
+has Lena emailed me back
+did anyone text me
+what was that last notification
+check whether the invoice email arrived
+how many unread emails have I got
+paste what I had before
+show my clipboard history
+undo my last change
+why is my fan so loud
+my laptop is overheating, fix it
+what's using all my memory
+which app is draining my computer
+make the icons larger
+make the cursor bigger
+make the letters on screen easier to read
+increase the font size everywhere
+hail a cab for me
+book me a taxi
+order me a lift to the station
+reserve a seat on the train
+book a haircut for Tuesday
+turn on subtitles for everything
+enable closed captions system wide
+start a screen share
+put on some rock music
+play my favourite podcast
+play the radio
+next track
+resume the album
+what song is this
+turn on the fan
+add a column to my spreadsheet
+update my address in the crm
+change the password on my account
+lock the car
+hang up
+answer the call
+text my mum's number to Joe and send it
+allow this app to use the microphone
+turn off location services
+set Firefox as my default browser
+sync my calendar with my phone
+add lunch with Kim to the calendar
+create an event for tomorrow at ten
+move my 4pm to Thursday
+charge my phone
+translate this whole folder of documents
+order this and use my saved address
+wipe this computer
+format my usb stick
+reset my mac to factory settings
+set a timer for 10 minutes
+start a timer
+timer for 45 seconds
+countdown 30 minutes
+set a stopwatch
+stop the timer
+ping me when half an hour is up
+set an alarm for 8
+alarm at quarter to seven
+snooze my alarm
+get me up at five tomorrow
+cancel my alarm
+remind me to call mom at 5
+remind me about the oven
+set a reminder for the dentist
+give me a nudge about the parking at noon
+reminder to water the plants every tuesday
+remember to tell me when it's time to leave
+tell me to stretch every hour
+turn on do not disturb
+turn off do not disturb
+stop the notifications
+hide alerts while I work
+no interruptions until four
+i want to focus, block notifications
+turn the brightness down
+brightness to 50 percent
+max brightness
+my screen is too dark
+dim the display a bit
+turn on night shift
+make the colours warmer on my display
+turn down the keyboard backlight
+put my mac to sleep
+sleep now
+reboot
+restart the computer
+turn off the mac
+shut down
+log me out
+change my wallpaper
+set my background to that photo
+set a new desktop background
+change my screen saver
+turn wifi on
+disconnect from wifi
+join the cafe wifi
+turn on bluetooth
+pair my keyboard
+connect to my headphones
+disconnect the speaker
+turn on airplane mode
+make a new folder on my desktop
+merge these two pdfs
+sign this pdf
+convert this video to mp4
+trim the start of the clip
+turn this picture into a png
+scan a document
+burn this to a cd
+restore the file I deleted
+unlock my mac
+create a new user account
+change the alert sound
+rotate the display
+turn on voiceover
+invert the colours
+resize this window
+move this window to the other monitor
+drag that file onto the icon
+join my next meeting
+reschedule my two o'clock
+cancel my meeting with Ana
+invite Raj to the call
+mute my microphone
+turn off my camera light
+forward this to Paul
+mark all my mail as read
+archive that email
+block this number
+show my recent calls
+how many steps did I take
+what's my heart rate
+start a workout
+count my calories today
+make a chart from this table
+edit the second slide
+format the cells as currency
+fill in this form with my details
+log in to my bank
+sign me up for the newsletter
+renew my subscription
+track my parcel for me every day
+translate what I'm saying live
+summarise my last phone call
+water my garden
+start the car
+feed the fish
+start dictation
+teach my mac my voice
+pin this window on top
+clear my browser history
+speed up my computer
+check my mac for viruses
+free up memory
+what's my ip address
+which macos am I on
+how long has my mac been on
+delete my downloads
+delete that file
+erase the external drive
+empty the bin for me
+remove all my old files
+buy the cheapest one with my card
+buy two tickets
+pay the invoice
+pay rent
+send that email now
+send Ben ten euros
+submit the form for me
+install this app for me
+publish my blog post
+checkout my basket
+subscribe me to netflix
+trade my shares

@@ -21,8 +21,8 @@ struct ModelSettings: View {
                 if !now && custom { modelID = ""; field = ""; changed() }
             }
             if !mine {
-                Toggle("Use the trained router adapter", isOn: $adapter).onChange(of: adapter) { _, _ in changed() }
-                Text("Fine-tuned to pick the right tool. Turn off to run the plain 1.7B.").font(.caption).foregroundStyle(.secondary)
+                Toggle("Use the trained router", isOn: $adapter).onChange(of: adapter) { _, _ in changed() }
+                Text("A small classifier trained to pick the right tool. Turn off to ask the plain 1.7B instead.").font(.caption).foregroundStyle(.secondary)
             } else {
                 TextField("Hugging Face MLX repo or folder", text: $field, prompt: Text("mlx-community/Qwen3-4B-4bit"))
                     .onSubmit(apply)
@@ -34,7 +34,7 @@ struct ModelSettings: View {
                         if panel.runModal() == .OK, let url = panel.url { field = url.path }
                     }.disabled(working)
                 }
-                Text("Custom models run without the trained adapter, so tool routing may be less accurate. Keep it near 2 GB or less on an 8 GB Mac. Nothing is downloaded until you press the button.")
+                Text("Custom models run without the trained router, so tool routing may be less accurate. Keep it near 2 GB or less on an 8 GB Mac. Nothing is downloaded until you press the button.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             if !status.isEmpty { Text(status).font(.caption).textSelection(.enabled) }
