@@ -325,7 +325,8 @@ extension WebTools {
             const title = e => norm(e.getAttribute('aria-label') || e.labels?.[0]?.innerText || e.innerText || e.placeholder || e.title || (e.type==='submit'?e.value:''));
             // Everything the control says about itself: a page can name a "Buy" button "Next" for screen readers only.
             const labels = e => [e.getAttribute('aria-label'), ...(e.getAttribute('aria-labelledby')||'').split(/\\s+/).map(i=>i&&document.getElementById(i)?.innerText),
-                ...[...(e.labels||[])].map(l=>l.innerText), e.innerText, e.textContent, e.title, e.tagName==='INPUT'?e.value:'', ...[...e.querySelectorAll('img[alt]')].map(i=>i.alt)].filter(Boolean);
+                ...[...(e.labels||[])].map(l=>l.innerText), e.innerText, e.textContent, e.tagName==='INPUT'?e.value:'',
+                ...[e,...e.querySelectorAll('*')].flatMap(n=>[n.getAttribute('aria-label'),n.getAttribute('title'),n.getAttribute('alt'),getComputedStyle(n,'::before').content,getComputedStyle(n,'::after').content])].filter(Boolean);
             const selector = fill ? 'textarea,input[type=text],input[type=search],input:not([type])' : 'button,a[href],[role=button],input[type=submit],input[type=button]';
             const matches = [...document.querySelectorAll(selector)].filter(e=>e.getClientRects().length && !e.disabled && title(e)===norm(label));
             if(matches.length!==1) return 'No unique visible match. Use the exact label or take over in Browser.';

@@ -103,7 +103,7 @@ enum Skills {
     private static let lookalikes: [Character: Character] = {
         var map: [Character: Character] = [:]
         for (odd, latin) in [("аеорсухѕіјԁոοαεικνυρτμɑı", "aeopcyxsijdnoaeikvuptuai"),
-                             ("АВЕКМНОРСТУХЅІЈ", "abekmhopctyxsij"), ("ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ", "abezhikmnoptyx"),
+                             ("АВЕКМНОРСТУХЅІЈ", "abekmhopctyxsij"), ("ΑΒΕΖΗΙΚΜΝΟΡΤΥΧΔ", "abezhikmnoptyxa"),
                              ("ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘʀꜱᴛᴜᴠᴡʏᴢ", "abcdefghijklmnoprstuvwyz")] {
             for (o, l) in zip(odd, latin) { map[o] = l }
         }
@@ -133,7 +133,7 @@ enum Skills {
             let words = spaced(String(plain.map { lookalikes[$0] ?? $0 }), #"[^\p{L}\p{N}]+"#)
             // "S e n d"
             if has(words) || has(words.replacingOccurrences(of: #"\b(\p{L}) (?=\p{L}\b)"#, with: "$1", options: .regularExpression)) { return true }
-            // One word mixing Latin with Cyrillic or Greek is a disguise, except units like "µs" and "Δx".
+            // One word mixing Latin with Cyrillic or Greek is a disguise, except units like "µs" and "Δx" (as disguises, μ and Δ are read as u and a above).
             // Other mixes ("送信する", "Appleでサインイン") are normal.
             let mixed = seen.replacingOccurrences(of: "[μΔ]", with: "", options: .regularExpression)
             if mixed.range(of: #"(?=\p{L}*\p{Latin})(?=\p{L}*[\p{Cyrillic}\p{Greek}])\p{L}+"#, options: .regularExpression) != nil { return true }
@@ -157,14 +157,13 @@ enum Skills {
 
     /// The control's own labels and the text drawn inside it decide, not just the name that was asked for.
     static func isBlocked(_ e: AXUIElement) -> Bool {
-        if [kAXTitleAttribute, kAXDescriptionAttribute, kAXHelpAttribute, kAXIdentifierAttribute].contains(where: { isBlocked(text(e, $0)) }) { return true }
         var queue = [e], at = 0
-        while at < queue.count, at < 40 {
+        while at < queue.count, at < 200 {
             let part = queue[at]; at += 1
-            if text(part, kAXRoleAttribute) == kAXStaticTextRole, [kAXValueAttribute, kAXTitleAttribute, kAXDescriptionAttribute].contains(where: { isBlocked(text(part, $0)) }) { return true }
+            if [kAXTitleAttribute, kAXDescriptionAttribute, kAXHelpAttribute, kAXIdentifierAttribute, kAXValueAttribute].contains(where: { isBlocked(text(part, $0)) }) { return true }
             queue += list(part, kAXChildrenAttribute)
         }
-        return false
+        return at < queue.count  // too much inside to read it all: leave it to the user
     }
 
     /// Presses a named button in an app's front window through Accessibility, so the app can stay in the background.
