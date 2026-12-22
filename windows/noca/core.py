@@ -27,9 +27,13 @@ ORDER_NOTE = " I stop before paying: choose items and enter your address and car
 
 
 def showable(detail):
-    """Can a yes/no dialog show all of this? No hidden characters, and short enough that nothing scrolls away."""
-    hidden = any(unicodedata.category(c).startswith("C") and c not in "\n\t" for c in detail)
-    return not hidden and sum(len(line) // 60 + 1 for line in detail.split("\n")) <= 25
+    """Can a yes/no dialog show all of this? Only characters that draw something (plus space and newline),
+    counted at their on-screen width, and short enough that nothing scrolls out of sight."""
+    blank = "\u115f\u1160\u2800\u3164\uffa0"  # letters and symbols that draw nothing
+    if any(c not in " \n" and (unicodedata.category(c)[0] not in "LNPS" or c in blank) for c in detail):
+        return False
+    width = lambda line: sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in line)
+    return sum(width(line) // 40 + 1 for line in detail.split("\n")) <= 30
 
 
 def normalize(text):

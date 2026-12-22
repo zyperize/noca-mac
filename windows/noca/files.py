@@ -10,7 +10,12 @@ WINDOWS = os.name == "nt"
 BLOCKED = {"appdata", "application data", "local settings", "startup", "start menu", "$recycle.bin",
            "windows", "program files", "program files (x86)", "programdata", "system volume information", "library"}
 # An allow list: a list of dangerous types is never complete. Only these can be created or renamed into being.
-PLAIN = set(".txt .md .csv .tsv .json .log .yaml .yml .ini .xml .rtf .srt".split())
+PLAIN = set(".txt .md .csv .tsv .json .log .yaml .yml .xml .rtf .srt".split())
+# Never copied or renamed into being, even when the type does not change (a planted .dll is as bad as a new one).
+RUNNABLE = set((".exe .com .scr .pif .cpl .dll .msi .msp .msix .appx .appinstaller .bat .cmd .ps1 .psm1 .vbs .vbe .js .jse .wsf .wsh "
+                ".hta .lnk .url .reg .jar .py .pyw .pyz .chm .inf .msc .scf .appref-ms .application .library-ms .search-ms "
+                ".settingcontent-ms .iso .img .vhd .vhdx .xll .gadget").split())
+SHELL_NAMES = {"desktop.ini", "autorun.inf"}  # Explorer acts on these by name
 DEVICE = re.compile(r"^(con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³]|conin\$|conout\$)(\..*)?$", re.I)
 
 
@@ -98,7 +103,7 @@ class Files:
 
     def target(self, raw):
         path = self.checked(raw)
-        if path.suffix.lower() not in PLAIN:
+        if path.suffix.lower() not in PLAIN or path.name.lower() in SHELL_NAMES:
             raise Refused("I only create plain text types such as .txt, .md or .csv, never programs or scripts.")
         return path
 
@@ -143,8 +148,10 @@ class Files:
     def move(self, source, destination, copy=False):
         src = self._item(source)
         dst = self.checked(destination)
-        if src.is_file() and dst.suffix.lower() != src.suffix.lower():
-            dst = self.target(destination)  # a new file type must be a plain one
+        if src.is_file():
+            kind = dst.suffix.lower()
+            if kind != src.suffix.lower() or kind in RUNNABLE or dst.name.lower() in SHELL_NAMES:
+                self.target(destination)  # a new type must be a plain one; programs and shell files are refused
         if os.path.lexists(dst) or inside(dst, src):
             raise Refused("The destination already exists or is inside the source.")
         if copy:

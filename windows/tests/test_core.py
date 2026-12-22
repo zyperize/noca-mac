@@ -66,11 +66,18 @@ class Routing(unittest.TestCase):
         for name in ("x.bat", "x.PS1", "x.lnk", "x.pyz", "x.chm", "x.unknown", "noextension"):
             self.assertIn("programs or scripts", self.core.handle(f"create | {folder / name} | calc"), name)
         self.assertIn("programs or scripts", self.core.handle(f"rename | {folder / 'a.txt'} | {folder / 'a.cmd'}"))
-        self.assertEqual(sorted(p.name for p in folder.iterdir()), ["a.txt"])
+        for name, to in (("t.exe", "u.exe"), ("t.dll", "u.dll"), ("t.lnk", "u.lnk"), ("a.txt", "desktop.ini")):
+            (folder / name).touch()
+            for verb in ("copy", "rename"):
+                self.assertIn("never programs", self.core.handle(f"{verb} | {folder / name} | {folder / to}"), to)
+        (folder / "p.jpg").touch()
+        self.assertIn("Done", self.core.handle(f"rename | {folder / 'p.jpg'} | {folder / 'q.jpg'}"))
+        self.assertEqual(sorted(p.name for p in folder.iterdir()), ["a.txt", "q.jpg", "t.dll", "t.exe", "t.lnk"])
 
     def test_dialog_never_hides_content(self):
         self.assertTrue(core.showable("C:\\x.txt\n\nwith this text:\nhello"))
-        for detail in ("a\n" * 40, "x" * 2000, "safe\u202eexe", "a\u200bb", "a\rb"):
+        for detail in ("a\n" * 40, "x" * 2000, "safe\u202eexe", "a\u200bb", "a\rb", "a\tb", "a\u2028b", "a\u00a0b", "a\u3164b",
+                       "a\ufe0fb", " " * 1300 + "x", "漢" * 700):
             self.assertFalse(core.showable(detail), repr(detail[:20]))
 
     def test_sites(self):
