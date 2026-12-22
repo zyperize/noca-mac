@@ -7,6 +7,7 @@ import Vision
 /// read the app's window with on-device Vision OCR and click the text that matches. Nothing leaves the Mac.
 enum Ocr {
     static func press(_ label: String, in app: String) async throws -> String {
+        guard !Skills.isBlocked(label) else { throw ActionError("I won’t press “\(label)” for you. Do that one yourself.") }
         guard CGPreflightScreenCaptureAccess() else {
             throw Skills.needs(.screenRecording, "Switch NOCA Mac on under Screen Recording in the Settings window I just opened, then quit and reopen NOCA Mac so macOS applies it, and ask again.")
         }
@@ -64,19 +65,14 @@ enum Ocr {
         var hit: AXUIElement?
         AXUIElementCopyElementAtPosition(AXUIElementCreateApplication(win.pid), Float(pt.x), Float(pt.y), &hit)
         var el = hit, pressed = false
-        func text(_ e: AXUIElement, _ attr: String) -> String {
-            var v: CFTypeRef?
-            return AXUIElementCopyAttributeValue(e, attr as CFString, &v) == .success ? (v as? String ?? "") : ""
-        }
         for _ in 0..<3 {
             guard let e = el else { break }
             var owner: pid_t = 0
             AXUIElementGetPid(e, &owner)
             guard owner == win.pid else { break }
             // Only press real buttons, and apply the block list to the element's own labels, not just the text we searched for.
-            if ["AXButton", "AXCheckBox", "AXRadioButton", "AXMenuButton", "AXPopUpButton"].contains(text(e, kAXRoleAttribute)) {
-                let own = [kAXTitleAttribute, kAXDescriptionAttribute, kAXHelpAttribute, kAXIdentifierAttribute].map { text(e, $0) }.joined(separator: " ")
-                if own.range(of: Skills.blocked, options: .regularExpression) != nil { return "I won’t press that one for you. Do it yourself." }
+            if Skills.isButton(e) {
+                if Skills.isBlocked(e) { return "I won’t press that one for you. Do it yourself." }
                 let r = AXUIElementPerformAction(e, kAXPressAction as CFString)
                 // SwiftUI apps often report cannotComplete although the press went through.
                 if r == .success || r == .cannotComplete { pressed = true }

@@ -318,6 +318,8 @@ extension WebTools {
         let snapshot = try await currentPage()
         let label = requested.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !label.isEmpty, label.count < 150 else { throw Failure.message("Give the exact visible control name.") }
+        // The script below only accepts a control whose title equals this label, so checking it here covers the one clicked.
+        guard value != nil || !Skills.isBlocked(label) else { throw Failure.message("Please complete this action yourself in Browser.") }
         let name = UUID().uuidString
         let result = try await evaluate("""
             const norm = s => (s || '').trim().replace(/[→↗›»]+$/g,'').trim().replace(/\\s+/g,' ').toLowerCase();

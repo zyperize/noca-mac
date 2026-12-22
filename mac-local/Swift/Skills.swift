@@ -91,22 +91,86 @@ enum Skills {
             return "tell application \"\(escape(a))\" to activate\nreturn \"Switched to \(escape(a))\""
         case .lock:
             return "tell application \"System Events\" to keystroke \"q\" using {control down, command down}\nreturn \"Locked the screen\""
-        case .press(let label, let app):
-            if label.range(of: Skills.blocked, options: .regularExpression) != nil {
-                throw ActionError("I won’t press “\(label)” for you. Do that one yourself.")
-            }
-            let l = escape(label)
-            let blockedList = blockedWords.map { "\"\($0)\"" }.joined(separator: ", ")
-            return "tell application \"System Events\"\ntell process \"\(escape(app))\"\nrepeat 10 times\nif (count of windows) > 0 then exit repeat\ndelay 0.3\nend repeat\nset l to entire contents of window 1\nrepeat with i from 1 to count of l\nset e to item i of l\ntry\nif (role of e) is in {\"AXButton\", \"AXCheckBox\", \"AXRadioButton\", \"AXMenuButton\", \"AXPopUpButton\"} then\nif (name of e) is \"\(l)\" or (description of e) is \"\(l)\" or (title of e) is \"\(l)\" then\nset own to \"\"\ntry\nset own to own & \" \" & ((name of e) as text)\nend try\ntry\nset own to own & \" \" & ((description of e) as text)\nend try\ntry\nset own to own & \" \" & ((title of e) as text)\nend try\nset raw to own\nset own to \" \"\nrepeat with c in characters of raw\nif (contents of c) is in \"abcdefghijklmnopqrstuvwxyz0123456789\" then\nset own to own & c\nelse if own does not end with \" \" then\nset own to own & \" \"\nend if\nend repeat\nrepeat with bad in {\(blockedList)}\nif (own & \" \") contains (\" \" & bad & \" \") then return \"I won’t press that one for you. Do it yourself.\"\nend repeat\nclick e\nreturn \"Pressed \(l) in \(escape(app))\"\nend if\nend if\nend try\nend repeat\nreturn \"I couldn’t find a control called \(l) in \(escape(app)).\"\nend tell\nend tell"
-        case .screenshot, .type: return ""
+        case .screenshot, .type, .press: return ""
         }
     }
 
-    /// Registers NOCA Mac in the right Privacy list (shows the system prompt) so the user only has to flip the switch.
     /// Labels NOCA never presses for you, whichever way it finds the control.
     static let blockedWords = ["pay", "buy", "purchase", "send", "post", "publish", "submit", "transfer", "delete", "remove", "erase", "place order", "checkout", "confirm", "allow", "grant", "authorize", "accept", "agree", "install", "unlock"]
     static let blocked = #"(?i)\b("# + blockedWords.joined(separator: "|") + #")\b"#
 
+    /// Letters from other alphabets that look like Latin ones.
+    private static let lookalikes: [Character: Character] = ["а":"a", "е":"e", "о":"o", "р":"p", "с":"c", "у":"y", "х":"x", "ѕ":"s", "і":"i", "ј":"j", "ԁ":"d", "ո":"n",
+                                                             "ο":"o", "α":"a", "ε":"e", "ι":"i", "κ":"k", "ν":"v", "υ":"u", "ρ":"p", "τ":"t"]
+
+    /// Is this a label NOCA must not press, even when hidden or look-alike characters disguise it?
+    /// ponytail: English words only; translated labels ("Envoyer", "送信") are not caught.
+    static func isBlocked(_ label: String) -> Bool {
+        let seen = label.unicodeScalars.filter { !$0.properties.isDefaultIgnorableCodePoint && ![.format, .control].contains($0.properties.generalCategory) || $0.properties.isWhitespace }
+        let plain = String(String.UnicodeScalarView(seen)).precomposedStringWithCompatibilityMapping.lowercased()
+            .folding(options: .diacriticInsensitive, locale: Locale(identifier: "en_US_POSIX"))
+        let words = String(plain.map { lookalikes[$0] ?? $0 }).replacingOccurrences(of: #"[^\p{L}\p{N}]+"#, with: " ", options: .regularExpression)
+        // One word mixing Latin with Cyrillic or Greek is a disguise. Other mixes ("送信する", "Appleでサインイン") are normal.
+        return words.range(of: blocked, options: .regularExpression) != nil
+            || plain.range(of: #"(?=\p{L}*\p{Latin})(?=\p{L}*[\p{Cyrillic}\p{Greek}])\p{L}+"#, options: .regularExpression) != nil
+    }
+
+    static func text(_ e: AXUIElement, _ attr: String) -> String {
+        var v: CFTypeRef?
+        return AXUIElementCopyAttributeValue(e, attr as CFString, &v) == .success ? (v as? String ?? "") : ""
+    }
+
+    static func isButton(_ e: AXUIElement) -> Bool {
+        ["AXButton", "AXCheckBox", "AXRadioButton", "AXMenuButton", "AXPopUpButton"].contains(text(e, kAXRoleAttribute))
+    }
+
+    /// The control's own labels decide, not just the one that was asked for.
+    static func isBlocked(_ e: AXUIElement) -> Bool {
+        [kAXTitleAttribute, kAXDescriptionAttribute, kAXHelpAttribute, kAXIdentifierAttribute].contains { isBlocked(text(e, $0)) }
+    }
+
+    /// Presses a named button in an app's front window through Accessibility, so the app can stay in the background.
+    static func press(_ label: String, in app: String) async throws -> String {
+        guard !isBlocked(label) else { throw ActionError("I won’t press “\(label)” for you. Do that one yourself.") }
+        guard AXIsProcessTrusted() else {
+            throw needs(.accessibility, "Switch NOCA Mac on under Accessibility in the Settings window I just opened, then quit and reopen NOCA Mac so macOS applies it, and ask again.")
+        }
+        guard let run = NSWorkspace.shared.runningApplications.first(where: { $0.localizedName?.caseInsensitiveCompare(app) == .orderedSame }) else {
+            return "\(app) isn’t open. Open it first."
+        }
+        let pid = run.processIdentifier
+        return try await Task.detached { try pressNow(label, app, pid) }.value
+    }
+
+    private static func pressNow(_ label: String, _ app: String, _ pid: pid_t) throws -> String {
+        let root = AXUIElementCreateApplication(pid), deadline = Date().addingTimeInterval(10)
+        AXUIElementSetMessagingTimeout(root, 2)
+        func list(_ e: AXUIElement, _ attr: String) -> [AXUIElement] {
+            var v: CFTypeRef?
+            return AXUIElementCopyAttributeValue(e, attr as CFString, &v) == .success ? (v as? [AXUIElement] ?? []) : []
+        }
+        var window: AXUIElement?
+        for _ in 0..<10 {
+            window = list(root, kAXWindowsAttribute).first
+            if window != nil || Date() > deadline { break }
+            Thread.sleep(forTimeInterval: 0.3)  // an app that was just opened
+        }
+        guard let window else { throw ActionError("I can’t see an open window for that app on this desktop. If it is on another desktop or full screen, switch to it and ask again.") }
+        var queue = [window], at = 0
+        while at < queue.count, at < 5000, Date() < deadline {
+            let e = queue[at]; at += 1
+            if isButton(e), [kAXTitleAttribute, kAXDescriptionAttribute].contains(where: { text(e, $0).caseInsensitiveCompare(label) == .orderedSame }) {
+                if isBlocked(e) { return "I won’t press that one for you. Do it yourself." }
+                let r = AXUIElementPerformAction(e, kAXPressAction as CFString)
+                // SwiftUI apps often report cannotComplete although the press went through.
+                return r == .success || r == .cannotComplete ? "Pressed \(label) in \(app)" : "\(app) wouldn’t let me press \(label)."
+            }
+            queue += list(e, kAXChildrenAttribute)
+        }
+        return "I couldn’t find a control called \(label) in \(app)."
+    }
+
+    /// Registers NOCA Mac in the right Privacy list (shows the system prompt) so the user only has to flip the switch.
     static func needs(_ t: NeedsUser.Target, _ why: String) -> NeedsUser {
         DispatchQueue.main.async {
             if t == .screenRecording { _ = CGRequestScreenCaptureAccess() }
@@ -166,13 +230,14 @@ enum Skills {
         let front = (frontApp?.bundleIdentifier == me ? MacTools.target : frontApp)?.localizedName
         if case .type(let text, let app) = skill { busy = "Typing in \(app)…"; return try await Typing.insert(text, in: app) }
         busy = "Running skill…"
-        let result = try await Skills.run(skill, front: front)
-        // The Accessibility tree had no control with that name: read the window instead.
-        if case .press(let label, let app) = skill, result.hasPrefix("I couldn’t find a control") {
+        if case .press(let label, let app) = skill {
+            let result = try await Skills.press(label, in: app)
+            guard result.hasPrefix("I couldn’t find a control") else { return result }
+            // The Accessibility tree had no control with that name: read the window instead.
             busy = "Reading the \(app) window…"
             return try await Ocr.press(label, in: app)
         }
-        return result
+        return try await Skills.run(skill, front: front)
     }
 }
 
