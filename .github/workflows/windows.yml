@@ -26,3 +26,4 @@ jobs:
       - name: Router accuracy on this runtime
         run: |
           & "$env:LOCALAPPDATA\NOCA\venv\Scripts\python.exe" windows/router.py eval dev
+          & "$env:LOCALAPPDATA\NOCA\venv\Scripts\python.exe" windows/router.py eval test
