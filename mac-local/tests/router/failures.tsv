@@ -1,0 +1,12 @@
+# date	request	what happened	expected
+2026-12-22	set a timer for 10 minutes	calendar	unsupported
+2026-12-22	turn on do not disturb	launch	unsupported
+2026-12-22	remind me to call mom at 5	calendar	unsupported
+2026-12-22	what's playing on my mac	calendar	unsupported
+2026-12-22	summarize this pdf on my desktop	files	unsupported|clarify|files
+2026-12-22	put my mac to sleep	chat	unsupported
+2026-12-22	change my wallpaper	chat	unsupported
+2026-12-22	zoom into the left side of the screen	chat	unsupported
+2026-12-22	turn the brightness down	chat	unsupported
+2026-12-22	connect to my airpods	launch	unsupported
+2026-12-22	open the second link	launch	clarify

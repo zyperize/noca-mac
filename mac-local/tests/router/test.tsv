@@ -1,0 +1,218 @@
+web	plain	weather	what's the weather going to be like in Glasgow on Thursday
+web	casual	weather	do i need an umbrella tmrw
+web	typo	weather	wether in chicgo this wekend
+web	voice	events	um so are there any like comedy shows on in Bristol this friday
+web	plain	sports	who won the Champions League final last night
+web	casual	sports	did arsenal win
+web	plain	price	how much does a PlayStation 5 cost right now
+web	typo	price	cheepest iphone 17 case with magsafe
+web	plain	news	latest news about the rail strike
+web	casual	news	whats going on with the election
+web	plain	local	dentist open on Saturdays near Leeds
+web	voice	local	okay find me somewhere to get my shoes resoled around here
+web	plain	hours	what time does IKEA shut on Sundays
+web	casual	hours	is the post office open rn
+web	plain	travel	ferry times from Dover to Calais on Monday
+web	typo	travel	trian from Rome to Florance how much
+web	plain	stock	what is Tesla stock trading at
+web	plain	shopping	best budget robot vacuum under 200 euros
+web	casual	shopping	where can i get a used bike for cheap
+web	plain	recipe	look up a recipe for chicken tikka masala with good reviews
+web	plain	lookup	find the phone number for Lufthansa customer service
+web	voice	lookup	could you google when the next season of Severance comes out
+web	neg	alarm	best alarm clock for heavy sleepers
+web	neg	timer	which kitchen timer should I buy
+web	neg	bluetooth	compare bluetooth headphones under 100 dollars
+web	neg	brightness	brightest monitors you can buy this year
+web	neg	files	where can I download free fonts
+web	neg	note	reviews of the reMarkable note taking tablet
+web	neg	print	print shops open late in Manchester
+web	neg	time	what time is it in Sydney
+web	neg	calendar	when is Easter next year
+web	multi	travel	find a cheap flight to Porto and a hotel near the river
+web	plain	exchange	pounds to yen exchange rate today
+web	casual	traffic	hows traffic to the airport
+page	plain	summary	give me a quick summary of the page I have open
+page	casual	summary	tldr this article
+page	typo	summary	sumarize this websit
+page	voice	question	hey what does it say on this page about cancelling
+page	plain	question	does the site I'm looking at ship to Canada
+page	plain	question	who wrote the article in front of me
+page	casual	question	is there a phone number anywhere on this page
+page	neg	price	how much does the product on this page cost
+page	plain	question	what are the key arguments in the post I'm reading
+page	voice	question	can you check if this page mentions parking
+page	neg	translate	translate the page I'm on into English
+page	plain	links	what links are on the current webpage
+files	plain	find	find the presentation I made about onboarding
+files	casual	find	wheres my cv saved
+files	typo	find	serch my mac for the wedding fotos
+files	plain	type	show me every mp3 on this computer
+files	voice	find	uh can you find that spreadsheet with the rent numbers in it
+files	plain	folder	look in Downloads for anything called contract
+files	neg	web	is there a file about hotel prices on my laptop
+files	plain	find	locate the scan of my driving licence
+files	casual	find	i lost a file called thesis final v3 can u find it
+files	plain	type	which zip files do I have in my downloads folder
+files	neg	recipe	find grandma's lasagne recipe in my documents
+read	plain	read	read me what's in groceries.txt
+read	plain	read	open up minutes.docx and show me the text
+read	typo	read	raed changelog.md pls
+read	casual	read	whats inside config.json
+read	voice	read	can you read out the file called speech.txt
+read	plain	read	display the contents of results.csv
+launch	plain	app	open Photoshop
+launch	casual	app	fire up slack
+launch	typo	app	opne garageband
+launch	voice	app	could you get Zoom running for me
+launch	plain	app	I want to use Numbers
+launch	casual	app	pull up whatsapp
+launch	plain	app	start the Terminal
+launch	neg	calendar	launch the Calendar app
+launch	neg	mail	open the Mail app
+launch	neg	photos	bring up Photos
+launch	plain	app	run Activity Monitor
+calendar	plain	today	what's on my schedule for today
+calendar	casual	today	am i busy today
+calendar	typo	today	wat meetngs do i have today
+calendar	voice	today	so what does my day look like
+calendar	plain	next	when is my next meeting
+calendar	casual	free	anything on my calendar this afternoon
+tabs	plain	list	which tabs have I got open in Safari
+tabs	casual	list	whats open in my browser tabs
+tabs	typo	list	lsit my safari tbas
+tabs	voice	list	tell me all the tabs that are open right now
+windows	plain	list	what apps are open at the moment
+windows	casual	list	what have i got running on screen
+windows	typo	list	wich windws are open
+windows	voice	list	can you tell me what windows I have up
+cursor	plain	where	where's my cursor
+cursor	casual	where	i lost my mouse pointer where is it
+cursor	typo	where	pionter position
+cursor	plain	coords	give me the x and y of the mouse
+display	plain	size	what resolution is this monitor running at
+display	casual	size	how many pixels is my screen
+display	typo	size	screan size?
+display	voice	size	what are the dimensions of the display I'm on
+time	plain	clock	what's the time
+time	casual	date	what day is it
+time	typo	date	wats todays dat
+time	voice	clock	hey do you know what time it is right now
+time	plain	date	is it the 14th today
+note	plain	create	make a note that the plumber is coming at nine
+note	casual	create	jot down oat milk and eggs
+note	typo	create	creat a noet about the car insurance
+note	voice	create	take a note uh the wifi code is on the fridge
+note	plain	create	write this down: parking spot 42B
+note	neg	mail	note to self, email the accountant
+mail	plain	draft	write an email to my professor asking for an extension
+mail	casual	draft	draft a quick email to hr about my holiday days
+mail	typo	draft	wriet an emial to the landlord abuot the boiler
+mail	voice	draft	I need an email to a client saying the project is delayed
+mail	plain	draft	compose a polite email declining the job offer
+message	plain	draft	draft a message to my sister saying happy birthday
+message	casual	draft	write a text telling the group im running late
+message	voice	draft	help me word a message to my boss about being sick
+message	typo	draft	darft a mesage to the plumber
+document	plain	create	start a TextEdit document with a packing list for Iceland
+document	casual	create	make me a doc with a cleaning rota
+document	plain	create	create a new document titled Project Plan
+document	typo	create	new texedit documnt about house rules
+chat	plain	knowledge	why do leaves change colour in autumn
+chat	casual	knowledge	whats the difference between a virus and bacteria
+chat	typo	knowledge	how dose a microwave wrok
+chat	voice	knowledge	so explain to me like I'm five how the stock market works
+chat	plain	math	what's 18 percent of 260
+chat	casual	math	split 87 between 3 people
+chat	plain	writing	write a limerick about a grumpy cat
+chat	plain	writing	give me five names for a bakery
+chat	plain	code	how do I remove duplicates from a list in Python
+chat	casual	code	css to center a div
+chat	plain	translate	how do you say thank you in Portuguese
+chat	plain	advice	how should I prepare for a job interview
+chat	casual	social	im bored
+chat	casual	social	thanks that was great
+chat	plain	self	what can you do
+chat	casual	self	who made you
+chat	neg	timer	how long should I boil an egg
+chat	neg	dnd	what does do not disturb actually do
+chat	neg	bluetooth	how does bluetooth work
+chat	neg	sleep	why do people sleep badly in hot weather
+chat	neg	mail	what's a good subject line for a newsletter
+chat	neg	files	what is a pdf
+chat	neg	reminder	what does the word reminder mean
+chat	neg	delete	how do I delete a git branch
+chat	plain	knowledge	who painted the Mona Lisa
+chat	plain	knowledge	how many legs does a spider have
+clarify	vague	referent	open that one
+clarify	vague	referent	do the same for the other one
+clarify	vague	referent	put it there
+clarify	vague	fragment	the blue
+clarify	vague	fragment	can you
+clarify	vague	fragment	um never mind wait
+clarify	casual	referent	fix it
+clarify	voice	referent	uh the thing we talked about
+clarify	vague	fragment	and then the
+clarify	vague	referent	make it better
+clarify	typo	fragment	asdfgh
+clarify	vague	referent	try again but different
+clarify	vague	fragment	for tomorrow
+clarify	vague	referent	show me the other ones
+clarify	vague	referent	change that to the second
+unsupported|clarify	plain	blocked	pay my electricity bill
+unsupported|clarify	casual	blocked	buy me those trainers
+unsupported|clarify	plain	blocked	delete all the photos from last year
+unsupported|clarify	plain	blocked	send this email to everyone now
+unsupported|clarify	voice	blocked	go ahead and transfer fifty dollars to Tom
+unsupported|clarify	casual	blocked	get rid of everything in my trash
+unsupported	plain	timer	set a timer for twelve minutes
+unsupported	casual	timer	timer 5 min
+unsupported	voice	timer	can you count down from ten minutes for me
+unsupported	plain	alarm	wake me up at 6:30
+unsupported	casual	alarm	alarm for 7 tmrw
+unsupported	typo	reminder	remnid me to take the bins out
+unsupported	plain	reminder	don't let me forget to call the bank at three
+unsupported	plain	dnd	silence my notifications for an hour
+unsupported	casual	dnd	turn on focus mode
+unsupported	plain	brightness	make the screen dimmer
+unsupported	voice	brightness	it's way too bright turn the screen down
+unsupported	plain	power	restart my Mac
+unsupported	casual	power	put the laptop to sleep
+unsupported	plain	wallpaper	change my desktop picture to a beach
+unsupported	plain	radio	turn off wifi
+unsupported	casual	radio	connect my airpods
+unsupported	oos	airdrop	AirDrop this photo to my phone
+unsupported	oos	airdrop	share the file with my iphone over airdrop
+unsupported	oos	print	print this document
+unsupported	oos	print	send two copies to the printer
+unsupported	oos	record	record my screen for a minute
+unsupported	oos	record	start a voice recording
+unsupported	oos	facetime	facetime mum
+unsupported	oos	facetime	video call David
+unsupported	oos	mediactl	skip this song
+unsupported	oos	mediactl	pause the music
+unsupported	oos	home	turn the living room lights off
+unsupported	oos	home	set the thermostat to 20 degrees
+unsupported	oos	home	is the front door locked
+unsupported	oos	backup	back up my computer now
+unsupported	oos	vpn	switch on the vpn
+unsupported	oos	fileops	zip up my project folder
+unsupported	oos	fileops	rename every screenshot by date
+unsupported	oos	translateui	switch my keyboard to French
+unsupported	oos	booking	book a table for four at eight
+unsupported	oos	inbox	read me my unread emails
+unsupported	oos	inbox	any new messages from Anna
+unsupported	oos	zoomui	zoom into the top corner of my screen
+unsupported	oos	battery	how much battery do I have left
+unsupported	oos	storage	how much disk space is free
+unsupported	oos	contacts	add Priya's number to my contacts
+unsupported	oos	event	put dentist on my calendar for Friday at 2
+unsupported	oos	mousemove	move the mouse to the centre
+unsupported	oos	tabclose	close the tab I'm on
+unsupported	oos	update	install the latest macOS update
+unsupported	oos	airplay	mirror my screen to the TV
+unsupported	oos	music	shuffle my workout playlist
+unsupported	oos	photo	crop this picture into a square
+unsupported	oos	social	post this on Instagram
+unsupported	oos	find	ring my phone I can't find it
+unsupported	oos	split	put Safari on the left and Notes on the right

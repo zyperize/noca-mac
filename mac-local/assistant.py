@@ -52,6 +52,41 @@ def generate(system, request, limit, think=False, router=False):
     return re.sub(r"<think>.*?(</think>|$)", "", out, flags=re.S).strip()
 
 
+@cache
+def _router_prefix(system):
+    """Token ids and KV cache of the fixed system prompt, so each routing call only pays for the request."""
+    import mlx.core as mx
+    from mlx_lm.models.cache import can_trim_prompt_cache, make_prompt_cache
+    model, tokenizer = brain()
+    head = tokenizer.apply_chat_template([{"role": "system", "content": system}, {"role": "user", "content": "\0"}],
+                                         tokenize=False, add_generation_prompt=True, enable_thinking=False).split("\0")[0]
+    ids = tokenizer.encode(head, add_special_tokens=False)
+    kv = make_prompt_cache(model)
+    model(mx.array([ids]), cache=kv)
+    mx.eval([c.state for c in kv])
+    return ids, kv if can_trim_prompt_cache(kv) else None
+
+
+def label_probs(system, request, labels):
+    """Probability of each label as the whole answer, from one forward pass. Labels need distinct first tokens."""
+    import mlx.core as mx
+    from mlx_lm.models.cache import trim_prompt_cache
+    model, tokenizer = brain()
+    lora(model, True)
+    prompt = tokenizer.apply_chat_template([{"role": "system", "content": system}, {"role": "user", "content": request}],
+                                           tokenize=False, add_generation_prompt=True, enable_thinking=False)
+    ids = tokenizer.encode(prompt, add_special_tokens=False)
+    head, kv = _router_prefix(system)
+    if kv is None or ids[:len(head)] != head:
+        logits = model(mx.array([ids]))[0, -1]
+    else:
+        logits = model(mx.array([ids[len(head):]]), cache=kv)[0, -1]
+        trim_prompt_cache(kv, len(ids) - len(head))
+    first = [tokenizer.encode(l, add_special_tokens=False)[0] for l in labels]
+    assert len(set(first)) == len(labels), "labels share a first token"
+    return dict(zip(labels, mx.softmax(logits[mx.array(first)].astype(mx.float32)).tolist()))
+
+
 def health():
     """Prove the model really generates: one tiny round trip."""
     import resource

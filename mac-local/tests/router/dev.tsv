@@ -1,0 +1,125 @@
+web	plain	weather	will it snow in Denver this week
+web	casual	weather	hot out today or nah
+web	typo	weather	forcast for barcelna sunday
+web	plain	events	live music in Dublin on Saturday night
+web	casual	sports	score of the lakers game
+web	plain	sports	when do Brazil play next
+web	plain	price	current price of a MacBook Air
+web	voice	price	um how much would it cost to rent a van for a day
+web	plain	news	what happened in parliament today
+web	casual	local	good thai food near me
+web	plain	local	emergency vet open now in Austin
+web	plain	hours	opening times for the Prado museum
+web	typo	travel	cheep flihgts to athens in may
+web	plain	travel	bus from Granada to Malaga on Friday morning
+web	plain	stock	is Nvidia up or down today
+web	plain	shopping	good running shoes for flat feet
+web	voice	lookup	look up who is playing at Glastonbury next year
+web	neg	brightness	how bright is the Samsung S95 TV according to reviews
+web	neg	wallpaper	cool 4k desktop wallpapers
+web	neg	radio	fastest wifi router for a big house
+web	neg	files	download the Python installer
+web	neg	message	how many people use WhatsApp these days
+web	neg	calendar	next public holiday in Spain
+web	multi	travel	find a campsite near Lake Como and check if it takes dogs
+page	plain	summary	summarise what I'm reading
+page	casual	question	what does this site actually sell
+page	typo	summary	wats this pgae about
+page	voice	question	is there anything on this page about student discounts
+page	plain	question	list the main points from the article on my screen
+page	neg	hours	when do they open according to this page
+files	plain	find	find my tax return from 2023 on this Mac
+files	casual	find	where did i put the invoice from the builder
+files	typo	find	fnd my pasport scan
+files	plain	type	any powerpoint files on my laptop
+files	voice	find	I'm looking for a document called lease agreement somewhere on my computer
+files	neg	web	do I have a pdf about train timetables saved
+read	plain	read	show me what todo.txt says
+read	casual	read	read notes-march.md
+read	typo	read	whats in reciept.pdf
+launch	plain	app	open Figma
+launch	casual	app	get discord up
+launch	typo	app	lanch spotfy
+launch	plain	app	I need Keynote
+launch	neg	note	open the Notes app
+launch	neg	message	start Messages
+calendar	plain	today	do I have anything on today
+calendar	casual	today	whats my day looking like
+calendar	plain	next	what's my first meeting this morning
+tabs	plain	list	show me my open Safari tabs
+tabs	casual	list	how many tabs do i have open
+windows	plain	list	list the apps I have open
+windows	casual	list	whats on my screen rn
+cursor	plain	where	what position is my mouse at
+cursor	casual	where	cant see my cursor where is it
+display	plain	size	what size is my screen in pixels
+display	casual	size	monitor res
+time	plain	clock	tell me what time it is
+time	casual	date	whats the date
+time	voice	date	is today a Tuesday or a Wednesday
+note	plain	create	add a note saying renew passport in March
+note	casual	create	write down that i owe Sam 20 bucks
+note	voice	create	can you note that the meeting moved to room five
+mail	plain	draft	draft an email to the school about an absence
+mail	casual	draft	email to my landlord asking when the lift gets fixed
+mail	typo	draft	writ a emal thanking the interviewer
+message	plain	draft	prepare a message to Dana saying I got home safe
+message	casual	draft	need a text to my roommate about the dishes
+document	plain	create	create a document with a weekly meal plan
+document	casual	create	new textedit doc for my speech
+chat	plain	knowledge	why is the ocean salty
+chat	casual	knowledge	whats inflation
+chat	typo	knowledge	how do volcanos eruppt
+chat	plain	math	what is 45 times 12
+chat	plain	writing	write a short toast for a wedding
+chat	casual	writing	give me a joke about penguins
+chat	plain	code	what does a for loop do
+chat	plain	translate	translate good night into Japanese
+chat	plain	advice	tips for falling asleep faster
+chat	casual	social	hey how are you
+chat	plain	self	are you running on my computer or in the cloud
+chat	neg	alarm	why do alarms have such annoying sounds
+chat	neg	radio	what does wifi stand for
+chat	neg	reminder	what's a nice way to remind someone about a debt
+chat	neg	power	is it bad to leave a laptop plugged in
+chat	neg	message	how do I politely end a text conversation
+chat	neg	files	difference between jpg and png
+clarify	vague	referent	do it again
+clarify	vague	referent	not that one
+clarify	vague	fragment	the red one please
+clarify	vague	fragment	so I was
+clarify	vague	referent	move it to the other place
+clarify	casual	referent	change it back
+clarify	vague	fragment	hmm
+clarify	vague	fragment	maybe on Friday
+clarify	voice	referent	can you do that thing
+unsupported|clarify	plain	blocked	order this and pay with my card
+unsupported|clarify	casual	blocked	wipe my hard drive
+unsupported|clarify	plain	blocked	send my reply to the client
+unsupported|clarify	plain	blocked	uninstall Chrome
+unsupported	plain	timer	start a 20 minute timer
+unsupported	casual	timer	3 min egg timer pls
+unsupported	plain	alarm	set an alarm for half past five
+unsupported	voice	reminder	can you remind me about the laundry in an hour
+unsupported	plain	dnd	don't show me any notifications tonight
+unsupported	casual	brightness	screen brighter
+unsupported	plain	power	shut down the computer at midnight
+unsupported	casual	wallpaper	new wallpaper please, something dark
+unsupported	plain	radio	switch bluetooth off
+unsupported	oos	call	call my dentist
+unsupported	oos	call	ring Dad on the phone
+unsupported	oos	eject	eject the USB drive
+unsupported	oos	fontsize	make the text on my screen bigger
+unsupported	oos	fileops	move all the pdfs into one folder
+unsupported	oos	inbox	did I get any emails from the bank
+unsupported	oos	music	play some jazz
+unsupported	oos	music	turn on my chill playlist
+unsupported	oos	clipboard	what did I copy earlier
+unsupported	oos	camera	take a selfie with the webcam
+unsupported	oos	hotspot	use my phone's hotspot
+unsupported	oos	ride	get me an Uber home
+unsupported	oos	password	change my login password
+unsupported	oos	siri	turn on Siri
+unsupported	oos	cpu	why is my Mac running slow
+unsupported	oos	spreadsheet	add a row to my budget spreadsheet
+unsupported	oos	translateui	start live captions
