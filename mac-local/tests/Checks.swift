@@ -36,10 +36,12 @@ import Foundation
         for bad in ["volume set 300","volume set x","quit ","quit a\"; do shell script \"x","dance"] { precondition(Skill.parse(bad) == nil, bad) }
         precondition(Skill.quit("Safari").destructive && Skill.lock.destructive && !Skill.volumeStep(10).destructive)
         for label in Skills.blockedWords + ["Transfer funds", "Complete purchase", "S\u{200B}end", "Se\u{00AD}nd", "S\u{2060}end", "S\u{034F}end", "ｓｅｎｄ", "ѕеnd", "ѕеոԁ", "dеlete",
-                                            "Sénd", "𝗦𝗲𝗻𝗱", "Send_Now", "Place\u{00A0}Order", "Place\nOrder", "SEND", "Εdit"] {
+                                            "Sénd", "𝗦𝗲𝗻𝗱", "Send_Now", "Place\u{00A0}Order", "Place\nOrder", "SEND", "Εdit",
+                                            "Buy\u{200B}now", "Send\u{00AD}Now", "Send™", "Send²", "Pay①", "Buy\u{3164}now", "ｓｅｎｄ\u{FEFF}now", "ꜱᴇɴᴅ", "ᴘᴀʏ", "pɑy", "ınstall", "ΡΑΥ", "АССЕРТ",
+                                            "🆂🅴🅽🅳", "🅢🅔🅝🅓", "S e n d", "S.e.n.d"] {
             precondition(Skills.isBlocked(label), label)
         }
-        for label in ["Equals", "Display", "Posture", "Sender", "Back", "Envoyer le message", "送信する", "Appleでサインイン", "キャンセル", "Отмена", "Ακύρωση", "보내기", "7", "÷", ""] {
+        for label in ["Equals", "Display", "Posture", "Sender", "Back", "Envoyer le message", "送信する", "Appleでサインイン", "キャンセル", "Отмена", "Ακύρωση", "보내기", "7", "÷", "", "µTorrent", "5 μm", "Δx", "Next", "A B C", "Продолжить", "ОТМЕНА", "ΑΚΥΡΟ"] {
             precondition(!Skills.isBlocked(label), label)
         }
         for press in [Skills.press, Ocr.press] {

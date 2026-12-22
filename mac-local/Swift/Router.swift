@@ -318,12 +318,14 @@ extension WebTools {
         let snapshot = try await currentPage()
         let label = requested.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !label.isEmpty, label.count < 150 else { throw Failure.message("Give the exact visible control name.") }
-        // The script below only accepts a control whose title equals this label, so checking it here covers the one clicked.
         guard value != nil || !Skills.isBlocked(label) else { throw Failure.message("Please complete this action yourself in Browser.") }
         let name = UUID().uuidString
         let result = try await evaluate("""
             const norm = s => (s || '').trim().replace(/[→↗›»]+$/g,'').trim().replace(/\\s+/g,' ').toLowerCase();
             const title = e => norm(e.getAttribute('aria-label') || e.labels?.[0]?.innerText || e.innerText || e.placeholder || e.title || (e.type==='submit'?e.value:''));
+            // Everything the control says about itself: a page can name a "Buy" button "Next" for screen readers only.
+            const labels = e => [e.getAttribute('aria-label'), ...(e.getAttribute('aria-labelledby')||'').split(/\\s+/).map(i=>i&&document.getElementById(i)?.innerText),
+                ...[...(e.labels||[])].map(l=>l.innerText), e.innerText, e.textContent, e.title, e.tagName==='INPUT'?e.value:'', ...[...e.querySelectorAll('img[alt]')].map(i=>i.alt)].filter(Boolean);
             const selector = fill ? 'textarea,input[type=text],input[type=search],input:not([type])' : 'button,a[href],[role=button],input[type=submit],input[type=button]';
             const matches = [...document.querySelectorAll(selector)].filter(e=>e.getClientRects().length && !e.disabled && title(e)===norm(label));
             if(matches.length!==1) return 'No unique visible match. Use the exact label or take over in Browser.';
@@ -333,10 +335,12 @@ extension WebTools {
             // Links too: a page can make a button look like a link.
             if(!fill && new RegExp(blocked,'i').test(title(e))) return 'Please complete this action yourself in Browser.';
             if(e.href && !/^https?:/.test(e.href)) return 'Unsupported link.';
-            globalThis.__nocaPending={e,name,title,original:title(e),href:e.href,location:location.href};
-            return '';
+            const said=labels(e);
+            globalThis.__nocaPending={e,name,title,original:title(e),labels,said:JSON.stringify(said),href:e.href,location:location.href};
+            return said;
             """, arguments:["fill":value != nil,"label":label,"name":name,"blocked":Skills.blocked.replacingOccurrences(of:"(?i)",with:"")])
-        guard let message = result as? String, message.isEmpty else { throw Failure.message(result as? String ?? "Couldn’t locate that control.") }
+        guard let said = result as? [String] else { throw Failure.message(result as? String ?? "Couldn’t locate that control.") }
+        guard value != nil || !said.contains(where: Skills.isBlocked) else { throw Failure.message("Please complete this action yourself in Browser.") }
         let alert = NSAlert()
         alert.messageText = value == nil ? "Click “\(label)”?" : "Fill “\(label)”?"
         alert.informativeText = (snapshot.url.host ?? "Browser") + (value.map { "\n" + $0 } ?? "")
@@ -350,7 +354,7 @@ extension WebTools {
         let applied = try await evaluate("""
             const p=globalThis.__nocaPending;
             delete globalThis.__nocaPending;
-            if(!p || p.name!==name || p.location!==location.href || !p.e.isConnected || p.e.disabled || !p.e.getClientRects().length || p.e.href!==p.href || p.title(p.e)!==p.original) return false;
+            if(!p || p.name!==name || p.location!==location.href || !p.e.isConnected || p.e.disabled || !p.e.getClientRects().length || p.e.href!==p.href || p.title(p.e)!==p.original || (!fill && JSON.stringify(p.labels(p.e))!==p.said)) return false;
             if(fill) {
               if(!['text','search','textarea'].includes(p.e.type)) return false;
               p.e.focus(); p.e.value=value;

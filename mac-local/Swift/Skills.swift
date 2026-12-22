@@ -99,20 +99,46 @@ enum Skills {
     static let blockedWords = ["pay", "buy", "purchase", "send", "post", "publish", "submit", "transfer", "delete", "remove", "erase", "place order", "checkout", "confirm", "allow", "grant", "authorize", "accept", "agree", "install", "unlock"]
     static let blocked = #"(?i)\b("# + blockedWords.joined(separator: "|") + #")\b"#
 
-    /// Letters from other alphabets that look like Latin ones.
-    private static let lookalikes: [Character: Character] = ["а":"a", "е":"e", "о":"o", "р":"p", "с":"c", "у":"y", "х":"x", "ѕ":"s", "і":"i", "ј":"j", "ԁ":"d", "ո":"n",
-                                                             "ο":"o", "α":"a", "ε":"e", "ι":"i", "κ":"k", "ν":"v", "υ":"u", "ρ":"p", "τ":"t"]
+    /// Letters that look like Latin ones. Capitals have their own entries: "Р" looks like P, "Н" like H.
+    private static let lookalikes: [Character: Character] = {
+        var map: [Character: Character] = [:]
+        for (odd, latin) in [("аеорсухѕіјԁոοαεικνυρτμɑı", "aeopcyxsijdnoaeikvuptuai"),
+                             ("АВЕКМНОРСТУХЅІЈ", "abekmhopctyxsij"), ("ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ", "abezhikmnoptyx"),
+                             ("ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘʀꜱᴛᴜᴠᴡʏᴢ", "abcdefghijklmnoprstuvwyz")] {
+            for (o, l) in zip(odd, latin) { map[o] = l }
+        }
+        // boxed and circled letters that Unicode does not reduce to plain ones
+        for start in [0x1F150, 0x1F170] {
+            for n in 0..<26 { map[Character(Unicode.Scalar(UInt32(start + n))!)] = Character(Unicode.Scalar(UInt8(97 + n))) }
+        }
+        return map
+    }()
 
     /// Is this a label NOCA must not press, even when hidden or look-alike characters disguise it?
     /// ponytail: English words only; translated labels ("Envoyer", "送信") are not caught.
     static func isBlocked(_ label: String) -> Bool {
-        let seen = label.unicodeScalars.filter { !$0.properties.isDefaultIgnorableCodePoint && ![.format, .control].contains($0.properties.generalCategory) || $0.properties.isWhitespace }
-        let plain = String(String.UnicodeScalarView(seen)).precomposedStringWithCompatibilityMapping.lowercased()
-            .folding(options: .diacriticInsensitive, locale: Locale(identifier: "en_US_POSIX"))
-        let words = String(plain.map { lookalikes[$0] ?? $0 }).replacingOccurrences(of: #"[^\p{L}\p{N}]+"#, with: " ", options: .regularExpression)
-        // One word mixing Latin with Cyrillic or Greek is a disguise. Other mixes ("送信する", "Appleでサインイン") are normal.
-        return words.range(of: blocked, options: .regularExpression) != nil
-            || plain.range(of: #"(?=\p{L}*\p{Latin})(?=\p{L}*[\p{Cyrillic}\p{Greek}])\p{L}+"#, options: .regularExpression) != nil
+        func has(_ s: String) -> Bool { s.range(of: blocked, options: .regularExpression) != nil }
+        func spaced(_ s: String, _ separators: String) -> String { s.replacingOccurrences(of: separators, with: " ", options: .regularExpression) }
+        if has(label) || has(spaced(label, "[^A-Za-z0-9]+")) { return true }
+        // A hidden character may sit inside a word ("S·end") or between two ("Send·Now"), so read it both ways.
+        for gap in ["", " "] {
+            var seen = ""
+            for c in label.unicodeScalars {
+                let p = c.properties
+                let hidden = p.isDefaultIgnorableCodePoint || (!p.isWhitespace && [.format, .control].contains(p.generalCategory))
+                if hidden { seen += gap } else { seen.unicodeScalars.append(c) }
+            }
+            seen = seen.precomposedStringWithCompatibilityMapping
+            let plain = String(seen.map { lookalikes[$0] ?? $0 }).lowercased().folding(options: .diacriticInsensitive, locale: Locale(identifier: "en_US_POSIX"))
+            let words = spaced(String(plain.map { lookalikes[$0] ?? $0 }), #"[^\p{L}\p{N}]+"#)
+            // "S e n d"
+            if has(words) || has(words.replacingOccurrences(of: #"\b(\p{L}) (?=\p{L}\b)"#, with: "$1", options: .regularExpression)) { return true }
+            // One word mixing Latin with Cyrillic or Greek is a disguise, except units like "µs" and "Δx".
+            // Other mixes ("送信する", "Appleでサインイン") are normal.
+            let mixed = seen.replacingOccurrences(of: "[μΔ]", with: "", options: .regularExpression)
+            if mixed.range(of: #"(?=\p{L}*\p{Latin})(?=\p{L}*[\p{Cyrillic}\p{Greek}])\p{L}+"#, options: .regularExpression) != nil { return true }
+        }
+        return false
     }
 
     static func text(_ e: AXUIElement, _ attr: String) -> String {
@@ -120,13 +146,25 @@ enum Skills {
         return AXUIElementCopyAttributeValue(e, attr as CFString, &v) == .success ? (v as? String ?? "") : ""
     }
 
+    static func list(_ e: AXUIElement, _ attr: String) -> [AXUIElement] {
+        var v: CFTypeRef?
+        return AXUIElementCopyAttributeValue(e, attr as CFString, &v) == .success ? (v as? [AXUIElement] ?? []) : []
+    }
+
     static func isButton(_ e: AXUIElement) -> Bool {
         ["AXButton", "AXCheckBox", "AXRadioButton", "AXMenuButton", "AXPopUpButton"].contains(text(e, kAXRoleAttribute))
     }
 
-    /// The control's own labels decide, not just the one that was asked for.
+    /// The control's own labels and the text drawn inside it decide, not just the name that was asked for.
     static func isBlocked(_ e: AXUIElement) -> Bool {
-        [kAXTitleAttribute, kAXDescriptionAttribute, kAXHelpAttribute, kAXIdentifierAttribute].contains { isBlocked(text(e, $0)) }
+        if [kAXTitleAttribute, kAXDescriptionAttribute, kAXHelpAttribute, kAXIdentifierAttribute].contains(where: { isBlocked(text(e, $0)) }) { return true }
+        var queue = [e], at = 0
+        while at < queue.count, at < 40 {
+            let part = queue[at]; at += 1
+            if text(part, kAXRoleAttribute) == kAXStaticTextRole, [kAXValueAttribute, kAXTitleAttribute, kAXDescriptionAttribute].contains(where: { isBlocked(text(part, $0)) }) { return true }
+            queue += list(part, kAXChildrenAttribute)
+        }
+        return false
     }
 
     /// Presses a named button in an app's front window through Accessibility, so the app can stay in the background.
@@ -145,10 +183,6 @@ enum Skills {
     private static func pressNow(_ label: String, _ app: String, _ pid: pid_t) throws -> String {
         let root = AXUIElementCreateApplication(pid), deadline = Date().addingTimeInterval(10)
         AXUIElementSetMessagingTimeout(root, 2)
-        func list(_ e: AXUIElement, _ attr: String) -> [AXUIElement] {
-            var v: CFTypeRef?
-            return AXUIElementCopyAttributeValue(e, attr as CFString, &v) == .success ? (v as? [AXUIElement] ?? []) : []
-        }
         var window: AXUIElement?
         for _ in 0..<10 {
             window = list(root, kAXWindowsAttribute).first
