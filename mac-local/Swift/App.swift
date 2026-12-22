@@ -77,6 +77,8 @@ struct Message: Identifiable {
     let id = UUID()
     let text: String
     var user = false
+    /// Quotes another app's window or an earlier reply: shown to the user, never returned by the local API.
+    var onScreenOnly = false
 }
 
 @MainActor final class Session: ObservableObject {
@@ -197,7 +199,7 @@ guard !locked else {
                         if parts.count > 1 { busy = "Step \(n+1) of \(parts.count)…" }
                         if let reply = try await runNativeStep(part, tool: input["tool"]) {
                             try await checkpoint()
-                            respond(reply)
+                            respond(reply, onScreenOnly: Commands.readsScreen(part))
                             if parts.count > 1 { record("Step \(n+1)", since: step) }
                             if proposedTrip != nil || ["cancelled.", "save cancelled."].contains(reply.lowercased()) { return }
                             if n == parts.count - 1 { return }

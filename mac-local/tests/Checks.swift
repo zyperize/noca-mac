@@ -39,11 +39,17 @@ import Foundation
             precondition((try? Skills.script(.press(label, "Mail"), front: nil)) == nil, label)
         }
         for label in ["Equals", "Display", "Posture", "Back"] { precondition((try? Skills.script(.press(label, "Mail"), front: nil)) != nil, label) }
-        for text in ["what is this", "Highlight address in Safari", "highlight code in Messages.", "where's the save button", "status", "what are you doing"] {
-            precondition(!RemoteServer.shareable([Message(text: "SECRET")], for: text).contains("SECRET"), text)
-        }
-        let overlap = [Message(text: "Nothing is running."), Message(text: "highlight code in Messages", user: true), Message(text: "SECRET")]
-        precondition(RemoteServer.shareable(overlap, for: "stop") == ["Nothing is running."])
+        // The local API returns only the caller's own replies, and never text read from the screen.
+        let asked = Message(text: "stop", user: true)
+        let chat = [Message(text: "EARLIER"), asked, Message(text: "Nothing is running."), Message(text: "SCREEN", onScreenOnly: true), Message(text: "what is this", user: true), Message(text: "LATER")]
+        let shared = RemoteServer.shareable(chat, after: asked.id)
+        precondition(shared.count == 2 && shared[0] == "Nothing is running." && !shared[1].contains("SCREEN"))
+        precondition(RemoteServer.shareable(chat, after: UUID()).isEmpty)
+        for text in ["Inspect app controls", "please  inspect app controls ", "Can you INSPECT APP CONTROLS"] { precondition(Commands.readsScreen(text), text) }
+        precondition(!Commands.readsScreen("open youtube"))
+        let session = Session()
+        _ = session.handle(.status, "status")
+        precondition(session.messages.last?.onScreenOnly == true)
         let volumeScript = try Skills.script(.volumeSet(30), front: nil)
         precondition(volumeScript.contains("output volume 30"))
         precondition((try? Skills.script(.closeWindows(nil), front: nil)) == nil)

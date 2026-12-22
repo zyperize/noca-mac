@@ -267,7 +267,7 @@ extension Session {
             draft = ""
             let last = messages.last { !$0.user }?.text.prefix(200)
             respond(busy.isEmpty ? "Nothing right now." + (last.map { " The last thing I told you: “\($0)”" } ?? "")
-                                 : "\(busy) Say “stop” to cancel.", speak: false)
+                                 : "\(busy) Say “stop” to cancel.", speak: false, onScreenOnly: true)
         case .explain, .point:
             guard !locked else { return false }
             guard AXIsProcessTrusted() else { return false }
@@ -292,15 +292,15 @@ extension Session {
                 .compactMap { $0[kCGWindowOwnerPID as String] as? pid_t }
             let pid = app.flatMap { wanted in NSWorkspace.shared.runningApplications.first { $0.localizedName?.caseInsensitiveCompare(wanted) == .orderedSame }?.processIdentifier }
                 ?? (app == nil ? owners.first { $0 != me } : nil)
-            guard let pid else { respond("I couldn’t find that app on screen.", speak: false); return }
+            guard let pid else { respond("I couldn’t find that app on screen.", speak: false, onScreenOnly: true); return }
             guard let thing = await Task.detached(operation: { ScreenThing.find(name, pid: pid) }).value else {
-                respond("I couldn’t find “\(name)” there. Point your mouse at it and ask “what is this”.", speak: false); return
+                respond("I couldn’t find “\(name)” there. Point your mouse at it and ask “what is this”.", speak: false, onScreenOnly: true); return
             }
             NSRunningApplication(processIdentifier: pid)?.activate()
             try await Task.sleep(for: .milliseconds(250))
             try await checkpoint()
             Overlay.point(thing.frame, title: thing.title, text: thing.facts)
-            respond("It’s highlighted on your screen: \(thing.title). \(thing.facts)", speak: false)
+            respond("It’s highlighted on your screen: \(thing.title). \(thing.facts)", speak: false, onScreenOnly: true)
             return
         }
         // typed into NOCA's own window: give a moment to move the pointer to the thing being asked about
@@ -311,7 +311,7 @@ extension Session {
             found = ScreenThing.underMouse()
         }
         try await checkpoint()
-        guard let thing = found else { respond("I can’t read what’s under your pointer.", speak: false); return }
+        guard let thing = found else { respond("I can’t read what’s under your pointer.", speak: false, onScreenOnly: true); return }
         var text = thing.facts
         if thing.help.isEmpty && !thing.name.isEmpty {
             busy = "Explaining…"
@@ -320,6 +320,6 @@ extension Session {
             try await checkpoint()
         }
         Overlay.point(thing.frame, title: thing.title, text: text)
-        respond("\(thing.title). \(text)", speak: false)
+        respond("\(thing.title). \(text)", speak: false, onScreenOnly: true)
     }
 }

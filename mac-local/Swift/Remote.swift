@@ -92,12 +92,10 @@ import SwiftUI
         return Req(method: String(first[0]), path: String(first[1]), headers: h, body: Data(body))
     }
 
-    /// "What is this", "highlight X" and "status" can quote text from any app's window or your last reply. That is for you, not the caller.
-    /// Stops at the next request, so an overlapping one never hands over somebody else's answer.
-    static func shareable(_ after: [Message], for text: String) -> [String] {
-        switch Spoken.parse(text) {
-        case .explain, .point, .status: return ["NOCA answered on the screen. It doesn’t share that text with other apps."]
-        default: return after.prefix { !$0.user }.map(\.text)
+    /// What the caller may see: only the replies to its own request (up to the next one), without text meant for the user's eyes.
+    static func shareable(_ messages: [Message], after id: UUID) -> [String] {
+        messages.drop { $0.id != id }.dropFirst().prefix { !$0.user }.map {
+            $0.onScreenOnly ? "NOCA showed the answer on this Mac’s screen. It doesn’t share that text with other apps." : $0.text
         }
     }
 
@@ -120,7 +118,7 @@ import SwiftUI
         s.send(text)
         guard s.messages.count > start else { return (409, ["error": "not accepted"]) }
         let mine = s.messages[start].id
-        func replies() -> [String] { Self.shareable(Array(s.messages.drop { $0.id != mine }.dropFirst()), for: text) }
+        func replies() -> [String] { Self.shareable(s.messages, after: mine) }
         while Date() < deadline {
             try? await Task.sleep(for: .milliseconds(400))
             if let w = s.waiting { return (200, ["status": "needs_user", "detail": w.reason, "replies": replies()]) }

@@ -9,6 +9,11 @@ struct Activity: Identifiable {
 }
 
 enum Commands {
+    /// Native commands whose reply is text from another app's window.
+    static func readsScreen(_ command: String) -> Bool {
+        normalize(command).trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "inspect app controls"
+    }
+
     static func normalize(_ original: String) -> String {
         var line = original.trimmingCharacters(in: .whitespacesAndNewlines)
         for prefix in ["hey ", "can you ", "can u ", "could you ", "could u ", "would you ", "please ", "pls "] where line.lowercased().hasPrefix(prefix) {
@@ -51,9 +56,9 @@ enum Commands {
         history = Array(history.prefix(80))
     }
 
-    func respond(_ text: String, speak: Bool = false) {
+    func respond(_ text: String, speak: Bool = false, onScreenOnly: Bool = false) {
         let reply = text.isEmpty ? "No results." : String(text.prefix(40000))
-        messages.append(Message(text: reply))
+        messages.append(Message(text: reply, onScreenOnly: onScreenOnly))
         #if !TESTING
         if !NSApp.isActive { Overlay.say(reply) }
         #endif
