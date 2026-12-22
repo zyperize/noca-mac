@@ -26,11 +26,12 @@ cat > "$app/Info.plist" <<'EOF'
 <key>NSAppleEventsUsageDescription</key><string>Use Safari and create documents or drafts in the apps you request.</string>
 <key>NSContactsUsageDescription</key><string>Find the person you ask me to text and address the Messages draft.</string>
 <key>NSCalendarsFullAccessUsageDescription</key><string>Read today’s schedule or add an event after your approval.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>Hear you say “stop” while NOCA is working. Recognised on this Mac only.</string>
 <key>NSMicrophoneUsageDescription</key><string>Record a phrase for on-device Whisper dictation when you press the microphone.</string>
 </dict></plist>
 EOF
 /usr/libexec/PlistBuddy -c "Add :NOCAProjectRoot string $PWD" "$app/Info.plist"
-swiftc -parse-as-library -O -module-cache-path "$PWD/.cache/swift" mac-local/Swift/{App,Actions,Apps,Browser,Files,Flights,Performance,Safari,Handoff,Router,Skills,Onboarding,ModelSettings,Permissions,Tutorial,Vision,Remote,Typing}.swift -o "$app/MacOS/NOCA"
+swiftc -parse-as-library -O -module-cache-path "$PWD/.cache/swift" mac-local/Swift/{App,Actions,Apps,Browser,Files,Flights,Performance,Safari,Handoff,Router,Skills,Onboarding,ModelSettings,Permissions,Tutorial,Vision,Remote,Typing,Overlay}.swift -o "$app/MacOS/NOCA"
 swift -module-cache-path "$PWD/.cache/swift" mac-local/Swift/Icon.swift
 iconutil -c icns .cache/NOCA.iconset -o "$app/Resources/AppIcon.icns"
 # Set NOCA_SIGN to a signing identity so macOS permissions survive rebuilds; ad-hoc (-) resets them every build.

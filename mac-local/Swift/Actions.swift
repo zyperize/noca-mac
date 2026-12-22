@@ -54,6 +54,9 @@ enum Commands {
     func respond(_ text: String, speak: Bool = false) {
         let reply = text.isEmpty ? "No results." : String(text.prefix(40000))
         messages.append(Message(text: reply))
+        #if !TESTING
+        if !NSApp.isActive { Overlay.say(reply) }
+        #endif
         if spoken && speak && reply.count < 1500 {
             speech.stopSpeaking(at: .immediate)
             speech.speak(AVSpeechUtterance(string: reply))

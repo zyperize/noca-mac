@@ -8,3 +8,10 @@
 - Replay the first-run walkthrough: Tools ▸ Show welcome walkthrough.
 - Check the model: sidebar badge, or `mac-local/.venv/bin/python mac-local/assistant.py --health`.
 - Permissions live in System Settings ▸ Privacy & Security (Microphone, Automation, Accessibility, Calendars).
+
+## Talking to it
+
+- **stop**, typed or said while NOCA is working, or Escape twice. Listening happens on this Mac and only while it works.
+- **what are you doing** reports the current step.
+- **what is this** (point your mouse at something) and **point to the Share button in Notes** draw a ring and a short explanation on screen.
+- **make a trap beat at 140** writes a MIDI beat (trap, drill, house, lofi, boom bap) to Music ▸ NOCA Beats and opens it in FL Studio or GarageBand.

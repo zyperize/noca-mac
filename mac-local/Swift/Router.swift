@@ -7,7 +7,7 @@ struct Intent: Decodable, Equatable {
     var then = ""
 
     static let tools: Set<String> = ["unsupported","web","page","files","read","launch","note","mail","message","document",
-                                     "calendar","tabs","windows","cursor","display","time","chat","clarify","skill","text","play","site"]
+                                     "calendar","tabs","windows","cursor","display","time","chat","clarify","skill","text","play","site","beat"]
     static let drafts = ["note":"Notes draft ", "mail":"Mail draft ", "message":"Messages draft ", "document":"TextEdit document "]
     static func decode(_ raw: String, request: String) throws -> Self {
         guard let start = raw.firstIndex(of: "{"), let end = raw.lastIndex(of: "}"), start < end,
@@ -267,6 +267,9 @@ extension WebTools {
                 do { return try await runSkill(plan.arg) }
                 catch let reason as NeedsUser { try await waitForUser(reason) }
             }
+        case "beat":
+            busy = "Making a beat…"
+            return try await model(["tool":"beat","text":request])
         case "windows","cursor","display","time":
             text = try await model(["tool":plan.tool,"text":request])
         case "chat":

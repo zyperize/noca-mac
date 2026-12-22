@@ -13,6 +13,13 @@ import Foundation
         for request in ["Find my email", "find my passwords", "find me ~/foo", "what is 4+7", "find files named invoice"] {
             precondition(Intent.direct(Commands.normalize(request)) == nil)
         }
+        precondition(Spoken.parse("stop") == .stop && Spoken.parse("Wait, stop!") == .stop && Spoken.parse("never mind") == .stop)
+        precondition(Spoken.parse("what are you doing?") == .status && Spoken.parse("what’s this") == .explain)
+        precondition(Spoken.parse("point to the Send button in Mail") == .point(name: "Send", app: "Mail"))
+        precondition(Spoken.parse("where is the share button") == .point(name: "share", app: nil))
+        for request in ["where is Paris", "stop the music on youtube", "what is this page about", "find my email", "cancel my subscription"] {
+            precondition(Spoken.parse(request) == nil, request)
+        }
         let unsolicited = try Intent.decode(#"{"tool":"web","arg":"Louvre","then":"save"}"#,request:"when is the Louvre open?")
         precondition(unsolicited.then == "")
         let requested = try Intent.decode(#"{"tool":"calendar","arg":"","then":"note"}"#,request:"Put my appointments in a note")

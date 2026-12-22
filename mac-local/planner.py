@@ -33,8 +33,8 @@ how do timers work => chat"""
 FLOOR = 0.5  # below this confidence the app asks instead of guessing
 TARGETS = {'note':'notes?', 'document':'textedit|document', 'mail':'e-?mail', 'message':'messages?', 'save':'save|export'}
 DRAFT = {'note':'note', 'mail':'e-?mail', 'message':'message|text', 'document':'document'}
-NO_ARG = {'unsupported','chat','clarify','time','display','cursor','windows','tabs','calendar','page'}
-TOOLS = NO_ARG | set(DRAFT) | {'files','read','launch','web','skill','text','play','site','unsupported'}
+NO_ARG = {'beat','unsupported','chat','clarify','time','display','cursor','windows','tabs','calendar','page'}
+TOOLS = NO_ARG | set(DRAFT) | {'files','read','launch','web','skill','text','play','site','unsupported','beat'}
 BLOCK = re.compile(r"^(?:(?:please|can you|can u|could you|would you)\s+)*(?:delete|erase|empty|wipe|purchase|buy|pay|send|submit|publish|transfer|install|uninstall|remove)\b", re.I)
 
 
@@ -104,6 +104,9 @@ ORDER = re.compile(r"^(?:(?:please|can you|can u|could you|would you|do|yo|bro)\
 PLAY = re.compile(r"^(?:play|put on|watch|pull up)\s+(.+?)\s+(?:on|in|from|at)\s+(?:yt|youtube)\s*$|^(?:play|put on|watch)\s+(.+)$", re.I)
 
 
+BEAT = re.compile(r"^(?:make|create|cook(?: me)?(?: up)?|produce|generate|build|compose)(?: me)?(?: a| an| some| another)?(?:(?! (?:note|document|doc|e-?mail|message|folder|file|playlist)\b) [\w-]+){0,4}? (?:beat|instrumental|song|drum (?:loop|pattern|beat))s?\b", re.I)
+
+
 def text_arg(q):
     """'Name | body' for 'text Edward saying hi' / 'bro text edward about dinner'; '' if q is not a text request."""
     m = TEXT.match(re.sub(FILLER, '', q.strip(' .?!'), flags=re.I))
@@ -158,6 +161,8 @@ def site_arg(q):
 def tool_for(q):
     if skill_arg(q):
         return 'skill'
+    if BEAT.match(re.sub(FILLER, '', q.strip(' .?!'), flags=re.I)):
+        return 'beat'
     if ORDER.match(q.strip(' .?!')):
         return 'web'
     if play_arg(q):
