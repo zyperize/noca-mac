@@ -1,11 +1,12 @@
 #!/bin/bash
-# One-command install for NOCA Mac. Apple Silicon + macOS 14+ required.
+# One-command install for NOCA Mac. Apple Silicon + macOS 15+ required.
 set -eu
 cd "$(dirname "$0")"
 
 [ "$(uname -m)" = arm64 ] || { echo "NOCA Mac needs an Apple Silicon Mac (M1 or newer)."; exit 1; }
+[ "$(sw_vers -productVersion | cut -d. -f1)" -ge 15 ] || { echo "NOCA Mac needs macOS 15 or newer."; exit 1; }
 command -v swiftc >/dev/null || { echo "Install Xcode Command Line Tools first:  xcode-select --install"; exit 1; }
-PY=$(command -v python3.13 || command -v python3.12) || { echo "Python 3.12+ is required (brew install python@3.12)."; exit 1; }
+PY=$(command -v python3.13 || command -v python3.12) || { echo "Python 3.12 or 3.13 is required (brew install python@3.12)."; exit 1; }
 
 echo "1/4 Fetching NVIDIA NOCA controllers (Apache-2.0)…"
 NOCA_SHA=532a0fc983640b6540d47e6d6e0007792c27620c   # pinned: reviewed controllers
@@ -15,8 +16,7 @@ git -C upstream checkout -q "$NOCA_SHA"
 
 echo "2/4 Creating Python environment…"
 "$PY" -m venv mac-local/.venv
-mac-local/.venv/bin/pip install -q --upgrade pip
-mac-local/.venv/bin/pip install -q -r mac-local/requirements.lock
+mac-local/.venv/bin/pip install -q --disable-pip-version-check --require-hashes --only-binary :all: -r mac-local/requirements.lock
 
 echo "3/4 Downloading models (about 1.2 GB, once)…"
 mac-local/.venv/bin/python mac-local/assistant.py --download   # pinned revisions; also proves the model runs

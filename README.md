@@ -9,7 +9,7 @@ A small quantized model ([Qwen3-1.7B-4bit](https://huggingface.co/mlx-community/
 
 ## Install
 
-Requires an Apple Silicon Mac, macOS 14+, Xcode Command Line Tools (`xcode-select --install`) and Python 3.12+.
+Requires an Apple Silicon Mac, macOS 15+, Xcode Command Line Tools (`xcode-select --install`) and Python 3.12 or 3.13.
 
 ```bash
 git clone https://github.com/zyperize/noca-mac.git
