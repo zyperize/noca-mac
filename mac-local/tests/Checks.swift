@@ -28,6 +28,10 @@ import Foundation
         }
         for bad in ["volume set 300","volume set x","quit ","quit a\"; do shell script \"x","dance"] { precondition(Skill.parse(bad) == nil, bad) }
         precondition(Skill.quit("Safari").destructive && Skill.lock.destructive && !Skill.volumeStep(10).destructive)
+        for label in ["Send", "Post", "Transfer funds", "Confirm", "Complete purchase", "Allow"] {
+            precondition((try? Skills.script(.press(label, "Mail"), front: nil)) == nil, label)
+        }
+        for label in ["Equals", "Display", "Posture", "Back"] { precondition((try? Skills.script(.press(label, "Mail"), front: nil)) != nil, label) }
         let volumeScript = try Skills.script(.volumeSet(30), front: nil)
         precondition(volumeScript.contains("output volume 30"))
         precondition((try? Skills.script(.closeWindows(nil), front: nil)) == nil)

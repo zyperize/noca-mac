@@ -12,6 +12,9 @@ if "--download" not in sys.argv:  # models are fetched only by the explicit --do
     os.environ["HF_HUB_OFFLINE"] = "1"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "controllers"))
 DEFAULT_MODEL = "mlx-community/Qwen3-1.7B-4bit"
+WHISPER = "Systran/faster-whisper-tiny.en"
+# Pinned: a changed upload cannot reach this Mac. Custom models are the user's own choice and are not pinned.
+REVISIONS = {DEFAULT_MODEL: "3b1b1768f8f8cf8351c712464f906e86c2b8269e", WHISPER: "0d3d19a32d3338f10357c0889762bd8d64bbdeba"}
 # Settings ▸ AI model sets NOCA_MODEL (Hugging Face MLX repo id or a local folder) and NOCA_ADAPTER=off.
 MODEL = os.environ.get("NOCA_MODEL", "").strip() or DEFAULT_MODEL
 APPS = {
@@ -25,7 +28,7 @@ TOOLS = ["display", "cursor", "windows", "time", *APPS, "chat"]
 @cache
 def brain():
     from mlx_lm import load
-    return load(MODEL)
+    return load(MODEL, revision=REVISIONS.get(MODEL))
 
 
 def generate(system, request, limit, think=False):
@@ -163,7 +166,7 @@ def run_tool(tool, request):
 @cache
 def ears():
     from faster_whisper import WhisperModel
-    return WhisperModel("tiny.en", device="cpu", compute_type="int8", local_files_only=True)
+    return WhisperModel(WHISPER, revision=REVISIONS[WHISPER], device="cpu", compute_type="int8", local_files_only=True)
 
 
 def transcribe(source=None):
@@ -197,7 +200,8 @@ def main():
     if args.download:
         from huggingface_hub import snapshot_download
         if not Path(MODEL).is_dir():
-            print("Downloaded to", snapshot_download(MODEL), flush=True)
+            print("Downloaded to", snapshot_download(MODEL, revision=REVISIONS.get(MODEL)), flush=True)
+        snapshot_download(WHISPER, revision=REVISIONS[WHISPER])
     if args.health or args.download:
         line = health()
         print(line)

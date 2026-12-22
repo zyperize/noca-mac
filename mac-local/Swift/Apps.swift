@@ -156,7 +156,7 @@ import EventKit
             let title = String(command.dropFirst(18))
             let controls = try frontControls().filter { $0.0 == title }
             guard controls.count == 1 else { return "Control missing or ambiguous." }
-            guard title.range(of: #"(?i)\b(send|post|buy|pay|delete|erase|purchase|allow|grant|authorize|accept|agree|install|unlock|submit|publish|transfer|confirm)\b"#, options: .regularExpression) == nil else { return "Please use that control directly in the app." }
+            guard title.range(of: Skills.blocked, options: .regularExpression) == nil else { return "Please use that control directly in the app." }
             guard confirmAction((target?.localizedName ?? "App") + " • " + command) else { return "Cancelled." }
             guard let fresh = try frontControls().first(where: { $0.0 == title }), CFEqual(fresh.1, controls[0].1) else { return "Window changed. Try again." }
             guard AXUIElementPerformAction(controls[0].1, kAXPressAction as CFString) == .success else { return "Could not press control." }

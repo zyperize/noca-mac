@@ -325,10 +325,11 @@ extension WebTools {
             const e=matches[0];
             if (fill && (e.readOnly || /password|card|secret|otp|verification|one.time|pin|token|cc-|cvv/i.test([e.autocomplete,e.name,e.id,title(e)].join(' ')))) return 'Enter sensitive values yourself in Browser.';
             if(!fill && /^(pay|confirm payment|place order|buy|book now|send|publish|delete|erase|transfer|sign in|log in|allow|grant|accept|agree)\\b/i.test(title(e))) return 'Please complete this action yourself in Browser.';
+            if(!fill && !e.href && new RegExp(blocked,'i').test(title(e))) return 'Please complete this action yourself in Browser.';
             if(e.href && !/^https?:/.test(e.href)) return 'Unsupported link.';
             globalThis.__nocaPending={e,name,title,original:title(e),href:e.href,location:location.href};
             return '';
-            """, arguments:["fill":value != nil,"label":label,"name":name])
+            """, arguments:["fill":value != nil,"label":label,"name":name,"blocked":Skills.blocked.replacingOccurrences(of:"(?i)",with:"")])
         guard let message = result as? String, message.isEmpty else { throw Failure.message(result as? String ?? "Couldn’t locate that control.") }
         let alert = NSAlert()
         alert.messageText = value == nil ? "Click “\(label)”?" : "Fill “\(label)”?"

@@ -96,14 +96,16 @@ enum Skills {
                 throw ActionError("I won’t press “\(label)” for you. Do that one yourself.")
             }
             let l = escape(label)
-            return "tell application \"System Events\"\ntell process \"\(escape(app))\"\nrepeat 10 times\nif (count of windows) > 0 then exit repeat\ndelay 0.3\nend repeat\nset l to entire contents of window 1\nrepeat with i from 1 to count of l\nset e to item i of l\ntry\nif (role of e) is in {\"AXButton\", \"AXCheckBox\", \"AXRadioButton\", \"AXMenuButton\", \"AXPopUpButton\"} then\nif (name of e) is \"\(l)\" or (description of e) is \"\(l)\" or (title of e) is \"\(l)\" then\nclick e\nreturn \"Pressed \(l) in \(escape(app))\"\nend if\nend if\nend try\nend repeat\nreturn \"I couldn’t find a control called \(l) in \(escape(app)).\"\nend tell\nend tell"
+            let blockedList = blockedWords.map { "\"\($0)\"" }.joined(separator: ", ")
+            return "tell application \"System Events\"\ntell process \"\(escape(app))\"\nrepeat 10 times\nif (count of windows) > 0 then exit repeat\ndelay 0.3\nend repeat\nset l to entire contents of window 1\nrepeat with i from 1 to count of l\nset e to item i of l\ntry\nif (role of e) is in {\"AXButton\", \"AXCheckBox\", \"AXRadioButton\", \"AXMenuButton\", \"AXPopUpButton\"} then\nif (name of e) is \"\(l)\" or (description of e) is \"\(l)\" or (title of e) is \"\(l)\" then\nset own to \"\"\ntry\nset own to own & \" \" & ((name of e) as text)\nend try\ntry\nset own to own & \" \" & ((description of e) as text)\nend try\ntry\nset own to own & \" \" & ((title of e) as text)\nend try\nrepeat with bad in {\(blockedList)}\nif (\" \" & own & \" \") contains (\" \" & bad & \" \") then return \"I won’t press that one for you. Do it yourself.\"\nend repeat\nclick e\nreturn \"Pressed \(l) in \(escape(app))\"\nend if\nend if\nend try\nend repeat\nreturn \"I couldn’t find a control called \(l) in \(escape(app)).\"\nend tell\nend tell"
         case .screenshot, .type: return ""
         }
     }
 
     /// Registers NOCA Mac in the right Privacy list (shows the system prompt) so the user only has to flip the switch.
     /// Labels NOCA never presses for you, whichever way it finds the control.
-    static let blocked = #"(?i)\b(pay|buy|purchase|send|delete|remove|erase|submit|place order|checkout|confirm order)\b"#
+    static let blockedWords = ["pay", "buy", "purchase", "send", "post", "publish", "submit", "transfer", "delete", "remove", "erase", "place order", "checkout", "confirm", "allow", "grant", "authorize", "accept", "agree", "install", "unlock"]
+    static let blocked = #"(?i)\b("# + blockedWords.joined(separator: "|") + #")\b"#
 
     static func needs(_ t: NeedsUser.Target, _ why: String) -> NeedsUser {
         DispatchQueue.main.async {
