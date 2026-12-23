@@ -116,8 +116,8 @@ enum Skills {
 
     /// Is this a label NOCA must not press, even when hidden or look-alike characters disguise it?
     /// ponytail: English words only; translated labels ("Envoyer", "送信") are not caught.
-    static func isBlocked(_ label: String) -> Bool {
-        func has(_ s: String) -> Bool { s.range(of: blocked, options: .regularExpression) != nil }
+    static func isBlocked(_ label: String, words pattern: String = blocked) -> Bool {
+        func has(_ s: String) -> Bool { s.range(of: pattern, options: .regularExpression) != nil }
         func spaced(_ s: String, _ separators: String) -> String { s.replacingOccurrences(of: separators, with: " ", options: .regularExpression) }
         if has(label) || has(spaced(label, "[^A-Za-z0-9]+")) { return true }
         // A hidden character may sit inside a word ("S·end") or between two ("Send·Now"), so read it both ways.

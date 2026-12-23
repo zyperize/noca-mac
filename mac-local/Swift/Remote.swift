@@ -126,7 +126,9 @@ import SwiftUI
         }
         let status = s.busy.isEmpty ? "done" : "timeout"
         var out: [String: Any] = ["status": status, "replies": replies()]
-        if !s.choices.isEmpty { out["choices"] = s.choices.map { ["title": $0.title, "command": $0.command] } }
+        // Menu names are read off the user's screen, so those cards stay on this Mac.
+        let cards = s.choices.filter { !$0.command.hasPrefix("menu | ") }
+        if !cards.isEmpty { out["choices"] = cards.map { ["title": $0.title, "command": $0.command] } }
         return (200, out)
     }
 }

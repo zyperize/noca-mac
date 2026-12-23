@@ -228,6 +228,7 @@ extension WebTools {
     }
 
     func inferAction(_ request: String) async throws -> String {
+        if let done = try await menuCommand(request) { return done }
         busy = "Choosing a tool…"
         let raw = try await model(["mode":"plan","text":request])
         let plan = try Intent.decode(raw, request: request)
@@ -341,7 +342,7 @@ extension WebTools {
             return said;
             """, arguments:["fill":value != nil,"label":label,"name":name,"blocked":Skills.blocked.replacingOccurrences(of:"(?i)",with:"")])
         guard let said = result as? [String] else { throw Failure.message(result as? String ?? "Couldn’t locate that control.") }
-        guard value != nil || !said.contains(where: Skills.isBlocked) else { throw Failure.message("Please complete this action yourself in Browser.") }
+        guard value != nil || !said.contains(where: { Skills.isBlocked($0) }) else { throw Failure.message("Please complete this action yourself in Browser.") }
         let alert = NSAlert()
         alert.messageText = value == nil ? "Click “\(label)”?" : "Fill “\(label)”?"
         alert.informativeText = (snapshot.url.host ?? "Browser") + (value.map { "\n" + $0 } ?? "")

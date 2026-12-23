@@ -139,6 +139,31 @@ import Foundation
         UserDefaults.standard.set(false, forKey: "autoMode")
         files.revoke(book)
         precondition(files.results.isEmpty)
+        // Menu commands: only "<words> in <running app>", and never a blocked one.
+        let running = ["Safari", "TextEdit", "Finder", "Google Chrome"]
+        func menuAsk(_ s: String) -> String { Menus.request(s, running: running).map { $0.words.joined(separator: " ") + "@" + $0.app } ?? "-" }
+        for (said, want) in [("new window in Safari", "new window@Safari"), ("make this bold in text edit", "bold@TextEdit"), ("New Tab… in chrome", "new tab@Google Chrome"),
+                             ("weather in Rome", "-"), ("bold", "-"), ("make it in Safari", "-"), ("search | bold in Safari", "-")] {
+            precondition(menuAsk(said) == want, "\(said): \(menuAsk(said))")
+        }
+        let menu = [("File > New Window", true), ("File > New Private Window", true), ("File > Print…", true), ("File > Move to Trash", true), ("Finder > Empty Trash…", true),
+                    ("Edit > Delete", true), ("Edit > Dеlete All", true), ("Format > Font > Bold", false), ("View > Zoom In", true), ("View > Zoom Out", false), ("View > Zoom Out", true),
+                    ("File > Close", true), ("Window > Close", true), ("Help > See What’s New in Safari", true)].map { Menus.Item(path: $0.0, enabled: $0.1) }
+        func found(_ s: String) -> String {
+            switch Menus.match(Menus.words(s), menu) {
+            case .none: return "none"
+            case .one(let i): return i.path + (i.enabled ? "" : " (grey)")
+            case .several(let l): return l.map(\.name).joined(separator: ", ")
+            case .refused(let i): return "refused " + i.name
+            }
+        }
+        for (said, want) in [("new window", "File > New Window"), ("print", "File > Print…"), ("bold", "Format > Font > Bold (grey)"), ("zoom out", "View > Zoom Out"), ("window", "New Window, New Private Window"),
+                             ("zoom", "Zoom In, Zoom Out"), ("close", "Close, Close"), ("weather", "none"), ("what is new", "none"), ("delete", "refused Delete"),
+                             ("trash", "refused Move to Trash"), ("empty trash", "refused Empty Trash…"), ("all", "refused Dеlete All")] {
+            precondition(found(said) == want, "\(said): \(found(said))")
+        }
+        let stopped = try await session.menuCommand("menu | Finder | Finder > Empty Trash…")  // Auto mode off or on, a card cannot carry a blocked item
+        precondition(stopped?.hasPrefix("I won’t choose") == true, stopped ?? "nil")
         let hits = [
             WebHit(title: "Cheap flights to Hanoi - SpamDeals", url: URL(string: "https://cheapflights-deals.example.com/x")!, snippet: "Book now"),
             WebHit(title: "Hanoi flights", url: URL(string: "https://www.kayak.com/flights/hanoi")!, snippet: "Compare flights to Hanoi"),
