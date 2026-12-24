@@ -122,7 +122,7 @@ enum Menus {
         try await checkpoint()
         switch found {
         case .none: return nil
-        case .refused(let item): return Menus.refusal(item.name)
+        case .refused: return Menus.refusal(ask.words.joined(separator: " "))  // the item's own name can hold a file name
         case .one(let item): return try await chooseMenu(item.path, ask.app, id)
         case .several(let items):
             choices = items.map { Choice(title: $0.name, detail: $0.path, summary: "Choose \($0.path) in \(ask.app).", command: "menu | \(ask.app) | \($0.path)") }
@@ -138,7 +138,7 @@ enum Menus {
         if !Set(Menus.words(path)).isDisjoint(with: ["close", "quit"]) {
             guard approvePlan("Choose \(path) in \(app)?", "This acts on your Mac directly.") else { return "Cancelled." }
         }
-        busy = "Choosing \(path)…"
+        busy = "Choosing a menu command in \(app)…"
         return try await Task.detached { try Menus.choose(path, app, pid) }.value
     }
 }
