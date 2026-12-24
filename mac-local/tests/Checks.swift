@@ -162,6 +162,8 @@ import Foundation
                              ("trash", "refused Move to Trash"), ("empty trash", "refused Empty Trash…"), ("all", "refused Dеlete All")] {
             precondition(found(said) == want, "\(said): \(found(said))")
         }
+        precondition(Menus.isBlocked(id: "deleteMessages:") && Menus.isBlocked(id: "eraseJunkMail:") && !Menus.isBlocked(id: "newDocument:"))
+        precondition(Menus.isBlocked("Repository > Push") && Menus.isEnglish(["Apple", "Mail", "Edit"]) && !Menus.isEnglish(["Apple", "Mail", "Bearbeiten", "Fenster"]))
         let stopped = try await session.menuCommand("menu | Finder | Finder > Empty Trash…")  // Auto mode off or on, a card cannot carry a blocked item
         precondition(stopped?.hasPrefix("I won’t choose") == true, stopped ?? "nil")
         let hits = [

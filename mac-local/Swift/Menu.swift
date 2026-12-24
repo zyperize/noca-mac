@@ -1,7 +1,7 @@
 import AppKit
 
 /// "new window in Safari": finds the command in the running app's own menus and chooses it. No model call.
-/// ponytail: matches the menu's own English words; other languages fall through to the router.
+/// ponytail: English menus only, because the blocked words are English; an app in another language is left to the router.
 enum Menus {
     struct Item: Equatable {
         let path: String  // "Format > Font > Bold"
@@ -11,8 +11,13 @@ enum Menus {
     enum Match: Equatable { case none, one(Item), several([Item]), refused(Item) }
 
     /// Never chosen, on top of the words no button press may have.
-    private static let blocked = #"(?i)\b("# + (Skills.blockedWords + ["trash", "empty", "clear", "reset", "revert", "discard", "sign out", "log out", "shut down", "restart"]).joined(separator: "|") + #")\b"#
+    private static let blocked = #"(?i)\b("# + (Skills.blockedWords + ["trash", "empty", "clear", "reset", "revert", "discard", "push", "sign out", "log out", "shut down", "restart"]).joined(separator: "|") + #")\b"#
     static func isBlocked(_ path: String) -> Bool { Skills.isBlocked(path, words: blocked) }
+
+    /// The item's internal name says what it does even when its title does not: "deleteMessages:" → "delete Messages".
+    static func isBlocked(id: String) -> Bool { isBlocked(id.replacingOccurrences(of: "([a-z])([A-Z])", with: "$1 $2", options: .regularExpression)) }
+
+    static func isEnglish(_ bar: [String]) -> Bool { bar.contains("Edit") || bar.contains("Window") }
 
     /// These list page titles, file names or other apps' commands, not this app's own.
     private static let skipped: Set = ["services", "history", "bookmarks", "favorites", "tab", "profiles", "open recent", "recent items", "recently closed", "recent folders"]
@@ -43,27 +48,44 @@ enum Menus {
         return exact.isEmpty || safe.count > 1 ? .several(Array(safe.prefix(5))) : .one(first)
     }
 
-    private static func read(_ e: AXUIElement) -> (role: String, title: String, enabled: Bool, id: String, kids: [AXUIElement])? {
+    private typealias Entry = (role: String, title: String, enabled: Bool, id: String, kids: [AXUIElement])
+
+    /// Throws when the app does not answer in time; nil when the item is gone.
+    private static func read(_ e: AXUIElement) throws -> Entry? {
         var v: CFArray?
         let names = [kAXRoleAttribute, kAXTitleAttribute, kAXEnabledAttribute, kAXIdentifierAttribute, kAXChildrenAttribute] as CFArray
-        guard AXUIElementCopyMultipleAttributeValues(e, names, [], &v) == .success, let a = v as? [Any], a.count == 5 else { return nil }
+        AXUIElementSetMessagingTimeout(e, 1)
+        let r = AXUIElementCopyMultipleAttributeValues(e, names, [], &v)
+        if r == .cannotComplete { throw ActionError("No answer.") }
+        guard r == .success, let a = v as? [Any], a.count == 5 else { return nil }
         return (a[0] as? String ?? "", a[1] as? String ?? "", a[2] as? Bool ?? false, a[3] as? String ?? "", a[4] as? [AXUIElement] ?? [])
     }
 
     /// Reads the closed menus; nothing opens on screen. With `only`, walks just that path.
-    static func items(_ pid: pid_t, only: String? = nil) -> [(item: Item, element: AXUIElement)] {
-        let app = AXUIElementCreateApplication(pid), deadline = Date().addingTimeInterval(4)
+    /// Throws rather than return half a menu, so a missing match is never a guess.
+    static func items(_ pid: pid_t, only: String? = nil) throws -> [(item: Item, element: AXUIElement)] {
+        let app = AXUIElementCreateApplication(pid), deadline = Date().addingTimeInterval(10)
         AXUIElementSetMessagingTimeout(app, 1)
+        let slow = ActionError("That app isn’t answering right now. Try again in a moment.")
         var bar: CFTypeRef?
-        // an app that has been idle for long can miss the first question
-        while AXUIElementCopyAttributeValue(app, kAXMenuBarAttribute as CFString, &bar) != .success, Date() < deadline { Thread.sleep(forTimeInterval: 0.2) }
+        while true {
+            let r = AXUIElementCopyAttributeValue(app, kAXMenuBarAttribute as CFString, &bar)
+            if r == .success { break }
+            guard r == .cannotComplete else { return [] }  // no menu bar
+            guard Date() < deadline else { throw slow }
+            Thread.sleep(forTimeInterval: 0.2)
+        }
         guard let bar else { return [] }
-        var queue = Skills.list(bar as! AXUIElement, kAXChildrenAttribute).map { ($0, "") }, at = 0
+        var queue = [(bar as! AXUIElement, "")], at = 0, tops: [String] = []
         var found: [(item: Item, element: AXUIElement)] = []
-        while at < queue.count, at < 2500, Date() < deadline {
+        while at < queue.count, at < 2500 {
+            guard Date() < deadline else { throw slow }
             let (e, parent) = queue[at]; at += 1
-            guard let x = read(e) else { continue }
-            if x.role == kAXMenuRole { queue += x.kids.map { ($0, parent) }; continue }
+            let entry: Entry?
+            do { entry = try read(e) } catch { queue.append((e, parent)); continue }  // busy or idle app: ask again later
+            guard let x = entry else { continue }
+            if x.role == kAXMenuRole || x.role == kAXMenuBarRole { queue += x.kids.map { ($0, parent) }; continue }
+            if parent.isEmpty { tops.append(x.title) }
             let path = parent.isEmpty ? x.title : parent + " > " + x.title
             if x.title.isEmpty || skipped.contains(x.title.lowercased()) || (parent.isEmpty && x.title == "Apple") { continue }
             if x.id == "makeKeyAndOrderFront:" { continue }  // an open window's title
@@ -71,7 +93,7 @@ enum Menus {
             if !x.kids.isEmpty { queue += x.kids.map { ($0, path) } }
             else if !parent.isEmpty { found.append((Item(path: path, enabled: x.enabled), e)) }
         }
-        return found
+        return isEnglish(tops) ? found : []
     }
 
     /// Finds the item again by its full path and chooses it, so a menu that changed since is never pressed by mistake.
@@ -80,10 +102,10 @@ enum Menus {
         let give = Date().addingTimeInterval(3)
         var raised = false
         while true {
-            let hits = items(pid, only: path).filter { $0.item.path == path }
+            let hits = try items(pid, only: path).filter { $0.item.path == path }
             guard let hit = hits.first(where: \.item.enabled) ?? hits.first else { return "\(app)’s menu has changed, so I stopped. Ask again." }
             if hit.item.enabled {
-                guard !Skills.isBlocked(hit.element) else { return refusal(path) }
+                guard !Skills.isBlocked(hit.element), !isBlocked(id: Skills.text(hit.element, kAXIdentifierAttribute)) else { return "I won’t choose that one for you. Do it yourself." }
                 let r = AXUIElementPerformAction(hit.element, kAXPressAction as CFString)
                 guard r == .success || r == .cannotComplete else { return "\(app) wouldn’t let me choose \(hit.item.name)." }
                 let opens = hit.item.name.hasSuffix("…") || hit.item.name.hasSuffix("...")
@@ -118,7 +140,7 @@ enum Menus {
         }
         guard AXIsProcessTrusted(), let ask = Menus.request(request, running: apps.compactMap(\.localizedName)), let id = pid(ask.app) else { return nil }
         busy = "Looking in \(ask.app)’s menus…"
-        let found = await Task.detached { Menus.match(ask.words, Menus.items(id).map(\.item)) }.value
+        let found = try await Task.detached { Menus.match(ask.words, try Menus.items(id).map(\.item)) }.value
         try await checkpoint()
         switch found {
         case .none: return nil
