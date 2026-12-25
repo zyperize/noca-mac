@@ -163,7 +163,7 @@ import Foundation
             precondition(found(said) == want, "\(said): \(found(said))")
         }
         precondition(Menus.isBlocked(id: "deleteMessages:") && Menus.isBlocked(id: "eraseJunkMail:") && !Menus.isBlocked(id: "newDocument:"))
-        precondition(Menus.isBlocked("Repository > Push") && Menus.isEnglish(["Apple", "Mail", "Edit"]) && !Menus.isEnglish(["Apple", "Mail", "Bearbeiten", "Fenster"]))
+        precondition(Menus.isBlocked("Repository > Push") && Menus.isEnglish(["Apple", "Mail", "Edit", "Window"]) && !Menus.isEnglish(["Apple", "Mail", "Edit", "Jendela"]) && !Menus.isEnglish(["Apple", "Mail", "Bearbeiten", "Fenster"]))
         let stopped = try await session.menuCommand("menu | Finder | Finder > Empty Trash…")  // Auto mode off or on, a card cannot carry a blocked item
         precondition(stopped?.hasPrefix("I won’t choose") == true, stopped ?? "nil")
         let hits = [

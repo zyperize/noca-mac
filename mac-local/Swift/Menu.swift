@@ -17,7 +17,8 @@ enum Menus {
     /// The item's internal name says what it does even when its title does not: "deleteMessages:" → "delete Messages".
     static func isBlocked(id: String) -> Bool { isBlocked(id.replacingOccurrences(of: "([a-z])([A-Z])", with: "$1 $2", options: .regularExpression)) }
 
-    static func isEnglish(_ bar: [String]) -> Bool { bar.contains("Edit") || bar.contains("Window") }
+    /// Both, because Indonesian and Malay menus also say "Edit".
+    static func isEnglish(_ bar: [String]) -> Bool { bar.contains("Edit") && bar.contains("Window") }
 
     /// These list page titles, file names or other apps' commands, not this app's own.
     private static let skipped: Set = ["services", "history", "bookmarks", "favorites", "tab", "profiles", "open recent", "recent items", "recently closed", "recent folders"]
