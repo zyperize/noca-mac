@@ -48,17 +48,18 @@ enum Menus {
         return exact.isEmpty || safe.count > 1 ? .several(Array(safe.prefix(5))) : .one(first)
     }
 
-    private typealias Entry = (role: String, title: String, enabled: Bool, id: String, kids: [AXUIElement])
+    private static let slow = ActionError("That app isn’t answering right now. Try again in a moment.")
+    private typealias Entry = (role: String, title: String, enabled: Bool, id: String, kids: [AXUIElement], notes: [String])
 
     /// Throws when the app does not answer in time; nil when the item is gone.
     private static func read(_ e: AXUIElement) throws -> Entry? {
         var v: CFArray?
-        let names = [kAXRoleAttribute, kAXTitleAttribute, kAXEnabledAttribute, kAXIdentifierAttribute, kAXChildrenAttribute] as CFArray
+        let names = [kAXRoleAttribute, kAXTitleAttribute, kAXEnabledAttribute, kAXIdentifierAttribute, kAXChildrenAttribute, kAXHelpAttribute, kAXDescriptionAttribute] as CFArray
         AXUIElementSetMessagingTimeout(e, 1)
         let r = AXUIElementCopyMultipleAttributeValues(e, names, [], &v)
-        if r == .cannotComplete { throw ActionError("No answer.") }
-        guard r == .success, let a = v as? [Any], a.count == 5 else { return nil }
-        return (a[0] as? String ?? "", a[1] as? String ?? "", a[2] as? Bool ?? false, a[3] as? String ?? "", a[4] as? [AXUIElement] ?? [])
+        if r == .cannotComplete { throw slow }
+        guard r == .success, let a = v as? [Any], a.count == 7 else { return nil }
+        return (a[0] as? String ?? "", a[1] as? String ?? "", a[2] as? Bool ?? false, a[3] as? String ?? "", a[4] as? [AXUIElement] ?? [], [a[5], a[6]].compactMap { $0 as? String })
     }
 
     /// Reads the closed menus; nothing opens on screen. With `only`, walks just that path.
@@ -66,7 +67,6 @@ enum Menus {
     static func items(_ pid: pid_t, only: String? = nil) throws -> [(item: Item, element: AXUIElement)] {
         let app = AXUIElementCreateApplication(pid), deadline = Date().addingTimeInterval(10)
         AXUIElementSetMessagingTimeout(app, 1)
-        let slow = ActionError("That app isn’t answering right now. Try again in a moment.")
         var bar: CFTypeRef?
         while true {
             let r = AXUIElementCopyAttributeValue(app, kAXMenuBarAttribute as CFString, &bar)
@@ -105,7 +105,9 @@ enum Menus {
             let hits = try items(pid, only: path).filter { $0.item.path == path }
             guard let hit = hits.first(where: \.item.enabled) ?? hits.first else { return "\(app)’s menu has changed, so I stopped. Ask again." }
             if hit.item.enabled {
-                guard !Skills.isBlocked(hit.element), !isBlocked(id: Skills.text(hit.element, kAXIdentifierAttribute)) else { return "I won’t choose that one for you. Do it yourself." }
+                // One last read of everything it says about itself. No answer throws, so silence never counts as safe.
+                guard let now = try read(hit.element), now.enabled, !now.title.isEmpty, path.hasSuffix(" > " + now.title), now.kids.isEmpty else { return "\(app)’s menu has changed, so I stopped. Ask again." }
+                guard !isBlocked(id: now.id), !now.notes.contains(where: { isBlocked($0) }) else { return "I won’t choose that one for you. Do it yourself." }
                 let r = AXUIElementPerformAction(hit.element, kAXPressAction as CFString)
                 guard r == .success || r == .cannotComplete else { return "\(app) wouldn’t let me choose \(hit.item.name)." }
                 let opens = hit.item.name.hasSuffix("…") || hit.item.name.hasSuffix("...")
