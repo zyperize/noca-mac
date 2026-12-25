@@ -8,8 +8,6 @@ A voice assistant for one person on their own Mac. The job of the main window: s
 - Keep lines that protect the user: what leaves the Mac, what runs without asking.
 - Every screen has loading, empty, error and success states.
 
-## Retouch plan, one layer per step
-1. Surfaces: flat welcome icon or none, flat composer (no material), replies as text with only the user's message filled.
-2. Copy: cut helper captions in settings, onboarding and the tour; shorten the welcome walkthrough.
-3. Screens: give Browser, Files, Commands and Activity real empty and error states.
-4. Proof: screenshots of the real app in light, dark and large text.
+## Retouch, 2026-12-25
+Done: flat surfaces, replies as plain text, shorter copy, empty states for Files, Browser and Activity, question cards as a list.
+Still to check on the running app: sidebar, toolbar, large text.

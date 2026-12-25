@@ -144,7 +144,7 @@ struct PendingBar: View {
                     Button("Stop") { session.stop() }
                     Button("Resume") { session.resolve(true) }.buttonStyle(.borderedProminent)
                 }
-            }.padding(14).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16)).padding(12)
+            }.padding(14).background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 12)).overlay(RoundedRectangle(cornerRadius: 12).stroke(.orange)).padding(12)
         }
     }
 }

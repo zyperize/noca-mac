@@ -21,8 +21,7 @@ struct ModelSettings: View {
                 if !now && custom { modelID = ""; field = ""; changed() }
             }
             if !mine {
-                Toggle("Use the trained router", isOn: $adapter).onChange(of: adapter) { _, _ in changed() }
-                Text("A small classifier trained to pick the right tool. Turn off to ask the plain 1.7B instead.").font(.caption).foregroundStyle(.secondary)
+                Toggle("Use the trained router to pick tools", isOn: $adapter).onChange(of: adapter) { _, _ in changed() }
             } else {
                 TextField("Hugging Face MLX repo or folder", text: $field, prompt: Text("mlx-community/Qwen3-4B-4bit"))
                     .onSubmit(apply)
@@ -34,7 +33,7 @@ struct ModelSettings: View {
                         if panel.runModal() == .OK, let url = panel.url { field = url.path }
                     }.disabled(working)
                 }
-                Text("Custom models run without the trained router, so tool routing may be less accurate. Keep it near 2 GB or less on an 8 GB Mac. Nothing is downloaded until you press the button.")
+                Text("No trained router for custom models. Keep it under 2 GB on an 8 GB Mac.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             if !status.isEmpty { Text(status).font(.caption).textSelection(.enabled) }
@@ -72,7 +71,7 @@ struct ModelSettings: View {
     }
 }
 
-/// Tools ▸ Auto mode. Off by default; turning it on shows a warning first.
+/// Tools ▸ Auto mode. On by default; turning it back on shows a warning first.
 struct AutoModeSetting: View {
     @AppStorage("autoMode") private var on = true
     @AppStorage("askCookies") private var askCookies = false
@@ -82,11 +81,7 @@ struct AutoModeSetting: View {
             get: { UserDefaults.standard.string(forKey: "brainURL") ?? "" }, set: { UserDefaults.standard.set($0.trimmingCharacters(in: .whitespaces), forKey: "brainURL") }))
         Text("When set, the text of the window you ask about is sent to that machine. Leave empty to keep everything on this Mac.").font(.caption).foregroundStyle(.secondary)
         Toggle("Bring apps and pages to the front while working", isOn: $stealFocus)
-        Text("Off (recommended): NOCA works in the background, with its own browser, and only bounces its Dock icon when it needs you. To park NOCA on its own desktop, right-click its Dock icon ▸ Options ▸ Assign To ▸ This Desktop.")
-            .font(.caption).foregroundStyle(.secondary)
-        Toggle("Ask me before answering cookie banners", isOn: $askCookies)
-        Text("Off: NOCA clicks “Reject all” (the most private choice) on Google’s cookie page in its own browser.")
-            .font(.caption).foregroundStyle(.secondary)
+        Toggle("Ask before answering cookie banners (otherwise “Reject all”)", isOn: $askCookies)
         Toggle("Auto mode: never ask for approval", isOn: Binding(get: { on }, set: { want in
             guard want else { on = false; return }
             let alert = NSAlert()
@@ -97,7 +92,7 @@ struct AutoModeSetting: View {
             alert.addButton(withTitle: "Cancel")
             on = alert.runModal() == .alertFirstButtonReturn
         }))
-        Text("On by default. Skips every confirmation prompt and lets file tools reach your home folder (never hidden folders or Library). macOS privacy prompts (Microphone, Automation, Accessibility) still come from the system.")
+        Text("Skips confirmation prompts and lets file tools reach your home folder, never hidden folders or Library.")
             .font(.caption).foregroundStyle(.secondary)
     }
 }
@@ -156,26 +151,26 @@ struct ChoiceCards: View {
     @ObservedObject var session: Session
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(session.question).font(.largeTitle.bold())
+            Text(session.question).font(.title.weight(.semibold))
             ScrollView {
-                VStack(spacing: 14) {
+                VStack(spacing: 0) {
                     ForEach(session.choices) { c in
                         Button {
                             session.choices = []
                             session.send(c.command)
                         } label: {
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text(c.title).font(.title2.bold()).multilineTextAlignment(.leading)
-                                if !c.detail.isEmpty { Text(c.detail).font(.headline).foregroundStyle(.secondary) }
-                                Text(c.summary).font(.title3).multilineTextAlignment(.leading).lineLimit(5)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(c.title).font(.title3.weight(.medium)).multilineTextAlignment(.leading)
+                                if !c.detail.isEmpty { Text(c.detail).foregroundStyle(.secondary) }
+                                Text(c.summary).multilineTextAlignment(.leading).lineLimit(5)
                             }
-                            .frame(maxWidth: .infinity, alignment: .leading).padding(18)
-                            .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 16))
+                            .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 12).contentShape(Rectangle())
                         }.buttonStyle(.plain)
+                        Divider()
                     }
                 }
             }
             HStack { Spacer(); Button("Cancel") { session.choices = [] }.keyboardShortcut(.cancelAction).controlSize(.large) }
-        }.padding(24).frame(width: 620, height: 640)
+        }.padding(24).frame(width: 520, height: 500)
     }
 }

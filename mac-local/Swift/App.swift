@@ -301,14 +301,14 @@ struct Home: View {
         VStack(spacing: 0) {
             if session.messages.isEmpty {
                 Spacer()
-                Image(systemName: "waveform.circle.fill").font(.system(size: 60)).foregroundStyle(accent.gradient)
-                Text("What can I help with?").font(.system(size: 29, weight: .semibold)).padding(.top, 12)
-                Text("Type a request or dictate a message.").foregroundStyle(.secondary).padding(.top, 6)
-                HStack(spacing: 10) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("What can I help with?").font(.system(size: 28, weight: .semibold)).padding(.bottom, 14)
                     suggestion("Find flights", "airplane", nil)
+                    Divider()
                     suggestion("Visible apps", "macwindow.on.rectangle", "windows")
+                    Divider()
                     suggestion("Browser", "globe", "showWeb")
-                }.padding(.top, 26).disabled(session.locked)
+                }.frame(maxWidth: 420).padding(.horizontal, 24).disabled(session.locked)
                 Spacer()
             } else {
                 ScrollViewReader { proxy in
@@ -316,7 +316,8 @@ struct Home: View {
                         LazyVStack(alignment: .leading, spacing: 20) {
                             ForEach(session.messages) { item in
                                 Text(item.text).textSelection(.enabled).font(.body).lineSpacing(4)
-                                    .padding(13).background(item.user ? accent.opacity(0.13) : Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 16))
+                                    .padding(.horizontal, item.user ? 13 : 0).padding(.vertical, item.user ? 9 : 0)
+                                    .background(item.user ? accent.opacity(0.13) : .clear, in: RoundedRectangle(cornerRadius: 12))
                                     .frame(maxWidth: .infinity, alignment: item.user ? .trailing : .leading).id(item.id)
                             }
                         }.padding(24)
@@ -369,14 +370,16 @@ struct Home: View {
                         Image(systemName: "arrow.up.circle.fill").font(.system(size: 31))
                     }.buttonStyle(.plain).foregroundStyle(accent).disabled(session.locked || session.draft.isEmpty).help("Send")
                 }
-            }.padding(16).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22))
-                .overlay(RoundedRectangle(cornerRadius: 22).stroke(.quaternary)).padding(.horizontal, 24)
-            Text("\(UserDefaults.standard.string(forKey: "modelID").flatMap { $0.isEmpty ? nil : $0.split(separator: "/").last.map(String.init) } ?? "Qwen3 1.7B")  ·  MLX    /    Whisper English    /    Web requests go online")
+            }.padding(16).background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 14))
+                .overlay(RoundedRectangle(cornerRadius: 14).stroke(.quaternary)).padding(.horizontal, 24)
+            Text("\(UserDefaults.standard.string(forKey: "modelID").flatMap { $0.isEmpty ? nil : $0.split(separator: "/").last.map(String.init) } ?? "Qwen3 1.7B") on this Mac. Web requests go online.")
                 .font(.caption).foregroundStyle(.secondary).padding(14)
         }.onAppear { typing = true }
     }
     func suggestion(_ title: String, _ symbol: String, _ tool: String?) -> some View {
-        Button { session.send(title, tool: tool) } label: { Label(title, systemImage: symbol) }.controlSize(.large)
+        Button { session.send(title, tool: tool) } label: {
+            Label(title, systemImage: symbol).frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10).contentShape(Rectangle())
+        }.buttonStyle(.plain)
     }
 }
 
@@ -390,7 +393,7 @@ struct Tools: View {
                 Button("Replay the how-to tour") { NotificationCenter.default.post(name: .init("showTour"), object: nil) }
             }
             Section("AI model") { ModelSettings() }
-            Section("Permissions") { PermissionsPanel(); Divider(); AutoModeSetting() }
+            Section("Permissions") { PermissionsPanel(); AutoModeSetting() }
             Section("For other apps") { RemoteSetting(session: session) }
             Section("Attention") { NotificationSetting() }
             Section("NOCA command line") {

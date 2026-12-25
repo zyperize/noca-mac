@@ -278,12 +278,12 @@ struct BrowserPanel: View {
             HStack {
                 Button {
                     browser.webView.goBack()
-                } label: { Image(systemName: "chevron.left") }
+                } label: { Image(systemName: "chevron.left") }.accessibilityLabel("Back")
                 TextField("Search or enter an address", text: $browser.address)
                     .onSubmit { navigate() }
                 Button("Go") { navigate() }
                 Button { if let url = browser.webView.url { Task { try? await SafariTools.open(url) } } } label: { Image(systemName: "safari") }
-                    .help("Open this page in Safari")
+                    .help("Open this page in Safari").accessibilityLabel("Open this page in Safari")
 
             }
             if browser.loading { ProgressView().controlSize(.small) }
@@ -293,6 +293,11 @@ struct BrowserPanel: View {
             BrowserWebView(browser: browser)
                 .id(ObjectIdentifier(browser))
                 .frame(minHeight: 160)
+                .overlay {
+                    if browser.address.isEmpty && !browser.loading {
+                        ContentUnavailableView("No page open", systemImage: "globe", description: Text("Type an address or a search above."))
+                    }
+                }
         }
     }
     private func navigate() {
@@ -366,7 +371,7 @@ struct WebWorkspace: View {
                     Button("Explore") { explore() }.disabled(goal.isEmpty)
                     Toggle("Use Safari", isOn: $session.useSafari).toggleStyle(.switch).controlSize(.small)
                     Button("Summarize") { session.send("Summarize browser page"); session.page = "Assistant" }
-                    Button { session.resetBrowser() } label: { Image(systemName: "trash") }.help("Close page and clear saved browser data")
+                    Button { session.resetBrowser() } label: { Image(systemName: "trash") }.help("Close page and clear saved browser data").accessibilityLabel("Clear browser data")
                 }
                 if session.currentTrip?.safari == false {
                     Button("Read fares") { session.send("Read fares"); session.page = "Assistant" }

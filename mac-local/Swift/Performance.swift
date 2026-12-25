@@ -106,8 +106,7 @@ struct PerformancePanel: View {
         ByteCountFormatter.string(fromByteCount: Int64(value), countStyle: .memory)
     }
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Performance").font(.headline)
+        Group {
             LabeledContent("Memory pressure", value: performance.pressure)
                 .foregroundStyle(performance.highPressure ? Color.orange : Color.primary)
             LabeledContent("App resident memory", value: bytes(performance.appMemory))

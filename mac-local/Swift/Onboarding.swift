@@ -10,7 +10,7 @@ struct Onboarding: View {
     private struct Step { let icon: String; let title: String; let body: String; let button: String?; let url: String?; var panel = false }
     private let steps: [Step] = [
         Step(icon: "sparkles", title: "Welcome to NOCA Mac",
-             body: "A voice-controlled assistant. The AI model and dictation run on this Mac, with no accounts or telemetry. Web searches and page visits go to the sites you use, like any browser. NOCA acts without asking (Auto mode is on; switch it off under Tools ▸ Permissions). Paying, sending, deleting and password fields are always left to you, and hidden folders like .ssh and Library are never opened on their own.", button: nil, url: nil),
+             body: "The model and dictation run on this Mac. No accounts, no telemetry. Web visits go to the sites you use.\n\nNOCA acts without asking: Auto mode is on (Tools ▸ Permissions). Paying, sending, deleting and passwords are always left to you.", button: nil, url: nil),
         Step(icon: "lock.shield.fill", title: "Turn on permissions",
              body: "I’ll ask macOS for everything at once. Click Allow on each pop-up, then flip NOCA Mac on in the Settings page I open. NOCA restarts itself afterwards, and after that it won’t ask again. You can revisit this under Tools ▸ Permissions.", button: nil, url: nil, panel: true),
         Step(icon: "safari", title: "Safari (optional)",
@@ -27,7 +27,7 @@ struct Onboarding: View {
         let s = steps[step]
         VStack(spacing: 16) {
             Image(systemName: s.icon).font(.system(size: 40)).foregroundStyle(accent)
-            Text(s.title).font(.title2.bold())
+            Text(s.title).font(.title2.weight(.semibold))
             Text(s.body).multilineTextAlignment(.center).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             if s.panel { PermissionsPanel(auto: true).padding(.top, 4) }
             if let label = s.button {

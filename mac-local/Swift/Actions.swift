@@ -198,7 +198,6 @@ struct ActionList: View {
     ]
     var body: some View {
         List {
-            Text("Pick a command to edit it in the assistant. Return runs it.").foregroundStyle(.secondary)
             ForEach(groups, id: \.0) { group in
                 Section(group.0) {
                     ForEach(group.1, id: \.self) { example in
@@ -209,7 +208,6 @@ struct ActionList: View {
                             HStack {
                                 Text(example)
                                 Spacer()
-                                Image(systemName: "arrow.up.left").foregroundStyle(.secondary)
                             }.contentShape(Rectangle())
                         }.buttonStyle(.plain)
                     }
@@ -222,23 +220,24 @@ struct ActionList: View {
 struct ActivityPanel: View {
     @ObservedObject var session: Session
     var body: some View {
-        VStack(alignment: .leading) {
-            PerformancePanel(performance: session.performance, checkModel: { Task { await session.checkModel() } })
-            HStack {
-                Text("Recent actions").font(.headline)
-                Spacer()
+        Form {
+            Section("Performance") {
+                PerformancePanel(performance: session.performance, checkModel: { Task { await session.checkModel() } })
                 Button("Unload model") { session.unload() }.disabled(session.locked)
-                Button("Clear") { session.history.removeAll() }
             }
-            List(session.history) { event in
-                HStack {
-                    Text(event.time, style: .time).foregroundStyle(.secondary)
-                    Text(event.label)
-                    Spacer()
-                    Text(String(format: "%.2f s", event.seconds)).monospacedDigit()
+            Section("Recent actions") {
+                if session.history.isEmpty { Text("Nothing yet. What you ask for shows up here.").foregroundStyle(.secondary) }
+                ForEach(session.history) { event in
+                    HStack {
+                        Text(event.time, style: .time).foregroundStyle(.secondary)
+                        Text(event.label)
+                        Spacer()
+                        Text(String(format: "%.2f s", event.seconds)).monospacedDigit()
+                    }
                 }
-            }.overlay { if session.history.isEmpty { Text("No actions yet").foregroundStyle(.secondary) } }
-        }.padding(20)
+                if !session.history.isEmpty { Button("Clear") { session.history.removeAll() } }
+            }
+        }.formStyle(.grouped)
     }
 }
 
@@ -311,7 +310,7 @@ struct ActivityPanel: View {
             if let m = body.range(of: #"[$€£]\s*\d[\d,]*"#, options: .regularExpression),
                let v = Double(body[m].filter { $0.isNumber }) { prices.append((trip.to, v)) }
             _ = last
-            sections.append("✈ \(trip.from) → \(trip.to)\n" + body)
+            sections.append("\(trip.from) → \(trip.to)\n" + body)
         }
         page = "Assistant"
         var reply = sections.joined(separator: "\n\n\n")

@@ -141,7 +141,7 @@ struct FlightForm: View {
     @Environment(\.dismiss) var dismiss
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Label("Search flights", systemImage: "airplane").font(.title2.bold())
+            Label("Search flights", systemImage: "airplane").font(.title2.weight(.semibold))
             Text(trip.source).foregroundStyle(.secondary).lineLimit(3)
             HStack {
                 TextField("Departure city or airport", text: $trip.from)

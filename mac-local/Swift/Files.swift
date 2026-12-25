@@ -313,45 +313,59 @@ struct FilesPanel: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Button("Add folder") { files.chooseFolder() }
+                Spacer()
                 Button("Undo") { files.perform { try files.undo() } }
             }
             ForEach(files.roots, id: \.self) { root in
                 HStack {
-                    Text(root.path).lineLimit(1)
+                    Text(root.path).lineLimit(1).truncationMode(.middle)
                     Spacer()
                     Button("Organize") { files.perform { try files.organize(root) } }
                     Button("Revoke") { files.revoke(root) }
                 }
             }
             HStack {
-                TextField("Filename search", text: $query)
+                TextField("Filename search", text: $query).onSubmit { files.perform { try files.search(query) } }
                 Button("Search") { files.perform { try files.search(query) } }
             }
             List(files.results, id: \.self, selection: $selected) { url in
-                Text(url.path).lineLimit(1).tag(url)
+                Text(url.path).lineLimit(1).truncationMode(.middle).tag(url)
             }.frame(minHeight: 100)
-            HStack {
-                Button("Preview") { if let selected { files.perform { _ = try files.read(selected) } } }
-                Button("Reveal") { if let selected { files.perform { try files.reveal(selected) } } }
-                Button("Trash") { if let selected { files.perform { try files.action("trash", selected) } } }
-            }.disabled(selected == nil)
-            TextField("Destination absolute path", text: $destination)
-            HStack {
-                ForEach(["copy", "move", "rename"], id: \.self) { kind in
-                    Button(kind.capitalized) {
-                        if let selected { files.perform { try files.action(kind, selected, URL(fileURLWithPath: destination)) } }
-                    }
+            .overlay {
+                if files.results.isEmpty {
+                    ContentUnavailableView("No files listed", systemImage: "folder", description: Text("Search by name, or add a folder first."))
                 }
-            }.disabled(selected == nil || destination.isEmpty)
-            TextField("New file text", text: $contents)
-            Button("Create at destination") {
-                files.perform {
-                    guard destination.hasPrefix("/") else { throw NSError(domain: "Files", code: 1, userInfo: [NSLocalizedDescriptionKey: "Use an absolute destination path."]) }
-                    try files.create(contents, at: URL(fileURLWithPath: destination))
+            }
+            if selected != nil {
+                HStack {
+                    Button("Preview") { if let selected { files.perform { _ = try files.read(selected) } } }
+                    Button("Reveal") { if let selected { files.perform { try files.reveal(selected) } } }
+                    Button("Trash") { if let selected { files.perform { try files.action("trash", selected) } } }
                 }
-            }.disabled(destination.isEmpty)
-            ScrollView { Text(files.preview).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }.frame(maxHeight: 160)
-            Text(files.status).font(.caption)
+            }
+            DisclosureGroup("Copy, move or create") {
+                VStack(alignment: .leading, spacing: 8) {
+                    TextField("Destination absolute path", text: $destination)
+                    HStack {
+                        ForEach(["copy", "move", "rename"], id: \.self) { kind in
+                            Button(kind.capitalized) {
+                                if let selected { files.perform { try files.action(kind, selected, URL(fileURLWithPath: destination)) } }
+                            }
+                        }
+                    }.disabled(selected == nil || destination.isEmpty)
+                    TextField("New file text", text: $contents)
+                    Button("Create at destination") {
+                        files.perform {
+                            guard destination.hasPrefix("/") else { throw NSError(domain: "Files", code: 1, userInfo: [NSLocalizedDescriptionKey: "Use an absolute destination path."]) }
+                            try files.create(contents, at: URL(fileURLWithPath: destination))
+                        }
+                    }.disabled(destination.isEmpty)
+                }
+            }
+            if !files.preview.isEmpty {
+                ScrollView { Text(files.preview).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }.frame(maxHeight: 160)
+            }
+            if !files.status.isEmpty { Text(files.status).font(.caption) }
         }
     }
 }

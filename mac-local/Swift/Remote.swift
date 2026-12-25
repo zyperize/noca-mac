@@ -141,7 +141,7 @@ struct RemoteSetting: View {
     @AppStorage("remoteEnabled") private var on = false
     var body: some View {
         Toggle("Let other apps and agents call NOCA", isOn: $on).onChange(of: on) { _, _ in RemoteServer.shared.apply(session) }
-        Text("Off by default. On: a local-only API on this Mac, protected by a private token in your Library folder. Requests run like typed ones, so approvals and blocks still apply. Use `python3 mac-local/noca_remote.py \"open youtube\"` or add `--mcp` to run it as an MCP server for Claude or Codex.")
+        Text("A local API on this Mac, protected by a private token. Approvals and blocks still apply. Command line: `python3 mac-local/noca_remote.py`")
             .font(.caption).foregroundStyle(.secondary)
     }
 }

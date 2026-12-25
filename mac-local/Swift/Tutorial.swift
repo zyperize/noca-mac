@@ -35,7 +35,7 @@ struct Tutorial: View {
         let p = pages[page]
         VStack(spacing: 16) {
             Image(systemName: p.icon).font(.system(size: 42)).foregroundStyle(accent)
-            Text(p.title).font(.title.bold())
+            Text(p.title).font(.title.weight(.semibold))
             Text(p.body).font(.title3).multilineTextAlignment(.center).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             VStack(spacing: 8) {
                 ForEach(p.tries, id: \.self) { t in
@@ -43,7 +43,7 @@ struct Tutorial: View {
                         session.draft = t
                         shown = false
                     } label: {
-                        HStack { Text("“\(t)”").font(.body); Spacer(); Text("Try it").font(.callout.bold()) }
+                        HStack { Text("“\(t)”").font(.body); Spacer(); Text("Try it").font(.callout).foregroundStyle(accent) }
                             .padding(.horizontal, 14).padding(.vertical, 10)
                             .background(.quaternary.opacity(0.6), in: RoundedRectangle(cornerRadius: 10))
                     }.buttonStyle(.plain)

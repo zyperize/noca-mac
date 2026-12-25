@@ -63,7 +63,7 @@ struct PermissionsPanel: View {
             HStack {
                 Button(working ? "Asking macOS…" : "Turn on everything") { Self.askAll(perms.map { ($0.granted, $0.request, $0.pane) }) { working = $0 } }
                     .buttonStyle(.borderedProminent).disabled(working)
-                Text("Fires every request at once. Click Allow on each macOS pop-up; I’ll then open the Settings page for any that need a switch.")
+                Text("Click Allow on each macOS pop-up.")
                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             ForEach(perms) { p in
