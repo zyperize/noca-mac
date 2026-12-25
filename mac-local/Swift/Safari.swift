@@ -24,7 +24,7 @@ enum SafariTools {
                     set ti to 0
                     repeat with t in tabs of w
                         set ti to ti + 1
-                        set output to output & wi & "." & ti & " " & (name of t) & " — " & (URL of t) & linefeed
+                        set output to output & wi & "." & ti & " " & (name of t) & " · " & (URL of t) & linefeed
                     end repeat
                 end repeat
                 return output

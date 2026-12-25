@@ -314,7 +314,7 @@ struct ActivityPanel: View {
             sections.append("✈ \(trip.from) → \(trip.to)\n" + body)
         }
         page = "Assistant"
-        var reply = sections.joined(separator: "\n\n———\n\n")
+        var reply = sections.joined(separator: "\n\n\n")
         if prices.count > 1, let best = prices.min(by: { $0.1 < $1.1 }) { reply += "\n\nCheapest of these right now: " + best.0 + "." }
         let what = base.roundTrip ? "return, 1 adult" : "one way, 1 adult"
         reply += "\n\nWhat I assumed: " + what + "; " + base.assumed + ". I haven’t booked anything; check the details on the site first."
