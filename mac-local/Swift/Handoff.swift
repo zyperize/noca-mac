@@ -43,7 +43,9 @@ struct NeedsUser: LocalizedError, Identifiable {
         let first = text.prefix(800).lowercased()
         let login = ["accounts.google.com","login.microsoftonline.com","appleid.apple.com"].contains(host) ||
             url.path.range(of: #"(?i)/(sign-?in|log-?in|captcha|challenge)(/|$)"#, options: .regularExpression) != nil
-        let verify = first.contains("verify you are human") || first.contains("unusual traffic") || first.contains("checking your browser")
+        let verify = first.contains("verify you are human") || first.contains("unusual traffic") || first.contains("checking your browser") ||
+            // Cloudflare's "are you human" page. NOCA never answers it: the person does.
+            first.hasPrefix("just a moment") || first.contains("performing security verification")
         let consent = host == "consent.google.com" || first.contains("before you continue to google")
         guard login || verify || consent else { return nil }
         let task = consent ? "Review the consent options" : (verify ? "Complete the verification" : "Sign in directly")

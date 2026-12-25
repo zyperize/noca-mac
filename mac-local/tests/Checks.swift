@@ -87,6 +87,9 @@ import Foundation
         precondition(NeedsUser.challenge(URL(string: "https://consent.google.com/")!, text: "", safari: false)?.target == .browser)
         precondition(NeedsUser.challenge(URL(string: "https://example.com/login")!, text: "", safari: true)?.target == .safari)
         precondition(NeedsUser.challenge(URL(string: "https://example.com")!, text: "Sign in", safari: false) == nil)
+        for blocked in ["Just a moment...\n", "Sushi\nwww.example.com\nPerforming security verification"] {
+            precondition(NeedsUser.challenge(URL(string: "https://example.com/foods")!, text: blocked, safari: false)?.target == .browser)
+        }
         trip.datesChecked = true
         precondition(trip.ready)
         let df = DateFormatter()

@@ -129,7 +129,7 @@ final class WebTools: NSObject, ObservableObject, WKNavigationDelegate, WKUIDele
               let url = URL(string: raw), Self.allowed(url), let text = data["text"] as? String else {
             throw Failure.noPage
         }
-        if let reason = NeedsUser.challenge(url, text: text, safari: false) { throw reason }
+        if let reason = NeedsUser.challenge(url, text: (webView.title ?? "") + "\n" + text, safari: false) { throw reason }
         return (url, text)
     }
 
