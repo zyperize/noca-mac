@@ -25,6 +25,8 @@ def handle(data):
     if "audio" in data:
         return {"draft": a.transcribe(data["audio"])}
     request = data.get("text", "")[:2000]
+    if data.get("mode") == "brain":  # screen text for the local model; bounded like every other input
+        return {"text": a.generate(data.get("system", "")[:2000], data.get("text", "")[:6000], 220)}
     if data.get("mode") == "health":
         return {"text": a.health()}
     if data.get("mode") == "plan":

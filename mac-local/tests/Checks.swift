@@ -14,6 +14,20 @@ import Foundation
             precondition(Intent.direct(Commands.normalize(request)) == nil)
         }
         precondition(Spoken.parse("stop") == .stop && Spoken.parse("Wait, stop!") == .stop && Spoken.parse("never mind") == .stop)
+        for request in ["Stop. Stop. Stop.", "Sky, stop it!", "no, no, stop", "forget it", "stop playing"] { precondition(Spoken.parse(request) == .stop, request) }
+        precondition(Spoken.parse("no no no") == nil && Spoken.parse("stop the music") == nil)
+        for request in ["order me food", "plan my trip to Japan", "play some music", "make something cool", "watch mrbeast"] {
+            let ask = Ask.first(request)
+            precondition(ask != nil && ask!.choices.allSatisfy { Ask.first($0.command) == nil && Spoken.parse($0.command) == nil }, request)
+        }
+        for request in ["order me a pizza", "watch jynxzi stream", "watch mrbeast on twitch", "play despacito", "what time is it"] { precondition(Ask.first(request) == nil, request) }
+        precondition(Agent.parse("what's on my screen?") == Agent.Job(goal: "what's on my screen", question: true))
+        precondition(Agent.parse("summarize this window") != nil && Agent.parse("do: make this bold in TextEdit")?.question == false)
+        for request in ["what's this", "read notes.txt", "do:", "what's the weather"] { precondition(Agent.parse(request) == nil, request) }
+        precondition(Agent.step("<think>{}</think> sure {\"action\":\"press\",\"target\":\"Bold\"}") == Agent.Step(action: "press", target: "Bold"))
+        for label in ["Send", "Run", "OK", "Share…", "Empty Trash", "Allow"] { precondition(Agent.refuses(label), label) }
+        for label in ["Bold", "New Window", "7", "Next"] { precondition(!Agent.refuses(label), label) }
+        precondition(Agent.step("no json here") == nil && Agent.keys["return"] == nil && Agent.off.contains("terminal"))
         precondition(Spoken.parse("what are you doing?") == .status && Spoken.parse("what’s this") == .explain)
         precondition(Spoken.parse("point to the Send button in Mail") == .point(name: "Send", app: "Mail"))
         precondition(Spoken.parse("where is the share button") == .point(name: "share", app: nil))

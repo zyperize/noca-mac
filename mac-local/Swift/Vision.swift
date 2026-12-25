@@ -17,7 +17,7 @@ enum Ocr {
         return try await Task.detached { try find(label, app) }.value
     }
 
-    private static func find(_ label: String, _ app: String) throws -> String {
+    private static func capture(_ app: String) throws -> (image: CGImage, window: (id: Int, pid: pid_t, rect: CGRect))? {
         let all = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
         let wins = all.compactMap { w -> (id: Int, pid: pid_t, rect: CGRect)? in
             guard (w[kCGWindowOwnerName as String] as? String)?.lowercased() == app.lowercased(),
@@ -28,7 +28,7 @@ enum Ocr {
             return (id, pid, r)
         }
         guard let win = wins.max(by: { $0.rect.width * $0.rect.height < $1.rect.width * $1.rect.height }) else {
-            return "I couldn’t see a window for \(app) on this desktop."
+            return nil
         }
         let file = NSTemporaryDirectory() + "noca-ocr-\(UUID().uuidString).png"
         defer { try? FileManager.default.removeItem(atPath: file) }
@@ -37,8 +37,23 @@ enum Ocr {
         p.arguments = ["-x", "-o", "-l\(win.id)", file]
         try p.run(); p.waitUntilExit()
         guard let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: file) as CFURL, nil),
-              let img = CGImageSourceCreateImageAtIndex(src, 0, nil) else { return "I couldn’t read the \(app) window." }
+              let img = CGImageSourceCreateImageAtIndex(src, 0, nil) else { return nil }
 
+        return (img, win)
+    }
+
+    /// The words visible in an app's window, for reading screens Accessibility can't describe. Empty without Screen Recording.
+    static func read(_ app: String) -> [String] {
+        guard CGPreflightScreenCaptureAccess(), let shot = try? capture(app) else { return [] }
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        try? VNImageRequestHandler(cgImage: shot.image).perform([request])
+        return (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }
+    }
+
+    private static func find(_ label: String, _ app: String) throws -> String {
+        guard let shot = try capture(app) else { return "I couldn’t see a window for \(app) on this desktop." }
+        let img = shot.image, win = shot.window
         let want = label.trimmingCharacters(in: .whitespaces).lowercased()
         // Light-on-dark keys (Calculator) are missed on the raw image; an inverted 2x copy reads them. Boxes are normalized, so any copy maps back.
         let ci = CIImage(cgImage: img), ctx = CIContext()

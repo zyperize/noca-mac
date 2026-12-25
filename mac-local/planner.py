@@ -104,7 +104,7 @@ ORDER = re.compile(r"^(?:(?:please|can you|can u|could you|would you|do|yo|bro)\
 PLAY = re.compile(r"^(?:play|put on|watch|pull up)\s+(.+?)\s+(?:on|in|from|at)\s+(?:yt|youtube)\s*$|^(?:play|put on|watch)\s+(.+)$", re.I)
 
 
-BEAT = re.compile(r"^(?:make|create|cook(?: me)?(?: up)?|produce|generate|build|compose)(?: me)?(?: a| an| some| another)?(?:(?! (?:note|document|doc|e-?mail|message|folder|file|playlist)\b) [\w-]+){0,4}? (?:beat|instrumental|song|drum (?:loop|pattern|beat))s?\b", re.I)
+BEAT = re.compile(r"^(?:make|create|cook(?: me)?(?: up)?|produce|generate|build|compose)(?: me)?(?: in (?:fl studio|garageband))?(?: a| an| some| another)?(?:(?! (?:note|document|doc|e-?mail|message|folder|file|playlist)\b) [\w-]+){0,6}? (?:beat|instrumental|song|drum (?:loop|pattern|beat|track))s?\b", re.I)
 
 
 def text_arg(q):
@@ -121,9 +121,22 @@ def text_arg(q):
     return name + ' | ' + (rest and assistant.generate("The user is texting " + name + ". Write ONLY the text message the user should send, casual, 1-3 sentences, no quotes, no commentary. Never claim it was sent.", "What the user wants the message to do: " + rest, 96).strip(' "\n'))
 
 
+STREAM = re.compile(r"^(?:watch|open(?: up)?|pull up|put on|play|go to)\s+(?!(?:a|an|the|my|this|that|some)\b)([\w' ]{2,40}?)(?:'s)?(?:\s+(?:live ?stream|stream|live)(?:\s+on\s+(twitch|kick))?|\s+on\s+(twitch|kick))$", re.I)
+NOT_MEDIA = re.compile(r"^(?:it|that|this|them|pause|next|with|along|around|chess|tetris|a game|the game|my game|games?)\b", re.I)
+
+
+def stream_url(q):
+    """'watch jynxzi stream' -> his channel page. Twitch unless Kick is named."""
+    m = STREAM.match(re.sub(FILLER, '', q.strip(' .?!'), flags=re.I))
+    if not m:
+        return ''
+    name = re.sub(r"[^a-z0-9_]", '', m.group(1).lower())
+    return 'https://' + ('kick.com/' if (m.group(2) or m.group(3) or '').lower() == 'kick' else 'www.twitch.tv/') + name if name else ''
+
+
 def play_arg(q):
     m = PLAY.match(re.sub(FILLER, '', q.strip(' .?!'), flags=re.I))
-    if not m or not re.search(r'\b(?:yt|youtube)\b', q, re.I):
+    if not m or stream_url(q) or NOT_MEDIA.match(m.group(1) or m.group(2)):
         return ''
     return re.sub(r'\s+(?:on|in|from)\s+(?:yt|youtube)$', '', m.group(1) or m.group(2), flags=re.I).strip()
 
@@ -143,8 +156,11 @@ SETTINGS = {'wi-?fi': 'wifi-settings-extension', 'bluetooth': 'BluetoothSettings
 
 def site_arg(q):
     """URL for 'open youtube', 'go to apple.com', 'open wifi settings'; '' otherwise."""
+    if stream_url(q):
+        return stream_url(q)
     t = re.sub(FILLER, '', q.strip(' .?!'), flags=re.I)
-    m = re.fullmatch(r'(?:open|go to|visit|pull up|take me to|bring up|show)\s+(?:the |my )?(.+?)(?:\s+(?:website|site|page))?', t, re.I)
+    t = re.sub(r'\s+in (?:my |the )?(?:browser|safari)$', '', t, flags=re.I)
+    m = re.fullmatch(r'(?:open(?: up)?|go to|visit|pull up|take me to|bring up|show)\s+(?:the |my )?(.+?)(?:\s+(?:website|site|page))?', t, re.I)
     if not m:
         return ''
     name = m.group(1).strip().lower()

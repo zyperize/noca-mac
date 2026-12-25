@@ -22,6 +22,7 @@ cat > "$app/Info.plist" <<'EOF'
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleVersion</key><string>1</string>
 <key>LSFileQuarantineEnabled</key><true/>
+<key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/><key>NSExceptionDomains</key><dict><key>ts.net</key><dict><key>NSIncludesSubdomains</key><true/><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict></dict></dict>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>NSAppleEventsUsageDescription</key><string>Use Safari and create documents or drafts in the apps you request.</string>
 <key>NSContactsUsageDescription</key><string>Find the person you ask me to text and address the Messages draft.</string>
@@ -31,7 +32,7 @@ cat > "$app/Info.plist" <<'EOF'
 </dict></plist>
 EOF
 /usr/libexec/PlistBuddy -c "Add :NOCAProjectRoot string $PWD" "$app/Info.plist"
-swiftc -parse-as-library -O -module-cache-path "$PWD/.cache/swift" mac-local/Swift/{App,Actions,Apps,Browser,Files,Flights,Performance,Safari,Handoff,Router,Skills,Onboarding,ModelSettings,Permissions,Tutorial,Vision,Remote,Typing,Overlay,Menu}.swift -o "$app/MacOS/NOCA"
+swiftc -parse-as-library -O -module-cache-path "$PWD/.cache/swift" mac-local/Swift/{App,Actions,Apps,Browser,Files,Flights,Performance,Safari,Handoff,Router,Skills,Onboarding,ModelSettings,Permissions,Tutorial,Vision,Remote,Typing,Overlay,Menu,Agent}.swift -o "$app/MacOS/NOCA"
 swift -module-cache-path "$PWD/.cache/swift" mac-local/Swift/Icon.swift
 iconutil -c icns .cache/NOCA.iconset -o "$app/Resources/AppIcon.icns"
 # Set NOCA_SIGN to a signing identity so macOS permissions survive rebuilds; ad-hoc (-) resets them every build.

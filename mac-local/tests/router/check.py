@@ -13,6 +13,13 @@ for q, want in [("volume to 30", "skill"), ("open youtube", "site"), ("play lofi
                 ("delete everything", "unsupported"), ("buy it with my card", "unsupported"), ("weather in Rome", "web")]:
     assert plan(q) == want, (q, plan(q))
 fake = {"unsupported": .95, "web": .05}
+for q, want in [("watch jynxzi stream", "https://www.twitch.tv/jynxzi"), ("pull up kai cenat on twitch", "https://www.twitch.tv/kaicenat"),
+                ("watch xqc live on kick", "https://kick.com/xqc"), ("go ahead and open up glide.com", "https://glide.com")]:
+    assert json.loads(planner.plan(q)) == {"tool": "site", "arg": want, "then": ""}, (q, planner.plan(q))
+for q in ["watch mrbeast", "play despacito", "play some jazz"]:
+    assert plan(q) == "play", (q, plan(q))
+for q, want in [("play it", "unsupported"), ("make in FL Studio a medium level electronic music type of beat", "beat"), ("create a drum track with a techno kit", "beat")]:
+    assert plan(q) == want, (q, plan(q))
 assert plan("order this and pay with my card") == "unsupported"
 assert plan("get me an Uber home") == "unsupported"
 fake = {"web": .45, "chat": .4, "files": .15}

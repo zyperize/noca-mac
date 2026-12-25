@@ -83,7 +83,8 @@ struct Message: Identifiable {
 
 @MainActor final class Session: ObservableObject {
     @Published var webHits = [WebHit]()
-    @Published var choices = [Choice]()
+    @Published var choices = [Choice]() { didSet { if choices.isEmpty { question = "Pick one" } } }
+    @Published var question = "Pick one"
     var consentTries = 0
     @Published var messages = [Message]()
     @Published var draft = ""
@@ -159,13 +160,19 @@ guard !locked else {
         if tool == "showWeb" { page = "Browser"; return }
         messages.append(Message(text: prompt, user: true))
         if tool == nil { draft = "" }
-        var input = ["text": tool == nil ? (Intent.chain(prompt) ?? prompt) : prompt]
+        if tool == nil, let ask = Ask.first(prompt) {
+            question = ask.question
+            choices = ask.choices
+            respond(ask.question, speak: false)
+            return
+        }
+        var input = ["text": tool == nil && Agent.parse(prompt) == nil ? (Intent.chain(prompt) ?? prompt) : prompt]
         input["tool"] = tool
         run(input)
     }
 
     func run(_ input: [String:String], audio: URL? = nil) {
-        busy = audio == nil ? "Working locally…" : "Transcribing…"
+        busy = audio == nil ? "Thinking…" : "Transcribing…"
         idle?.cancel()
         let id = UUID()
         generation = id
@@ -208,7 +215,7 @@ guard !locked else {
                             // not a native command: let the router handle this step (skills, sites, etc.)
                             let reply = try await inferAction(part)
                             try await checkpoint()
-                            respond(reply)
+                            respond(reply, onScreenOnly: Agent.parse(part) != nil)
                             if n == parts.count - 1 { return }
                         }
                     }
@@ -216,7 +223,7 @@ guard !locked else {
                     if input["tool"] == nil {
                         let answer = try await inferAction(prompt)
                         try await checkpoint()
-                        respond(answer, speak:true)
+                        respond(answer, speak:true, onScreenOnly: Agent.parse(prompt) != nil)
                         return
                     }
                 }

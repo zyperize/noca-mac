@@ -15,7 +15,7 @@ enum Spoken: Equatable {
                   let m = re.firstMatch(in: q, range: NSRange(q.startIndex..., in: q)) else { return nil }
             return (1..<m.numberOfRanges).map { Range(m.range(at: $0), in: q).map { String(q[$0]) } ?? "" }
         }
-        if match("(?:wait[, ]+)?(?:stop|cancel|abort|never ?mind|hold on)(?: it| that| please| now| everything)?") != nil { return .stop }
+        if match("(?:(?:wait|no|sky)[,.! ]+)*(?:(?:stop|cancel|abort|never ?mind|forget it|hold on)(?: it| that| please| now| everything| playing)?[,.! ]*)+") != nil { return .stop }
         if match("(?:what are (?:you|u) doing|what(?:'s| is) happening|status|what are you up to)(?: right now| now)?") != nil { return .status }
         if match("(?:what(?:'s| is)(?: this| that)|explain (?:this|that)|what does (?:this|that)(?: button| thing)? do)(?: here| button| thing)?") != nil { return .explain }
         let kind = "(button|menu|tab|icon|field|box|option|setting|slider|knob)"

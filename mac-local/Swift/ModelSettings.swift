@@ -78,6 +78,9 @@ struct AutoModeSetting: View {
     @AppStorage("askCookies") private var askCookies = false
     @AppStorage("stealFocus") private var stealFocus = false
     var body: some View {
+        TextField("Bigger model for screen tasks (web address, optional)", text: Binding(
+            get: { UserDefaults.standard.string(forKey: "brainURL") ?? "" }, set: { UserDefaults.standard.set($0.trimmingCharacters(in: .whitespaces), forKey: "brainURL") }))
+        Text("When set, the text of the window you ask about is sent to that machine. Leave empty to keep everything on this Mac.").font(.caption).foregroundStyle(.secondary)
         Toggle("Bring apps and pages to the front while working", isOn: $stealFocus)
         Text("Off (recommended): NOCA works in the background, with its own browser, and only bounces its Dock icon when it needs you. To park NOCA on its own desktop, right-click its Dock icon ▸ Options ▸ Assign To ▸ This Desktop.")
             .font(.caption).foregroundStyle(.secondary)
@@ -104,12 +107,56 @@ struct Choice: Identifiable {
     let title: String, detail: String, summary: String, command: String
 }
 
+/// The think-first step: a request too vague to act on gets one question as cards.
+/// Written by hand on purpose: the 1.7B model repeats itself when asked to invent options.
+struct Ask {
+    let question: String, choices: [Choice]
+
+    static func first(_ text: String) -> Ask? {
+        let q = text.trimmingCharacters(in: CharacterSet(charactersIn: " .!?\n"))
+        func match(_ pattern: String) -> String? {
+            guard let re = try? NSRegularExpression(pattern: "^(?:(?:hey|ok|okay|yo|bro|pls|please|can you|can u|could you)[, ]+)*(?:" + pattern + ")(?: pls| please| for me)?$", options: .caseInsensitive),
+                  let m = re.firstMatch(in: q, range: NSRange(q.startIndex..., in: q)) else { return nil }
+            return m.numberOfRanges > 1 ? Range(m.range(at: 1), in: q).map { String(q[$0]) } ?? "" : ""
+        }
+        func card(_ title: String, _ detail: String, _ command: String) -> Choice {
+            Choice(title: title, detail: detail, summary: "Runs: \(command)", command: command)
+        }
+        if match("(?:order|get)(?: me)?(?: some| a)? (?:food|something(?: to eat)?|dinner|lunch|breakfast|takeout)") != nil {
+            return Ask(question: "What are you in the mood for?", choices: ["Pizza", "Sushi", "Burgers", "Thai food"].map { card($0, "Find delivery", "order \($0.lowercased())") })
+        }
+        if let place = match("(?:plan|help me plan)(?: me)?(?: a| my| our)? (?:trip|vacation|holiday) to ([\\w ]{2,40})") {
+            return Ask(question: "What should I look up first for \(place)?", choices: [
+                card("Flights", "Prices and times", "browser search flights to \(place)"),
+                card("Places to stay", "Hotels and areas", "browser search best places to stay in \(place)"),
+                card("Things to do", "What is worth seeing", "browser search things to do in \(place)")])
+        }
+        if match("(?:play|put on)(?: me)?(?: some)? (?:music|something|a song)") != nil {
+            return Ask(question: "What do you want to hear?", choices: ["Lofi", "Hip hop", "Pop hits", "Rock"].map { card($0, "On YouTube", "play \($0.lowercased()) on youtube") })
+        }
+        if match("make(?: me)? something(?: cool| fun)?") != nil {
+            return Ask(question: "What kind of thing?", choices: [
+                card("A beat", "MIDI file you can open", "make a trap beat"),
+                card("A story", "Written here", "chat: write a very short original story"),
+                card("Ideas", "A list to pick from", "chat: give me five fun project ideas")])
+        }
+        if let name = match("watch (?!(?:a|an|the|my|this|that|it|some|something)\\b)([\\w' ]{2,30}?)"),
+           match(".*\\b(?:stream|live|video|videos|movie|trailer|episode|youtube|yt|twitch|kick)\\b.*") == nil {
+            return Ask(question: "Where do you want to watch \(name)?", choices: [
+                card("Live on Twitch", "Their channel", "watch \(name) on twitch"),
+                card("Live on Kick", "Their channel", "watch \(name) on kick"),
+                card("YouTube videos", "Search results", "play \(name) on youtube")])
+        }
+        return nil
+    }
+}
+
 /// Pop-up cards for "pick one": big text, one short summary each.
 struct ChoiceCards: View {
     @ObservedObject var session: Session
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Pick one").font(.largeTitle.bold())
+            Text(session.question).font(.largeTitle.bold())
             ScrollView {
                 VStack(spacing: 14) {
                     ForEach(session.choices) { c in

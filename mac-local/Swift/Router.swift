@@ -229,6 +229,7 @@ extension WebTools {
 
     func inferAction(_ request: String) async throws -> String {
         if let done = try await menuCommand(request) { return done }
+        if let job = Agent.parse(request) { return try await agent(job) }
         busy = "Choosing a tool…"
         let raw = try await model(["mode":"plan","text":request])
         let plan = try Intent.decode(raw, request: request)
@@ -281,8 +282,9 @@ extension WebTools {
             choices = [
                 Choice(title: "Just answer", detail: "The local model", summary: "Treat it as a question or a writing task and answer here, with no tools.", command: "chat: " + request),
                 Choice(title: "Search the web", detail: "Google, in NOCA’s own browser", summary: "Look up “\(request)” and show the best results as cards.", command: "browser search " + request),
+                Choice(title: "Do it on screen", detail: "Step by step in the app in front", summary: "NOCA reads that window and works through: \(request)", command: "do: " + request),
             ]
-            return "I wasn’t sure what you meant, so here are two things I can do with that."
+            return "I wasn’t sure what you meant, so here are a few things I can do with that."
         default:
             let commands = ["calendar":"Calendar today","tabs":"List Safari tabs","files":"Search | "+plan.arg,
                             "read":"Read | "+plan.arg,"launch":"Open app "+plan.arg]

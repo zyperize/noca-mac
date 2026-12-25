@@ -110,6 +110,8 @@ import SwiftUI
               let obj = try? JSONSerialization.jsonObject(with: r.body) as? [String: Any],
               let text = (obj["text"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty, text.count < 2000
         else { return (400, ["error": "POST /run with {\"text\": \"...\"}"]) }
+        // Working through whatever is on screen is for the person at this Mac only.
+        guard !text.lowercased().contains("do:") else { return (403, ["error": "do: requests must be typed in NOCA"]) }
         guard !s.locked else { return (409, ["error": "NOCA is busy", "busy": s.busy]) }
 
         let start = s.messages.count
@@ -127,7 +129,7 @@ import SwiftUI
         let status = s.busy.isEmpty ? "done" : "timeout"
         var out: [String: Any] = ["status": status, "replies": replies()]
         // Menu names are read off the user's screen, so those cards stay on this Mac.
-        let cards = s.choices.filter { !$0.command.hasPrefix("menu | ") }
+        let cards = s.choices.filter { !$0.command.hasPrefix("menu | ") && !$0.command.hasPrefix("do:") }
         if !cards.isEmpty { out["choices"] = cards.map { ["title": $0.title, "command": $0.command] } }
         return (200, out)
     }
