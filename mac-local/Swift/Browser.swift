@@ -164,7 +164,7 @@ final class WebTools: NSObject, ObservableObject, WKNavigationDelegate, WKUIDele
                 .filter(a => /^https?:/.test(a.url))
                 """)
             guard let links = value as? [[String: String]] else { return "No links found." }
-            return links.map { "\($0["label"] ?? "") — \($0["url"] ?? "")" }.joined(separator: "\n")
+            return links.map { "\($0["label"] ?? ""): \($0["url"] ?? "")" }.joined(separator: "\n")
         }
         if let label = rest("follow ") {
             let value = try await evaluate("""

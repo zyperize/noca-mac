@@ -131,7 +131,7 @@ import EventKit
             let start = Calendar.current.startOfDay(for: Date())
             let end = Calendar.current.date(byAdding: .day, value: 1, to: start)!
             let events = store.events(matching: store.predicateForEvents(withStart: start, end: end, calendars: nil))
-            return events.isEmpty ? "No events today." : events.map { "\($0.startDate.formatted(date: .omitted, time: .shortened)) — \($0.title ?? "Untitled")" }.joined(separator: "\n")
+            return events.isEmpty ? "No events today." : events.map { "\($0.startDate.formatted(date: .omitted, time: .shortened))  \($0.title ?? "Untitled")" }.joined(separator: "\n")
         }
         if lower.hasPrefix("calendar create ") {
             guard confirmAction(command) else { return "Cancelled." }
