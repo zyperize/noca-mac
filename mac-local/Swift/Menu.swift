@@ -138,8 +138,10 @@ enum Menus {
         // A card the user clicked: "menu | TextEdit | Format > Font > Bold"
         let card = request.components(separatedBy: " | ")
         if card.count > 2, card[0].lowercased() == "menu" {
+            let path = card[2...].joined(separator: " | ")
+            if Menus.isBlocked(path) { return Menus.refusal(path) }  // refused whether or not the app is open
             guard let id = pid(card[1]) else { return "\(card[1]) isn’t open. Open it first." }
-            return try await chooseMenu(card[2...].joined(separator: " | "), card[1], id)
+            return try await chooseMenu(path, card[1], id)
         }
         guard AXIsProcessTrusted(), let ask = Menus.request(request, running: apps.compactMap(\.localizedName)), let id = pid(ask.app) else { return nil }
         busy = "Looking in \(ask.app)’s menus…"

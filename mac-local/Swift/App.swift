@@ -295,6 +295,7 @@ guard !locked else {
 }
 
 struct Home: View {
+    @AppStorage("brainURL") private var brainURL = ""
     @ObservedObject var session: Session
     @FocusState var typing: Bool
     var body: some View {
@@ -372,7 +373,7 @@ struct Home: View {
                 }
             }.padding(16).background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 14))
                 .overlay(RoundedRectangle(cornerRadius: 14).stroke(.quaternary)).padding(.horizontal, 24)
-            Text("\(UserDefaults.standard.string(forKey: "modelID").flatMap { $0.isEmpty ? nil : $0.split(separator: "/").last.map(String.init) } ?? "Qwen3 1.7B") on this Mac. Web requests go online.")
+            Text("\(UserDefaults.standard.string(forKey: "modelID").flatMap { $0.isEmpty ? nil : $0.split(separator: "/").last.map(String.init) } ?? "Qwen3 1.7B") on this Mac. \(Agent.destination(brainURL).map { "Screen tasks go to \($0) first. " } ?? "")Web requests go online.")
                 .font(.caption).foregroundStyle(.secondary).padding(14)
         }.onAppear { typing = true }
     }

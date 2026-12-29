@@ -4,7 +4,7 @@ A local, voice-controlled assistant for Apple Silicon Macs, built on [NVIDIA NOC
 A small quantized model ([Qwen3-1.7B-4bit](https://huggingface.co/mlx-community/Qwen3-1.7B-4bit)) runs on-device with Apple MLX/Metal and picks a tool for each request: built-in browser, Safari, Finder search, Notes/Mail/Messages drafts, app launching, and offline Whisper dictation.
 
 - **Private by default.** Inference and speech recognition run on your Mac. No accounts, no telemetry, no API keys. Web searches and browsing go to the sites you use (e.g. Google), like any browser.
-- **Asks first.** Purchases, sends, deletes, logins and clicks in the browser need your confirmation.
+- **Auto mode is on by default.** NOCA can search your home folder and carry out supported actions without asking each time, subject to macOS permissions and file exclusions. Turn Auto mode off under Tools to request confirmation. NOCA leaves payments, sending and other blocked actions to you.
 - **Light.** About 1.2 GB for the model; one worker process; unloads under memory pressure. Built for 8 GB Macs.
 
 ## Install

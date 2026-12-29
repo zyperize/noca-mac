@@ -93,6 +93,9 @@ enum Agent {
         for down in [true, false] { CGEvent(keyboardEventSource: nil, virtualKey: key, keyDown: down)?.postToPid(pid) }
     }
 
+    /// The machine screen tasks are sent to, by name only; nil when they stay on this Mac.
+    static func destination(_ base: String) -> String? { URL(string: base)?.host }
+
     /// nil when no bigger model is set or it does not answer.
     static func remote(_ system: String, _ user: String) async -> String? {
         guard let base = UserDefaults.standard.string(forKey: "brainURL"), !base.isEmpty,

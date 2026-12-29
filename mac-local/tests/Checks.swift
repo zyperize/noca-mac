@@ -183,6 +183,7 @@ import Foundation
         precondition(Menus.isBlocked("Repository > Push") && Menus.isEnglish(["Apple", "Mail", "Edit", "Window"]) && !Menus.isEnglish(["Apple", "Mail", "Edit", "Jendela"]) && !Menus.isEnglish(["Apple", "Mail", "Bearbeiten", "Fenster"]))
         let stopped = try await session.menuCommand("menu | Finder | Finder > Empty Trash…")  // Auto mode off or on, a card cannot carry a blocked item
         precondition(stopped?.hasPrefix("I won’t choose") == true, stopped ?? "nil")
+        precondition(Agent.destination("") == nil && Agent.destination("http://user:key@box.local:8080/x?t=1") == "box.local")
         let hits = [
             WebHit(title: "Cheap flights to Hanoi - SpamDeals", url: URL(string: "https://cheapflights-deals.example.com/x")!, snippet: "Book now"),
             WebHit(title: "Hanoi flights", url: URL(string: "https://www.kayak.com/flights/hanoi")!, snippet: "Compare flights to Hanoi"),
