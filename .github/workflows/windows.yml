@@ -1,0 +1,29 @@
+name: windows
+on:
+  pull_request:
+    paths: ["windows/**", "mac-local/planner.py", "mac-local/worker.py", "mac-local/noca_remote.py", "mac-local/tests/router/**", ".github/workflows/windows.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install (pinned llama.cpp and model)
+        shell: powershell
+        run: ./windows/install.ps1 -NoShortcut
+      - name: Unit tests
+        run: '& "$env:LOCALAPPDATA\NOCA\venv\Scripts\python.exe" -m unittest discover -s windows/tests -v'
+      - name: One real request end to end
+        run: '& "$env:LOCALAPPDATA\NOCA\venv\Scripts\python.exe" windows/noca/app.py --once "what is 9 plus 3"'
+      - name: Router accuracy on this runtime
+        run: |
+          & "$env:LOCALAPPDATA\NOCA\venv\Scripts\python.exe" windows/router.py eval dev
+          & "$env:LOCALAPPDATA\NOCA\venv\Scripts\python.exe" windows/router.py eval test

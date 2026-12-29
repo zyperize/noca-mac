@@ -11,3 +11,5 @@ mac-local/train/*.jsonl
 mac-local/train/*/
 mac-local/train/*.log
 mac-local/train/*.out
+windows/.cache-*.npz
+!windows/noca/
