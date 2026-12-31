@@ -1,0 +1,254 @@
+volume_up	volume up
+volume_up	uh louder i cant hear anything
+volume_up	incrase the volume
+volume_up	this video is way too quiet, boost it
+volume_down	quieter pls
+volume_down	um lower the sound its really loud
+volume_down	turn the volme down
+volume_down	dial the speakers back a few notches
+volume_set	volume 70 percent
+volume_set	can you set the volume to like fifty
+volume_set	uh volume to 100
+volume_set	i want the speakers at 60 percent
+mute	mute the sound please
+mute	uh silence my mac
+mute	can you mute it real quick
+mute	mtue
+unmute	turn the sound back on
+unmute	ok you can un-mute now
+unmute	umm take it off mute
+unmute	unmut the computer
+brightness_up	make the screen brighter
+brightness_up	its too dim i cant see
+brightness_up	increse screen brightness
+brightness_up	the screens way too dark, lighten it up
+brightness_down	dim the screen
+brightness_down	my eyes hurt, make the display less bright
+brightness_down	uh dim it a little please
+brightness_down	reduce the backlight
+dark_mode_on	turn on dark mode
+dark_mode_on	enable the dark theme
+dark_mode_on	uh put my mac in night theme, the dark one
+dark_mode_on	darkmode on pls
+screenshot	screenshot
+screenshot	can you capture my screen
+screenshot	uh snap the display
+screenshot	capture the whole screen for me
+screenshot_to_clipboard	take a screenshot and copy it
+screenshot_to_clipboard	can you capture my screen to the clipboard
+screenshot_to_clipboard	uh screen grab straight to clipboard dont save a file
+screenshot_to_clipboard	screenshoot and put it on the clipbord
+lock_screen	lock the computer
+lock_screen	lock screen please
+lock_screen	lok the screen
+lock_screen	brb lock it up
+sleep_mac	sleep
+sleep_mac	can you sleep the computer please
+sleep_mac	sleep mode
+sleep_mac	send this machine to slepp
+wifi_on	wifi on
+wifi_on	uh switch wireless back on
+wifi_on	turn my wi fi on
+wifi_on	wfii on pls
+wifi_off	wifi off
+wifi_off	can you kill the wireless
+wifi_off	shut wifi down for now
+wifi_off	i want to go offline, turn wifi off
+battery_status	how much battery do i have
+battery_status	can you check the battery level
+battery_status	how much juice is left
+battery_status	batery percentage pls
+disk_space	disk space
+disk_space	how full is my hard drive
+disk_space	uh am i running out of space on this mac
+disk_space	hows my disc space lookin
+ip_address	ip address
+ip_address	what is the ip of this computer
+ip_address	tell me this macs network address
+ip_address	whats the i p right now
+media_playpause	play
+media_playpause	can you resume the song
+media_playpause	stop the video for a sec
+media_playpause	paus the track please
+media_next	skip
+media_next	can you play the next one
+media_next	i hate this song skip it
+media_next	go forward to the following track
+media_previous	go back a track
+media_previous	can you rewind to the previous track
+media_previous	previous
+media_previous	back one song
+timer	timer 5 min
+timer	uh start a 25 minute timer
+timer	set timmer for 3 mins
+timer	timer for an hour and a half
+reminder	reminder to take out the trash tonight
+reminder	uh remind me about the dentist on friday
+reminder	remind me to email jake
+reminder	remnd me to stretch in 30 minutes
+new_tab	open a new tab
+new_tab	uh open another browser tab
+new_tab	make a new tap
+new_tab	pop open a tab
+close_tab	close this tab
+close_tab	uh get rid of this tab
+close_tab	clsoe tab
+close_tab	done with this tab, close it
+reload_page	refresh the page
+reload_page	uh hit refresh
+reload_page	refesh
+reload_page	refresh this tab
+undo	undo that
+undo	oops take that back
+undo	command z please
+undo	udno
+copy	copy that
+copy	copy the selection please
+copy	copy the highlighted text
+copy	put the selected stuff on my clipboard
+paste	paste it
+paste	uh paste from clipboard
+paste	drop in what i copied
+paste	paste here
+save	save this
+save	save my work please
+save	hit save
+save	save changes before i forget
+zoom_in	can you zoom in a bit
+zoom_in	uh zoom in more
+zoom_in	zom in
+zoom_in	everythings tiny, zoom in
+zoom_out	can you zoom out a little
+zoom_out	uh zoom back out
+zoom_out	zoom ot
+zoom_out	decrease the zoom level
+fullscreen	go full screen
+fullscreen	uh enter full screen mode
+fullscreen	fulscreen pls
+fullscreen	toggle full screen
+window_left_half	move this window to the left half
+window_left_half	uh tile it left
+window_left_half	dock the window on the left
+window_left_half	window lef side
+window_right_half	move this to the right half
+window_right_half	uh tile right
+window_right_half	dock it to the right
+window_right_half	window rigth side
+window_maximize	maximise this
+window_maximize	uh maximize it please
+window_maximize	maximze window
+window_maximize	expand the current window all the way
+minimize_all	minimize everything
+minimize_all	uh show me the desktop, minimize everything
+minimize_all	minimise all please
+minimize_all	get all these windows out of the way into the dock
+close_all_windows	close every window
+close_all_windows	uh shut all the windows please
+close_all_windows	clsoe all windows
+close_all_windows	close all my windows im done for the day
+quit_app	close the app slack
+quit_app	uh exit zoom
+quit_app	kill photoshop its frozen
+quit_app	i wanna quit Microsoft Word
+hide_app	hide this app
+hide_app	uh hide spotify for now
+hide_app	hide chrome
+hide_app	tuck Notes out of sight
+open_folder	open my documents folder
+open_folder	uh open applications
+open_folder	open the Documents directory
+open_folder	pull up the applications folder
+calculate	calculate 245 times 17
+calculate	uh whats a 20% tip on 63.50
+calculate	how much is 1299 plus 8.25% tax
+calculate	whats forty five minus nineteen
+unit_convert	how many ounces in 2 pounds
+unit_convert	uh 180 cm in feet and inches
+unit_convert	100 kg to lbs
+unit_convert	convret 60 mph to kph
+date_math	what day is it in 10 days
+date_math	uh what date is 45 days from now
+date_math	days between jan 5 and feb 20
+date_math	how long till my birthday on sept 12
+clipboard_read	read my clipboard
+clipboard_read	uh show the clipboard contents
+clipboard_read	what did i copy
+clipboard_read	say whats on the pasteboard
+other	whats the volume of a cylinder with radius 3 and height 10
+other	write a tweet about trading volume hitting a record
+other	turn up the heat in this email, im done being nice
+other	pump up the volume is a great movie, who directed it
+other	how do i mute someone on twitter
+other	whats the mute button shortcut in google meet
+other	the senator refused to be silenced, summarize the article
+other	how bright is the north star
+other	buy a brighter desk lamp on amazon
+other	does lowering brightness save battery
+other	why is my screen flickering at low brightness
+other	should i use dark mode or light mode for reading
+other	design a dark mode color palette for my website
+other	how do i take a screenshot on windows
+other	search for screenshot tools better than the built in one
+other	can you delete all my old screenshots
+other	how do i paste a screenshot into google docs
+other	find me a good bike lock
+other	lock in the price with the vendor, draft the reply
+other	why wont my mac sleep
+other	write a bedtime story about a sleepy laptop
+other	why is my wifi so slow
+other	how does wifi 7 work
+other	turn off wifi on my iphone, how do i do that
+other	is public wifi safe for banking
+other	how do i make my macbook battery last longer
+other	im emotionally drained, my social battery is at zero
+other	recommend an external hard drive with lots of space
+other	how does disk storage work
+other	slipped disc exercises
+other	how do i protect intellectual property, the IP i mean
+other	can someone find my house from my ip address
+other	play it cool, how do i act on a first date
+other	give me a pause and reflect prompt for my journal
+other	skip the intro in this essay and get to the point
+other	track my amazon package
+other	how do i skip leg day without feeling guilty
+other	how long should i boil an egg
+other	write a javascript countdown timer function
+other	how do i set a timer on my samsung oven
+other	this song reminds me of summer, find the lyrics
+other	whats a good reminder app for android
+other	how do i get my tabs organized in chrome
+other	whats a tab in guitar music
+other	close the deal, write the follow up pitch
+other	he closed the chapter on that part of his life, continue the story
+other	whats a refresh rate on a monitor
+other	how do i undo a sent email in gmail
+other	undo in excel is grayed out why
+other	what does it mean to copy someone on an email
+other	is it illegal to copy a dvd
+other	how to make wheat paste for posters
+other	save the date wording for a wedding
+other	search for save the whales charities
+other	zoom meeting etiquette tips
+other	zoom in on the causes of world war one in your answer
+other	lets zoom out and think about the big picture for my career
+other	why does netflix not go fullscreen on my tv
+other	directions say turn left, what street after that
+other	is it on the right side of history, argue both ways
+other	how do i maximize my 401k contribution
+other	minimize all the jargon in this paragraph
+other	close all my old bank accounts, what should i know first
+other	clean my house windows, what solution should i use
+other	how do i quit my job gracefully
+other	write a resignation letter, im quitting
+other	what app should i use to hide my desktop icons
+other	hide and seek rules
+other	where can i download applications for community college
+other	desktop vs laptop for video editing
+other	how do you calculate compound interest, explain the concept
+other	what a calculated move by the ceo, write an op ed
+other	convert this paragraph into bullet points
+other	who invented the mile
+other	buy medjool dates online
+other	tell me about clipboard managers for mac
+other	turn down the job offer politely, draft it
+other	brighten up my living room, decor ideas

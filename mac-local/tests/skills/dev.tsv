@@ -1,0 +1,255 @@
+volume_up	turn it up a bit
+volume_up	can you make it louder please
+volume_up	crank the sound
+volume_up	hey could you bump the audio up a notch
+volume_down	volume down
+volume_down	can you turn that down a little
+volume_down	thats blasting my ears, bring it down
+volume_down	would you mind softening the audio
+volume_set	set volume to 40
+volume_set	put the sound at 25
+volume_set	make the volume 15 please
+volume_set	set audio level 5
+mute	mute
+mute	shut the audio off
+mute	kill the sound, someone just walked in
+mute	no sound right now thanks
+unmute	unmute
+unmute	can you unmute please
+unmute	restore the audio
+unmute	i need sound again
+brightness_up	brightness up
+brightness_up	can you turn up the brightness a bit
+brightness_up	uh brighten the display please
+brightness_up	bump the backlight up
+brightness_down	brightness down
+brightness_down	can you lower the brightness
+brightness_down	turn the brightnes down a notch
+brightness_down	screen is blinding me tone it down
+dark_mode_on	dark mode
+dark_mode_on	can you switch to dark mode please
+dark_mode_on	go dark appearance
+dark_mode_on	switch everything to dark
+screenshot	take a screenshot
+screenshot	screen shot this please
+screenshot	grab a pic of whats on my screen
+screenshot	take a screnshot and save it
+screenshot_to_clipboard	screenshot to clipboard
+screenshot_to_clipboard	grab the screen so i can paste it
+screenshot_to_clipboard	copy a screenshot please
+screenshot_to_clipboard	snap the screen into my clipboard
+lock_screen	lock my screen
+lock_screen	can you lock it, im stepping away
+lock_screen	uh lock my mac
+lock_screen	secure my screen real quick
+sleep_mac	put the mac to sleep
+sleep_mac	go to sleep now
+sleep_mac	uh put my laptop to sleep
+sleep_mac	time for the mac to take a nap
+wifi_on	turn on wifi
+wifi_on	can you enable the wi-fi
+wifi_on	reconnect my wifi radio please
+wifi_on	enable airport wifi
+wifi_off	turn off wifi
+wifi_off	disable the wi-fi please
+wifi_off	uh switch off my wifi
+wifi_off	turn of the wifi
+battery_status	battery status
+battery_status	whats my battery at
+battery_status	um is my laptop about to die
+battery_status	am i charging and what percent
+disk_space	how much disk space do i have
+disk_space	check my storage
+disk_space	can you tell me how many gigs are free
+disk_space	free storage remaining?
+ip_address	whats my ip
+ip_address	can you show me my ip address
+ip_address	uh i need my local ip
+ip_address	my ip adress please
+media_playpause	pause
+media_playpause	pause the music
+media_playpause	uh hit play pause
+media_playpause	unpause it
+media_next	next song
+media_next	skip this track please
+media_next	uh next track
+media_next	nxt song
+media_previous	previous song
+media_previous	play the last song again
+media_previous	uh the one before this
+media_previous	prevous track please
+timer	set a timer for 10 minutes
+timer	can you time 90 seconds for me
+timer	countdown 1 hour please
+timer	give me a two minute timer for my tea
+reminder	remind me to call mom at 6pm
+reminder	can you remind me to submit the report tomorrow at 9
+reminder	set a reminder to water the plants
+reminder	dont let me forget to pay rent on the 1st
+new_tab	new tab
+new_tab	can you give me a fresh tab
+new_tab	new tab please
+new_tab	i need a blank tab
+close_tab	close tab
+close_tab	can you shut the current tab
+close_tab	close the tab im on please
+close_tab	kill this browser tab
+reload_page	reload
+reload_page	can you reload this page
+reload_page	reload the site please
+reload_page	page is stuck, reload it
+undo	undo
+undo	can you undo the last thing
+undo	uh control z that
+undo	revert my last action
+copy	copy
+copy	can you copy this
+copy	uh command c
+copy	coppy it
+paste	paste
+paste	can you paste that here
+paste	command v
+paste	past it in please
+save	save
+save	can you save the file
+save	uh command s
+save	sve the document
+zoom_in	zoom in
+zoom_in	make the text bigger on this page
+zoom_in	magnify this
+zoom_in	enlarge the page view please
+zoom_out	zoom out
+zoom_out	make the page smaller
+zoom_out	shrink the view please
+zoom_out	im too zoomed in, pull back
+fullscreen	fullscreen
+fullscreen	can you make this full screen
+fullscreen	full-screen this window please
+fullscreen	make the video take up the whole screen
+window_left_half	snap window to the left
+window_left_half	can you put this on the left side
+window_left_half	left half please
+window_left_half	shove this over to the left half
+window_right_half	snap window to the right
+window_right_half	can you put this window on the right side
+window_right_half	right half please
+window_right_half	send this window over to the right half
+window_maximize	maximize window
+window_maximize	can you make this window as big as possible
+window_maximize	enlarge the window to fill the desktop
+window_maximize	blow this window up to full size, not full screen mode
+minimize_all	minimize all windows
+minimize_all	can you hide all my windows down to the dock
+minimize_all	shrink every window to the dock
+minimize_all	minimze all
+close_all_windows	close all windows
+close_all_windows	can you close all of these windows
+close_all_windows	close everything thats open window wise
+close_all_windows	get rid of every open window
+quit_app	quit spotify
+quit_app	can you quit chrome please
+quit_app	shut down the Mail app
+quit_app	quit safri
+hide_app	hide slack
+hide_app	can you hide messages
+hide_app	hide the Mail application please
+hide_app	hid discord
+open_folder	open downloads
+open_folder	can you show me the desktop folder
+open_folder	take me to my downloads please
+open_folder	opn dowloads
+calculate	what's 15 percent of 84
+calculate	can you divide 900 by 12
+calculate	split 180 dollars 4 ways
+calculate	7 * 8 + 3
+unit_convert	convert 5 miles to km
+unit_convert	whats 72 fahrenheit in celsius
+unit_convert	can you turn 3 cups into milliliters
+unit_convert	how many megabytes is 4 gigabytes
+date_math	how many days until march 3
+date_math	how many weeks til christmas
+date_math	what day of the week is july 4th next year
+date_math	what was the date 3 weeks ago
+clipboard_read	whats on my clipboard
+clipboard_read	can you tell me what i just copied
+clipboard_read	read back what i copied please
+clipboard_read	whats in the clipbord
+other	why does my volume keep resetting after restart
+other	order volume 2 of that manga series
+other	how loud is too loud for headphones
+other	can you make my cover letter sound less quiet and more confident
+other	my neighbor is so loud, help me write a polite note
+other	draft a message asking the team to mute their mics
+other	explain why my mic is muted in teams
+other	unmute is a podcast name i like, find episodes
+other	whats a good screen brightness for eye strain
+other	she has a bright future, write a recommendation letter
+other	dim sum places near me
+other	whats the history of dark mode
+other	recommend some dark comedy movies
+other	the dark ages werent really dark, right
+other	where do mac screenshots get saved
+other	write alt text for a screenshot of a dashboard
+other	whats the shortcut to screenshot to clipboard
+other	how do i change my lock screen wallpaper
+other	my account got locked, what do i do
+other	how many hours of sleep do adults need
+other	play some rain sounds to help me sleep
+other	i slept terribly, give me tips
+other	whats the wifi password for the office
+other	shop for a mesh wifi system
+other	write an email to the landlord about the broken wifi
+other	whats the best battery for a tv remote
+other	the battery in my car is dead who do i call
+other	whats a battery of tests in medicine
+other	write a poem about outer space
+other	i need more space in this relationship, help me say that
+other	what is an ip address
+other	look up the ip rating for waterproof phones
+other	write a cease and desist about our IP
+other	what plays are showing on broadway this weekend
+other	next steps after the meeting, write them up
+other	who was the previous president of france
+other	whats the next song on the taylor swift album after the first one
+other	whats the best egg timer to buy
+other	what does a timer do in a circuit
+other	the clock is ticking on this deadline, help me prioritize
+other	remind me what the capital of australia is
+other	write a polite reminder email to a client about an overdue invoice
+other	keep in mind my audience is kids when you rewrite this
+other	i want to open a bar tab, whats the etiquette
+other	put it on my tab, draft a funny ious note
+other	how close is the nearest gas station
+other	reload a stapler, how
+other	give me a refresher on french verb conjugation
+other	can you undo the damage from that awkward text i sent, draft an apology
+other	write marketing copy for our new product
+other	whos the copy editor of the new york times
+other	buy tomato paste
+other	copy and paste is broken on my mac, how do i fix it
+other	how can i save money on groceries
+other	whats the save command in vim
+other	schedule a zoom call with the design team
+other	download the zoom installer for windows
+other	whats a good full screen photo frame to buy
+other	the left wing and right half of the political spectrum, explain
+other	who plays left half in field hockey
+other	you have the right to remain silent, what does that mean
+other	maximize the impact of this resume bullet
+other	how can i minimize my taxes
+other	whats the price of window blinds
+other	windows 11 system requirements
+other	i want to quit smoking, help me
+other	is chrome worse than safari for battery
+other	how to hide a gift from my kid
+other	whats in the downloads section of the irs website
+other	documents needed for a passport renewal
+other	open a savings account, which bank is best
+other	is calculus harder than statistics
+other	why did the us never convert to the metric system
+other	convert my word doc to pdf
+other	i have a date on friday, what should i wear
+other	whats the history of daylight saving time
+other	buy a wooden clipboard for the classroom
+other	tone down the sarcasm in this message
+other	mute colors are in this season, suggest a palette

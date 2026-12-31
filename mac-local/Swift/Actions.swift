@@ -58,7 +58,8 @@ enum Commands {
 
     func respond(_ text: String, speak: Bool = false, onScreenOnly: Bool = false) {
         let reply = text.isEmpty ? "No results." : String(text.prefix(40000))
-        messages.append(Message(text: reply, onScreenOnly: onScreenOnly))
+        messages.append(Message(text: reply, onScreenOnly: onScreenOnly, took: asked.map { Date().timeIntervalSince($0) }))
+        asked = nil
         #if !TESTING
         if !NSApp.isActive { Overlay.say(reply) }
         #endif

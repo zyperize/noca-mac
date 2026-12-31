@@ -2,6 +2,7 @@
 import json
 import re
 import assistant
+import rules
 
 INSTRUCTIONS = """Classify a user request. Respond ONLY with a single label from this list.
 web: current public information, opening hours, prices, weather, local events, news, travel, shopping or places.
@@ -34,7 +35,7 @@ FLOOR = 0.5  # below this confidence the app asks instead of guessing
 TARGETS = {'note':'notes?', 'document':'textedit|document', 'mail':'e-?mail', 'message':'messages?', 'save':'save|export'}
 DRAFT = {'note':'note', 'mail':'e-?mail', 'message':'message|text', 'document':'document'}
 NO_ARG = {'beat','unsupported','chat','clarify','time','display','cursor','windows','tabs','calendar','page'}
-TOOLS = NO_ARG | set(DRAFT) | {'files','read','launch','web','skill','text','play','site','unsupported','beat'}
+TOOLS = NO_ARG | set(DRAFT) | {'calc','files','read','launch','web','skill','text','play','site','unsupported','beat'}
 BLOCK = re.compile(r"^(?:(?:please|can you|can u|could you|would you)\s+)*(?:delete|erase|empty|wipe|purchase|buy|pay|send|submit|publish|transfer|install|uninstall|remove)\b", re.I)
 
 
@@ -80,7 +81,8 @@ def skill_arg(q):
     if m and not re.search(r'\b(?:and|then)\b', m.group(1) + ' ' + m.group(2)):
         return 'press ' + m.group(1).strip() + ' | ' + m.group(2).strip()
     m = re.fullmatch(r'(?:type|write|enter|put)(?: out)? (.+?) (?:in|into|on) (?:the )?' + APP + r'(?: app)?', q, re.I)
-    if m and not re.search(r'\|', q):
+    # "put it in a note" and "put Safari on the left" are not typing into an app
+    if m and not re.search(r'\|', q) and not re.match(r'(?:my|a|an|your|their|there|the left|left|right|new|front|order|charge)\b', m.group(2), re.I):
         return 'type ' + m.group(1).strip(' "\'') + ' | ' + m.group(2).strip()
     m = re.fullmatch(r'(?:close|shut)(?: all| every)?(?: of)?(?: my| the)? windows(?: (?:of|in|for|from) (?:the )?' + APP + r')?(?: app)?', q, re.I)
     if m:
@@ -88,10 +90,10 @@ def skill_arg(q):
     if re.fullmatch(r'(?:minimi[sz]e|hide)(?: all| every)?(?: of)?(?: my| the)? windows', low):
         return 'minimise'
     m = re.fullmatch(r'(?:quit|exit)\s+(?:the |my )?(?!all\b|every)' + APP + r'(?: app(?:lication)?)?', q, re.I)
-    if m:
+    if m and len(m.group(1).split()) <= 3:
         return 'quit ' + m.group(1).strip()
     m = re.fullmatch(r'hide\s+(?:the |my )?(?!all\b|every)' + APP + r'(?: app(?:lication)?)?', q, re.I)
-    if m:
+    if m and len(m.group(1).split()) <= 3:
         return 'hide ' + m.group(1).strip()
     if re.search(r'\block (?:my |the )?(?:screen|mac|computer|laptop)\b', low):
         return 'lock'
@@ -174,9 +176,19 @@ def site_arg(q):
     return ''
 
 
+QUESTION = re.compile(r"(?:.{60,}|.*\b(?:history|podcast|meaning|episodes?|article|song called)\b)|^(?:whats|what's|how|why|what|when|where|which|who|is|are|does|do|did|should|explain|tell me|find|search|look|buy|order|write|draft)\b", re.I)
+
+
+def any_skill(q):
+    """Whole-request instant rules first, then the older phrase rules, which a question never reaches."""
+    return rules.action(q) or ('' if QUESTION.match(rules.normalize(q)) else skill_arg(q))
+
+
 def tool_for(q):
-    if skill_arg(q):
+    if any_skill(q):
         return 'skill'
+    if rules.answer(q):
+        return 'calc'
     if BEAT.match(re.sub(FILLER, '', q.strip(' .?!'), flags=re.I)):
         return 'beat'
     if ORDER.match(q.strip(' .?!')):
@@ -229,7 +241,9 @@ def argument(tool, q):
     if tool in NO_ARG:
         return ''
     if tool == 'skill':
-        return skill_arg(q)
+        return any_skill(q)
+    if tool == 'calc':
+        return rules.answer(q)
     if tool == 'text':
         return text_arg(q)
     if tool == 'play':
@@ -239,10 +253,8 @@ def argument(tool, q):
     if tool == 'web':
         if ORDER.match(q.strip(' .?!')):
             return 'order ' + ORDER.match(q.strip(' .?!')).group(1).strip() + ' online delivery'
-        # small model cleans typos/filler into a real search query; fall back to the raw text
-        clean = assistant.generate("Rewrite the request as a short web search query. Fix typos. Keep every place, date and constraint. Output only the query.",q,32).strip(' ."\n')
-        clean = re.sub(r'(?:\s+(?:in|at|for|near|of|on))+\s*[?.!]*$', '', clean).strip(' ?.!')
-        return clean if 3 <= len(clean) <= 200 else q
+        # search engines fix typos themselves; a model rewrite cost a whole generation and could change the meaning
+        return rules.search_query(q)
     if tool == 'launch':
         name = re.sub(r'^(?:(?:plz|pls|please|can you|could you|hey)\s+)*(?:open|start|launch|bring up|switch to|go to|fire up)\s+','',q,flags=re.I)
         name = re.sub(r'\s+(?:for me|please|plz|to the front|now)$','',name,flags=re.I)
@@ -270,8 +282,11 @@ def argument(tool, q):
 
 def plan(request):
     prompt, follow = split_request(request)
-    tool = 'unsupported' if BLOCK.match(prompt) else tool_for(prompt)
+    # an instant rule reads the whole request, so "remind me to send the report" is a reminder, not a send
+    tool = 'skill' if rules.action(request) else 'unsupported' if BLOCK.match(prompt) else tool_for(prompt)
+    if tool == 'skill' and rules.action(request):
+        prompt, follow = request, ''
     arg = argument(tool,prompt)
     if tool in ('files','launch','read') and (not arg or arg.lower() not in prompt.lower()):
         tool,arg = 'clarify',''
-    return json.dumps(dict(tool=tool,arg=arg,then=follow if tool != follow and tool not in ('chat','clarify','skill','text','play','site','unsupported') else ''))
+    return json.dumps(dict(tool=tool,arg=arg,then=follow if tool != follow and tool not in ('chat','clarify','skill','calc','text','play','site','unsupported') else ''))

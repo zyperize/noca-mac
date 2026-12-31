@@ -47,6 +47,29 @@ import Foundation
                              ("hide Slack",.hide("Slack")),("switch Google Chrome",.switchTo("Google Chrome"))] {
             precondition(Skill.parse(arg) == skill, arg)
         }
+        for (arg, skill) in [("brightness up",Skill.brightness(true)),("screenshot clipboard",.clipShot),("sleep",.sleepMac),("wifi off",.wifi(false)),
+                             ("info disk",.info(.disk)),("media next",.media(.next)),("key closetab",.key(.closetab)),("window left",.tile(.left)),
+                             ("folder Downloads",.folder("Downloads")),("timer 600 | pasta",.newReminder(600, "pasta")),("remind 0 | call mom",.newReminder(0, "call mom"))] {
+            precondition(Skill.parse(arg) == skill, arg)
+        }
+        for bad in ["folder ../etc","folder /etc","timer 0 | x","timer -5 | x","remind abc | x","key rm","info passwords","wifi maybe"] { precondition(Skill.parse(bad) == nil, bad) }
+        precondition(Skill.sleepMac.destructive && Skill.wifi(false).destructive && !Skill.wifi(true).destructive)
+        // Every AppleScript NOCA can generate must at least compile.
+        var scripted: [Skill] = [.volumeStep(10), .volumeSet(30), .mute(true), .mute(false), .dark(nil), .closeWindows(nil), .minimiseAll, .hide("Finder"),
+                                 .quit("Finder"), .switchTo("Finder"), .lock, .brightness(true), .sleepMac, .wifi(true), .wifi(false), .info(.battery), .info(.disk),
+                                 .info(.ip), .media(.playpause), .media(.next), .media(.previous), .tile(.left), .tile(.right), .tile(.max),
+                                 .newReminder(600, "say \"hi\" \\ bye"), .newReminder(0, "call mom")]
+        scripted += ["newtab","closetab","reload","undo","redo","copy","paste","selectall","save","zoomin","zoomout","fullscreen"].compactMap { Skill.parse("key " + $0) }
+        for (n, skill) in scripted.enumerated() {
+            let source = FileManager.default.temporaryDirectory.appendingPathComponent("noca-check-\(n).applescript")
+            try Skills.script(skill, front: "Finder", screen: CGRect(x: 0, y: 25, width: 1440, height: 875)).write(to: source, atomically: true, encoding: .utf8)
+            let compile = Process()
+            compile.executableURL = URL(fileURLWithPath: "/usr/bin/osacompile")
+            compile.arguments = ["-o", source.path + ".scpt", source.path]
+            try compile.run(); compile.waitUntilExit()
+            precondition(compile.terminationStatus == 0, "AppleScript does not compile: \(skill)")
+        }
+        print("\(scripted.count) skill scripts compile.")
         for bad in ["volume set 300","volume set x","quit ","quit a\"; do shell script \"x","dance"] { precondition(Skill.parse(bad) == nil, bad) }
         precondition(Skill.quit("Safari").destructive && Skill.lock.destructive && !Skill.volumeStep(10).destructive)
         for label in Skills.blockedWords + ["Transfer funds", "Complete purchase", "S\u{200B}end", "Se\u{00AD}nd", "S\u{2060}end", "S\u{034F}end", "ｓｅｎｄ", "ѕеnd", "ѕеոԁ", "dеlete",

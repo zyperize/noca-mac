@@ -10,6 +10,37 @@ enum Skill: Equatable {
     case hide(String), quit(String), switchTo(String)
     case press(String, String)      // control name, app
     case type(String, String)       // text, app
+    case brightness(Bool)           // true = up
+    case clipShot, sleepMac, newReminder(Int, String)   // seconds from now (0 = no alert), text
+    case wifi(Bool)
+    case info(Info), media(Media), key(Key), tile(Tile), folder(String)
+
+    enum Info: String { case battery, disk, ip, clipboard }
+    enum Media: String { case playpause, next, previous }
+    enum Tile: String { case left, right, max }
+    enum Key: String {
+        case newtab, closetab, reload, undo, redo, copy, paste, selectall, save, zoomin, zoomout, fullscreen
+        /// The keystroke for System Events.
+        var stroke: String {
+            let k: (String, String)
+            switch self {
+            case .newtab: k = ("t", "command down")
+            case .closetab: k = ("w", "command down")
+            case .reload: k = ("r", "command down")
+            case .undo: k = ("z", "command down")
+            case .redo: k = ("z", "command down, shift down")
+            case .copy: k = ("c", "command down")
+            case .paste: k = ("v", "command down")
+            case .selectall: k = ("a", "command down")
+            case .save: k = ("s", "command down")
+            case .zoomin: k = ("=", "command down")
+            case .zoomout: k = ("-", "command down")
+            case .fullscreen: k = ("f", "command down, control down")
+            }
+            return "keystroke \"\(k.0)\" using {\(k.1)}"
+        }
+    }
+    static let folders = ["Downloads", "Documents", "Desktop", "Applications", "Pictures", "Movies", "Music", "~"]
 
     static func parse(_ arg: String) -> Skill? {
         let w = arg.trimmingCharacters(in: .whitespaces).split(separator: " ", maxSplits: 1).map(String.init)
@@ -28,6 +59,23 @@ enum Skill: Equatable {
         case ("dark","off"): return .dark(false)
         case ("dark","toggle"): return .dark(nil)
         case ("screenshot",""): return .screenshot
+        case ("screenshot","clipboard"): return .clipShot
+        case ("brightness","up"): return .brightness(true)
+        case ("brightness","down"): return .brightness(false)
+        case ("sleep",""): return .sleepMac
+        case ("wifi","on"): return .wifi(true)
+        case ("wifi","off"): return .wifi(false)
+        case ("info", let what): return Info(rawValue: what).map { .info($0) }
+        case ("media", let what): return Media(rawValue: what).map { .media($0) }
+        case ("key", let what): return Key(rawValue: what).map { .key($0) }
+        case ("window", let what): return Tile(rawValue: what).map { .tile($0) }
+        case ("folder",_): return folders.contains(rest) ? .folder(rest) : nil
+        case ("timer",_), ("remind",_):
+            let bits = rest.components(separatedBy: " | ")
+            guard bits.count >= 2, let n = Int(bits[0]), (0...31_536_000).contains(n), !(verb == "timer" && n == 0) else { return nil }
+            let text = bits.dropFirst().joined(separator: " | ")
+            guard !text.isEmpty, text.count <= 200, !text.contains("\n") else { return nil }
+            return .newReminder(n, text)
         case ("minimise",""), ("minimize",""): return .minimiseAll
         case ("lock",""): return .lock
         case ("close", _) where rest.lowercased().hasPrefix("windows"):
@@ -50,7 +98,7 @@ enum Skill: Equatable {
 
     /// Needs the user's OK unless Auto mode is on.
     var destructive: Bool {
-        switch self { case .quit, .closeWindows, .lock: return true; default: return false }
+        switch self { case .quit, .closeWindows, .lock, .sleepMac, .wifi(false), .key(.closetab): return true; default: return false }
     }
 
     var summary: String {
@@ -58,6 +106,9 @@ enum Skill: Equatable {
         case .quit(let a): return "Quit \(a)"
         case .closeWindows(let a): return "Close all windows of \(a ?? "the front app")"
         case .lock: return "Lock the screen"
+        case .sleepMac: return "Put the Mac to sleep"
+        case .wifi(false): return "Turn Wi-Fi off"
+        case .key(.closetab): return "Close the current tab"
         default: return "\(self)"
         }
     }
@@ -66,9 +117,49 @@ enum Skill: Equatable {
 enum Skills {
     static func escape(_ s: String) -> String { s.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") }
 
-    /// AppleScript for a skill. `front` is the frontmost non-NOCA app, resolved by the caller.
-    static func script(_ skill: Skill, front: String?) throws -> String {
+    static func duration(_ seconds: Int) -> String {
+        let h = seconds / 3600, m = seconds % 3600 / 60, s = seconds % 60
+        return [h > 0 ? "\(h) h" : "", m > 0 ? "\(m) min" : "", s > 0 ? "\(s) s" : ""].filter { !$0.isEmpty }.joined(separator: " ")
+    }
+
+    /// AppleScript for a skill. `front` is the frontmost non-NOCA app, resolved by the caller;
+    /// `screen` is the usable desktop in top-left coordinates, needed only to tile windows.
+    static func script(_ skill: Skill, front: String?, screen: CGRect = .zero) throws -> String {
+        func app() throws -> String {
+            guard let front else { throw ActionError("Switch to the app you mean first, then ask again.") }
+            return escape(front)
+        }
         switch skill {
+        case .brightness(let up):
+            return "tell application \"System Events\"\nrepeat 2 times\nkey code \(up ? 144 : 145)\nend repeat\nend tell\nreturn \"Brightness \(up ? "up" : "down")\""
+        case .sleepMac:
+            return "do shell script \"pmset sleepnow\"\nreturn \"Going to sleep\""
+        case .wifi(let on):
+            let state = on ? "on" : "off"
+            return "set dev to do shell script \"networksetup -listallhardwareports | awk '/Wi-Fi/{getline; print $2}'\"\ndo shell script \"networksetup -setairportpower \" & quoted form of dev & \" \(state)\"\nreturn \"Wi-Fi \(state)\""
+        case .info(.battery):
+            return "return do shell script \"pmset -g batt | grep -Eo '[0-9]+%.*' | head -1 | sed 's/ present: true//' || echo 'No battery in this Mac'\""
+        case .info(.disk):
+            return "return do shell script \"df -H /System/Volumes/Data | awk 'NR==2{print $4 \\\" free of \\\" $2}'\""
+        case .info(.ip):
+            return "return do shell script \"ipconfig getifaddr en0 || ipconfig getifaddr en1 || echo 'Not connected'\""
+        case .media(let m):
+            let verb = m == .playpause ? "playpause" : m == .next ? "next track" : "previous track"
+            // `run script` delays compiling, so a Mac without Spotify is not asked where it is.
+            return "repeat with p in {\"Spotify\", \"Music\"}\nif application (contents of p) is running then\nrun script \"tell application \\\"\" & p & \"\\\" to \(verb)\"\nreturn p & \": \(m == .playpause ? "play or pause" : verb)\"\nend if\nend repeat\nreturn \"Open Music or Spotify first.\""
+        case .key(let k):
+            let name = try app()
+            return "tell application \"\(name)\" to activate\ndelay 0.15\ntell application \"System Events\" to \(k.stroke)\nreturn \"Done in \(name)\""
+        case .tile(let side):
+            let name = try app()
+            let width = Int(side == .max ? screen.width : screen.width / 2)
+            let x = Int(screen.minX) + (side == .right ? width : 0)
+            return "tell application \"System Events\" to tell process \"\(name)\"\nset position of window 1 to {\(x), \(Int(screen.minY))}\nset size of window 1 to {\(width), \(Int(screen.height))}\nend tell\nreturn \"Moved \(name)\""
+        case .newReminder(let seconds, let text):
+            let alert = seconds > 0 ? ", remind me date:((current date) + \(seconds))" : ""
+            let said = seconds > 0 ? "I’ll remind you in \(duration(seconds)): \(text)" : "Added to Reminders: \(text)"
+            return "tell application \"Reminders\" to make new reminder with properties {name:\"\(escape(text))\"\(alert)}\nreturn \"\(escape(said))\""
+        case .info(.clipboard), .clipShot, .folder: return ""
         case .volumeStep(let d):
             return "set v to (output volume of (get volume settings)) + (\(d))\nif v > 100 then set v to 100\nif v < 0 then set v to 0\nset volume output volume v\nreturn \"Volume \" & v & \"%\""
         case .volumeSet(let n):
@@ -213,9 +304,9 @@ enum Skills {
     }
 
     /// Runs off the main thread with a hard timeout so a stuck osascript can never freeze the UI.
-    static func run(_ skill: Skill, front: String?) async throws -> String {
-        let script = try script(skill, front: front)
-        let isShot = skill == .screenshot
+    static func run(_ skill: Skill, front: String?, screen: CGRect = .zero) async throws -> String {
+        let script = try script(skill, front: front, screen: screen)
+        let isShot = skill == .screenshot || skill == .clipShot
         return try await withCheckedThrowingContinuation { cont in
             DispatchQueue.global(qos: .userInitiated).async {
                 let p = Process(), out = Pipe(), err = Pipe()
@@ -224,7 +315,7 @@ enum Skills {
                     f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd 'at' HH.mm.ss"
                     let path = NSHomeDirectory() + "/Desktop/Screenshot \(f.string(from: Date())).png"
                     p.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
-                    p.arguments = ["-x", path]
+                    p.arguments = skill == .clipShot ? ["-x", "-c"] : ["-x", path]
                 } else {
                     p.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
                     p.arguments = ["-e", script]
@@ -245,7 +336,7 @@ enum Skills {
                     }
                     return cont.resume(throwing: ActionError("That didn’t work: " + detail))
                 }
-                cont.resume(returning: isShot ? "Saved a screenshot to your Desktop." : (o.isEmpty ? "Done." : o))
+                cont.resume(returning: isShot ? (skill == .clipShot ? "Copied a screenshot to the clipboard." : "Saved a screenshot to your Desktop.") : (o.isEmpty ? "Done." : o))
             }
         }
     }
@@ -270,7 +361,21 @@ enum Skills {
             busy = "Reading the \(app) window…"
             return try await Ocr.press(label, in: app)
         }
-        return try await Skills.run(skill, front: front)
+        if case .info(.clipboard) = skill {
+            privateReply = true  // never handed to another app through the local API
+            let text = NSPasteboard.general.string(forType: .string) ?? ""
+            return text.isEmpty ? "The clipboard has no text." : "On your clipboard:\n" + String(text.prefix(2000))
+        }
+        if case .folder(let name) = skill {
+            let path = name == "Applications" ? "/Applications" : NSHomeDirectory() + (name == "~" ? "" : "/" + name)
+            return NSWorkspace.shared.open(URL(fileURLWithPath: path)) ? "Opened \(name == "~" ? "your home folder" : name)." : "That folder didn’t open."
+        }
+        var screen = CGRect.zero
+        if case .tile = skill, let shown = NSScreen.main, let primary = NSScreen.screens.first {
+            let v = shown.visibleFrame
+            screen = CGRect(x: v.minX, y: primary.frame.height - v.maxY, width: v.width, height: v.height)
+        }
+        return try await Skills.run(skill, front: front, screen: screen)
     }
 }
 

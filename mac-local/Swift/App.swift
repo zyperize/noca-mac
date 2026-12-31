@@ -79,6 +79,8 @@ struct Message: Identifiable {
     var user = false
     /// Quotes another app's window or an earlier reply: shown to the user, never returned by the local API.
     var onScreenOnly = false
+    /// How long this reply took, shown under it.
+    var took: TimeInterval? = nil
 }
 
 @MainActor final class Session: ObservableObject {
@@ -103,6 +105,10 @@ struct Message: Identifiable {
     @Published var currentTrip: FlightRequest?
     @Published var history: [Activity] = []
     @Published var paused = false
+    /// Set by a skill whose reply holds private text (the clipboard): the next reply stays on this screen.
+    var privateReply = false
+    /// When the request being answered was sent.
+    var asked: Date?
     var operation: Task<Void,Never>?
     var idle: Task<Void,Never>?
     @Published var waiting: NeedsUser?
@@ -173,6 +179,7 @@ guard !locked else {
 
     func run(_ input: [String:String], audio: URL? = nil) {
         busy = audio == nil ? "Thinking…" : "Transcribing…"
+        asked = audio == nil ? Date() : nil
         idle?.cancel()
         let id = UUID()
         generation = id
@@ -215,7 +222,8 @@ guard !locked else {
                             // not a native command: let the router handle this step (skills, sites, etc.)
                             let reply = try await inferAction(part)
                             try await checkpoint()
-                            respond(reply, onScreenOnly: Agent.parse(part) != nil)
+                            respond(reply, onScreenOnly: Agent.parse(part) != nil || privateReply)
+                            privateReply = false
                             if n == parts.count - 1 { return }
                         }
                     }
@@ -223,7 +231,8 @@ guard !locked else {
                     if input["tool"] == nil {
                         let answer = try await inferAction(prompt)
                         try await checkpoint()
-                        respond(answer, speak:true, onScreenOnly: Agent.parse(prompt) != nil)
+                        respond(answer, speak: !privateReply, onScreenOnly: Agent.parse(prompt) != nil || privateReply)
+                        privateReply = false
                         return
                     }
                 }
@@ -291,96 +300,6 @@ guard !locked else {
     func launch(_ command: String) {
         let path = root.appendingPathComponent("mac-local/launch/" + command + ".command")
         if !NSWorkspace.shared.open(path) { error = "Could not open " + path.path }
-    }
-}
-
-struct Home: View {
-    @AppStorage("brainURL") private var brainURL = ""
-    @ObservedObject var session: Session
-    @FocusState var typing: Bool
-    var body: some View {
-        VStack(spacing: 0) {
-            if session.messages.isEmpty {
-                Spacer()
-                VStack(alignment: .leading, spacing: 0) {
-                    Text("What can I help with?").font(.system(size: 28, weight: .semibold)).padding(.bottom, 14)
-                    suggestion("Find flights", "airplane", nil)
-                    Divider()
-                    suggestion("Visible apps", "macwindow.on.rectangle", "windows")
-                    Divider()
-                    suggestion("Browser", "globe", "showWeb")
-                }.frame(maxWidth: 420).padding(.horizontal, 24).disabled(session.locked)
-                Spacer()
-            } else {
-                ScrollViewReader { proxy in
-                    ScrollView {
-                        LazyVStack(alignment: .leading, spacing: 20) {
-                            ForEach(session.messages) { item in
-                                Text(item.text).textSelection(.enabled).font(.body).lineSpacing(4)
-                                    .padding(.horizontal, item.user ? 13 : 0).padding(.vertical, item.user ? 9 : 0)
-                                    .background(item.user ? accent.opacity(0.13) : .clear, in: RoundedRectangle(cornerRadius: 12))
-                                    .frame(maxWidth: .infinity, alignment: item.user ? .trailing : .leading).id(item.id)
-                            }
-                        }.padding(24)
-                    }.onChange(of: session.messages.count) {
-                        if let last = session.messages.last { proxy.scrollTo(last.id, anchor: .bottom) }
-                    }
-                }
-            }
-            if !session.busy.isEmpty && session.waiting == nil {
-                HStack {
-                    ProgressView().controlSize(.small)
-                    Text(session.paused ? "Paused before next step" : session.busy)
-                    Button(session.paused ? "Resume" : "Pause") { session.paused.toggle() }
-                    Button("Stop") { session.stop() }.keyboardShortcut(.cancelAction)
-                }.padding(8)
-            }
-            if !session.webHits.isEmpty && session.currentTrip == nil {
-                HStack {
-                    Text("Open result").foregroundStyle(.secondary)
-                    ForEach(session.webHits.indices, id: \.self) { i in
-                        Button(String(i+1)) { session.send("Open result " + String(i+1)) }
-                            .help(session.webHits[i].title)
-                    }
-                    Button("Dismiss") { session.webHits.removeAll() }
-                }.disabled(session.locked).padding(.bottom, 8)
-            }
-            if session.currentTrip != nil {
-                HStack {
-                    Button("Read fares") { session.send("Read fares") }
-                    Button("Save last reply") { session.send("Save last reply") }
-                    Button("Finish trip") { session.currentTrip = nil }
-                }.disabled(session.locked).padding(.bottom, 8)
-            }
-            VStack(alignment: .leading, spacing: 14) {
-                TextField("Ask NOCA or dictate…", text: $session.draft, axis: .vertical)
-                    .textFieldStyle(.plain).font(.system(size: 16)).lineLimit(1...7).focused($typing)
-                    .onKeyPress(.return) { session.send(session.draft); return .handled }
-                HStack {
-                    Button { session.microphone() } label: {
-                        Label(session.recording ? "Stop recording" : "Dictate", systemImage: session.recording ? "stop.circle.fill" : "mic.fill")
-                    }.tint(session.recording ? .red : nil).disabled(!session.busy.isEmpty).keyboardShortcut("d")
-                    if !session.draft.isEmpty {
-                        Button {
-                            NSPasteboard.general.clearContents()
-                            NSPasteboard.general.setString(session.draft, forType: .string)
-                        } label: { Label("Copy", systemImage: "doc.on.doc") }
-                    }
-                    Spacer()
-                    Button { session.send(session.draft) } label: {
-                        Image(systemName: "arrow.up.circle.fill").font(.system(size: 31))
-                    }.buttonStyle(.plain).foregroundStyle(accent).disabled(session.locked || session.draft.isEmpty).help("Send")
-                }
-            }.padding(16).background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 14))
-                .overlay(RoundedRectangle(cornerRadius: 14).stroke(.quaternary)).padding(.horizontal, 24)
-            Text("\(UserDefaults.standard.string(forKey: "modelID").flatMap { $0.isEmpty ? nil : $0.split(separator: "/").last.map(String.init) } ?? "Qwen3 1.7B") on this Mac. \(Agent.destination(brainURL).map { "Screen tasks go to \($0) first. " } ?? "")Web requests go online.")
-                .font(.caption).foregroundStyle(.secondary).padding(14)
-        }.onAppear { typing = true }
-    }
-    func suggestion(_ title: String, _ symbol: String, _ tool: String?) -> some View {
-        Button { session.send(title, tool: tool) } label: {
-            Label(title, systemImage: symbol).frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10).contentShape(Rectangle())
-        }.buttonStyle(.plain)
     }
 }
 
@@ -480,10 +399,12 @@ struct Tools: View {
             .safeAreaInset(edge: .top) { PendingBar(session: session) }
             .onAppear {
                 session.performance.register {
-                    openWindow(id: "main")
-                    session.page = "Assistant"
-                    NSApp.activate(ignoringOtherApps: true)
-                    NSApp.windows.first(where: { $0.canBecomeMain })?.makeKeyAndOrderFront(nil)
+                    QuickPanel.shared.toggle(session) {
+                        openWindow(id: "main")
+                        session.page = "Assistant"
+                        NSApp.activate(ignoringOtherApps: true)
+                        NSApp.windows.first(where: { $0.canBecomeMain && !($0 is NSPanel) })?.makeKeyAndOrderFront(nil)
+                    }
                 }
             }
             .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didActivateApplicationNotification)) { note in

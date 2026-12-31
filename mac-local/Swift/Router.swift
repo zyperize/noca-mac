@@ -7,7 +7,7 @@ struct Intent: Decodable, Equatable {
     var then = ""
 
     static let tools: Set<String> = ["unsupported","web","page","files","read","launch","note","mail","message","document",
-                                     "calendar","tabs","windows","cursor","display","time","chat","clarify","skill","text","play","site","beat"]
+                                     "calendar","tabs","windows","cursor","display","time","chat","clarify","skill","calc","text","play","site","beat"]
     static let drafts = ["note":"Notes draft ", "mail":"Mail draft ", "message":"Messages draft ", "document":"TextEdit document "]
     static func decode(_ raw: String, request: String) throws -> Self {
         guard let start = raw.firstIndex(of: "{"), let end = raw.lastIndex(of: "}"), start < end,
@@ -245,6 +245,8 @@ extension WebTools {
                 do { return try await composeText(plan.arg) }
                 catch let reason as NeedsUser { try await waitForUser(reason) }
             }
+        case "calc":
+            return plan.arg
         case "site":
             guard let url = URL(string: plan.arg) else { return "I couldn’t read that address." }
             if url.scheme == "http" || url.scheme == "https" {
@@ -277,7 +279,7 @@ extension WebTools {
         case "chat":
             return try await model(["tool":"chat","text":request])
         case "unsupported":
-            return "I can’t do that one. I don’t control timers, reminders, calls, media or device settings, and I never buy, send or delete for you. If you want to read about it instead, say “search” and what to look up."
+            return "I can’t do that one yet, and I never buy, send or delete for you. If you want to read about it instead, say “search” and what to look up."
         case "clarify":
             choices = [
                 Choice(title: "Just answer", detail: "The local model", summary: "Treat it as a question or a writing task and answer here, with no tools.", command: "chat: " + request),

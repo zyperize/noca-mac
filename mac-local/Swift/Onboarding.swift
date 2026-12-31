@@ -20,7 +20,7 @@ struct Onboarding: View {
              body: "When a task needs you (a login, a consent screen), NOCA pauses and pings you. Enable banners under Tools ▸ “Notify me when a task needs attention”.", button: "Open Notification settings",
              url: "x-apple.systempreferences:com.apple.Notifications-Settings.extension"),
         Step(icon: "checkmark.seal.fill", title: "Try it",
-             body: "Press ⌃⌥Space anywhere to open NOCA. Try: “What is my screen resolution?”, “Open Calculator”, or “Find me flights to Amsterdam”. The first answer takes a few seconds while the model loads. Use the button below to check that the model is running.", button: "Test the model", url: nil),
+             body: "Press ⌃⌥Space anywhere for the quick bar. Try: “What is my screen resolution?”, “Open Calculator”, or “Find me flights to Amsterdam”. The first answer takes a few seconds while the model loads. Use the button below to check that the model is running.", button: "Test the model", url: nil),
     ]
 
     var body: some View {

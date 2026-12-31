@@ -1,0 +1,45 @@
+name: mac
+on:
+  push:
+    branches: ["claude/**"]
+    paths-ignore: ["docs/screens/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-and-check:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Planner rules
+        run: |
+          python mac-local/tests/router/check.py
+          python mac-local/tests/skills/eval.py dev
+          python mac-local/tests/skills/eval.py holdout
+      - name: Swift checks (includes compiling every AppleScript)
+        run: bash mac-local/tests/check.sh
+      - name: Build the app
+        run: |
+          git clone https://github.com/NVIDIA/NOCA.git upstream
+          git -C upstream checkout -q 532a0fc983640b6540d47e6d6e0007792c27620c
+          ln -s upstream/controllers controllers
+          bash mac-local/Swift/build.sh
+      - name: Screenshots, before and after
+        run: |
+          sources() { ls "$1"/mac-local/Swift/*.swift | grep -v /Icon.swift; }
+          git worktree add ../before origin/main
+          swiftc -parse-as-library -D TESTING $(sources ../before) mac-local/tests/Screens.swift -o /tmp/before
+          swiftc -parse-as-library -D TESTING -D REDESIGN $(sources .) mac-local/tests/Screens.swift -o /tmp/after
+          /tmp/before docs/screens before
+          /tmp/after docs/screens after
+      - name: Keep the screenshots on this branch
+        run: |
+          git add docs/screens
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Screenshots from CI [skip ci]"
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"
