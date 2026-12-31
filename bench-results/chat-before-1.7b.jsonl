@@ -1,0 +1,6 @@
+{"suite": "chat", "q": "what is 17 times 23", "got": "17 multiplied by 23 is 391.", "ms": 56600}
+{"suite": "chat", "q": "explain photosynthesis in two sentences", "got": "Photosynthesis is the process by which plants convert light energy into chemical energy, using water and carbon dioxide to produce glucose and oxygen.", "ms": 75721}
+{"suite": "chat", "q": "what's the capital of Australia", "got": "The capital of Australia is Canberra.", "ms": 38452}
+{"suite": "chat", "q": "write a short text telling Sam I'm running 10 minutes late", "got": "Sam, I'm running 10 minutes late. I need to leave earlier.", "ms": 66892}
+{"suite": "chat", "q": "what is the difference between RAM and storage", "got": "RAM is temporary memory used for running programs, while storage is permanent memory for saving data. RAM is faster but loses data when power is cut, while storage is slower but retains data.", "ms": 101283}
+{"suite": "chat", "q": "who wrote Romeo and Juliet", "got": "William Shakespeare wrote *Romeo and Juliet*. The play was first performed in 1597.", "ms": 51508}
