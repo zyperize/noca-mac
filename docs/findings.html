@@ -2,12 +2,13 @@
 <ul>
 <li><b>Commands understood:</b> about 10x, from 13 to 128 of 176 unseen phrasings.</li>
 <li><b>Web requests:</b> about 11x faster, because the model no longer rewrites each search before opening it.</li>
+<li><b>Chat answers:</b> about 6x faster (a median of 71 s down to 11 s on this CPU), because the model now thinks first only on questions that need it. All eight test answers stayed correct.</li>
 <li><b>Exact commands:</b> under 1 ms with no model call. About a third of the unseen commands take this path.</li>
 <li><b>Model routing speed:</b> not improved. A request that needs the model takes about as long as before.</li>
 <li><b>Kinds of action:</b> about 3x, from 16 to 51 (timers, reminders, media, windows, shortcuts, Wi-Fi, system facts, exact math, units and dates).</li>
 </ul>
 <h2>1.7B or 4B</h2>
-<p>Keep 1.7B. The 4B classifier, trained on the same rows the same way, understood fewer unseen commands (121 against 128), scored lower on your original test (198 against 202 of 218) and took about 2.6 times as long. It did make fewer wrong actions (4 against 6). One limit: memory here allowed reading the 4B no deeper than layer 22 of 36, so a deeper read is untested.</p>
+<p>Keep 1.7B. The 4B classifier, trained on the same rows the same way, understood fewer unseen commands (121 against 128), scored lower on your original test (198 against 202 of 218) and took about 2.6 times as long. It did make fewer wrong actions (4 against 6). One limit: memory here allowed reading the 4B no deeper than layer 22 of 36, so a deeper read is untested. 4B chat answers were correct too, but ran in a slower memory-saving format here, so their timings are not compared.</p>
 <p>Training means a small classifier read off the frozen Qwen model. The language model itself was not fine-tuned.</p>
 <h2>What is not proven</h2>
 <ul>

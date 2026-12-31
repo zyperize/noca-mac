@@ -43,7 +43,9 @@ When a control has no accessibility label (Calculator keys), NOCA reads the wind
 
 ## How it was tuned
 
-Exact patterns ("volume to 30", "open youtube") run first. Everything else goes to a small classifier that reads the 1.7B model's own hidden state at layer 19 and returns a probability for each of 18 outcomes, including `unsupported`. Below 50% the app asks instead of guessing. The classifier is a 75 KB file trained on about 750 hand-written requests plus noisy copies; the language model itself is not modified.
+Exact patterns ("volume to 30", "open youtube") run first. Everything else goes to a small classifier that reads the 1.7B model's own hidden state at layer 19 and returns a probability for each of 55 outcomes, including `unsupported`. Below 50% the app asks instead of guessing; an action it inferred needs 70% (90% for sleep, lock, Wi-Fi off and closing a tab). The classifier is a 228 KB file trained on about 3,300 written requests plus noisy copies; the language model itself is not modified.
+
+The current numbers, including instant actions and a Qwen3-4B comparison, are in [docs/RESULTS.md](docs/RESULTS.md). The table below is the earlier 18-outcome router.
 
 On 218 requests written before training and scored once at the end (`mac-local/tests/router/test.tsv`), counting "can't do that" and "what do you mean?" as the same answer:
 
@@ -55,7 +57,7 @@ On 218 requests written before training and scored once at the end (`mac-local/t
 
 A retrained LoRA (scale 2, one-line prompt) reached 95.9% without patterns, against 94.5% for the classifier alone: 3 requests apart, too close to call. Train and test requests share an author, so expect somewhat less on real use. Log real misses in `mac-local/tests/router/failures.tsv`.
 
-Retrain in about a minute: `cd mac-local/train && ../.venv/bin/python make_data.py && ../.venv/bin/python train_head.py`, then `../.venv/bin/python ../tests/router/eval.py plan dev`. Keep `test` for final comparisons.
+Retrain (a few minutes on Apple Silicon): `cd mac-local/train && ../.venv/bin/python make_data.py && ../.venv/bin/python train_head.py`, then `../.venv/bin/python ../tests/router/eval.py plan dev`. Keep `test` for final comparisons.
 
 ## Limits
 

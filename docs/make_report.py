@@ -79,8 +79,8 @@ charts = [
 ]
 if len(chats) > 1:
     charts.append(bars("Median time to a chat answer", "Eight questions, this Linux CPU. Lower is better.",
-                       [({"Before · 1.7B": "before", "After · 1.7B": "small", "After · 4B": "big"}[label], label, s["chat"]["median_ms"] / 1000)
-                        for label, _, s in chats], unit=" s"))
+                       [("before" if label.startswith("Before") else "small", label, s["chat"]["median_ms"] / 1000)
+                        for label, _, s in chats if "4B" not in label], unit=" s"))
 
 summary_rows = []
 for k, label in done:

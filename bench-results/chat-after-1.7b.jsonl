@@ -1,0 +1,9 @@
+{"suite": "chat", "q": "what is 17 times 23", "got": "391.", "ms": 6186}
+{"suite": "chat", "q": "explain photosynthesis in two sentences", "got": "Photosynthesis is the process by which plants and some other organisms convert light energy into chemical energy. It involves the absorption of light by chlorophyll, which is used to convert carbon dioxide and water into glucose and oxygen.", "ms": 24164}
+{"suite": "chat", "q": "what's the capital of Australia", "got": "The capital of Australia is Canberra.", "ms": 6624}
+{"suite": "chat", "q": "write a short text telling Sam I'm running 10 minutes late", "got": "Sam, I'm running 10 minutes late.", "ms": 10117}
+{"suite": "chat", "q": "what is the difference between RAM and storage", "got": "RAM is temporary memory used for running applications, while storage is permanent memory used for saving data.", "ms": 12471}
+{"suite": "chat", "q": "who wrote Romeo and Juliet", "got": "William Shakespeare wrote *Romeo and Juliet*.", "ms": 9302}
+{"suite": "chat", "q": "give me a dinner idea with eggs and rice", "got": "How about a simple egg and rice dish? Cook rice, cook eggs, and combine them. You can add some cheese or vegetables for extra flavor.", "ms": 19576}
+{"suite": "chat", "q": "what does a VPN do", "got": "A VPN (Virtual Private Network) routes your internet traffic through a secure server, masking your real IP address and enhancing privacy. It allows you to access content blocked in your region and encrypt your data.", "ms": 27578}
+{"summary": {"model": "Qwen3-1.7B-4bit", "load_s": 2.15, "machine": "Linux x86_64 4 CPUs", "chat": {"n": 8, "total_s": 116.0, "median_ms": 11294.13, "mean_ms": 14502.4, "p95_ms": 24164.0}}}
