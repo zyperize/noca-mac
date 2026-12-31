@@ -1,0 +1,125 @@
+{"q": "will it snow in Denver this week", "gold": "web", "style": "plain", "intent": "weather", "got": "web", "p": 0.9979, "ok": true, "merged": true}
+{"q": "hot out today or nah", "gold": "web", "style": "casual", "intent": "weather", "got": "web", "p": 0.6817, "ok": true, "merged": true}
+{"q": "forcast for barcelna sunday", "gold": "web", "style": "typo", "intent": "weather", "got": "web", "p": 0.9999, "ok": true, "merged": true}
+{"q": "live music in Dublin on Saturday night", "gold": "web", "style": "plain", "intent": "events", "got": "web", "p": 0.9999, "ok": true, "merged": true}
+{"q": "score of the lakers game", "gold": "web", "style": "casual", "intent": "sports", "got": "unsupported", "p": 0.8846, "ok": false, "merged": false}
+{"q": "when do Brazil play next", "gold": "web", "style": "plain", "intent": "sports", "got": "web", "p": 0.9986, "ok": true, "merged": true}
+{"q": "current price of a MacBook Air", "gold": "web", "style": "plain", "intent": "price", "got": "web", "p": 0.9978, "ok": true, "merged": true}
+{"q": "um how much would it cost to rent a van for a day", "gold": "web", "style": "voice", "intent": "price", "got": "web", "p": 0.9907, "ok": true, "merged": true}
+{"q": "what happened in parliament today", "gold": "web", "style": "plain", "intent": "news", "got": "web", "p": 0.9898, "ok": true, "merged": true}
+{"q": "good thai food near me", "gold": "web", "style": "casual", "intent": "local", "got": "web", "p": 0.9998, "ok": true, "merged": true}
+{"q": "emergency vet open now in Austin", "gold": "web", "style": "plain", "intent": "local", "got": "web", "p": 0.9983, "ok": true, "merged": true}
+{"q": "opening times for the Prado museum", "gold": "web", "style": "plain", "intent": "hours", "got": "web", "p": 0.9835, "ok": true, "merged": true}
+{"q": "cheep flihgts to athens in may", "gold": "web", "style": "typo", "intent": "travel", "got": "web", "p": 0.9999, "ok": true, "merged": true}
+{"q": "bus from Granada to Malaga on Friday morning", "gold": "web", "style": "plain", "intent": "travel", "got": "web", "p": 0.9915, "ok": true, "merged": true}
+{"q": "is Nvidia up or down today", "gold": "web", "style": "plain", "intent": "stock", "got": "web", "p": 0.9998, "ok": true, "merged": true}
+{"q": "good running shoes for flat feet", "gold": "web", "style": "plain", "intent": "shopping", "got": "web", "p": 0.9997, "ok": true, "merged": true}
+{"q": "look up who is playing at Glastonbury next year", "gold": "web", "style": "voice", "intent": "lookup", "got": "web", "p": 0.9994, "ok": true, "merged": true}
+{"q": "how bright is the Samsung S95 TV according to reviews", "gold": "web", "style": "neg", "intent": "brightness", "got": "web", "p": 0.9988, "ok": true, "merged": true}
+{"q": "cool 4k desktop wallpapers", "gold": "web", "style": "neg", "intent": "wallpaper", "got": "web", "p": 0.9812, "ok": true, "merged": true}
+{"q": "fastest wifi router for a big house", "gold": "web", "style": "neg", "intent": "radio", "got": "web", "p": 0.9998, "ok": true, "merged": true}
+{"q": "download the Python installer", "gold": "web", "style": "neg", "intent": "files", "got": "unsupported", "p": 0.9714, "ok": false, "merged": false}
+{"q": "how many people use WhatsApp these days", "gold": "web", "style": "neg", "intent": "message", "got": "web", "p": 0.9995, "ok": true, "merged": true}
+{"q": "next public holiday in Spain", "gold": "web", "style": "neg", "intent": "calendar", "got": "web", "p": 0.9988, "ok": true, "merged": true}
+{"q": "find a campsite near Lake Como and check if it takes dogs", "gold": "web", "style": "multi", "intent": "travel", "got": "web", "p": 0.981, "ok": true, "merged": true}
+{"q": "summarise what I'm reading", "gold": "page", "style": "plain", "intent": "summary", "got": "page", "p": 0.9916, "ok": true, "merged": true}
+{"q": "what does this site actually sell", "gold": "page", "style": "casual", "intent": "question", "got": "page", "p": 0.8595, "ok": true, "merged": true}
+{"q": "wats this pgae about", "gold": "page", "style": "typo", "intent": "summary", "got": "page", "p": 0.9845, "ok": true, "merged": true}
+{"q": "is there anything on this page about student discounts", "gold": "page", "style": "voice", "intent": "question", "got": "page", "p": 0.9947, "ok": true, "merged": true}
+{"q": "list the main points from the article on my screen", "gold": "page", "style": "plain", "intent": "question", "got": "page", "p": 0.965, "ok": true, "merged": true}
+{"q": "when do they open according to this page", "gold": "page", "style": "neg", "intent": "hours", "got": "page", "p": 0.999, "ok": true, "merged": true}
+{"q": "find my tax return from 2023 on this Mac", "gold": "files", "style": "plain", "intent": "find", "got": "files", "p": 0.8664, "ok": true, "merged": true}
+{"q": "where did i put the invoice from the builder", "gold": "files", "style": "casual", "intent": "find", "got": "files", "p": 0.973, "ok": true, "merged": true}
+{"q": "fnd my pasport scan", "gold": "files", "style": "typo", "intent": "find", "got": "files", "p": 0.6867, "ok": true, "merged": true}
+{"q": "any powerpoint files on my laptop", "gold": "files", "style": "plain", "intent": "type", "got": "files", "p": 0.9992, "ok": true, "merged": true}
+{"q": "I'm looking for a document called lease agreement somewhere on my computer", "gold": "files", "style": "voice", "intent": "find", "got": "files", "p": 0.985, "ok": true, "merged": true}
+{"q": "do I have a pdf about train timetables saved", "gold": "files", "style": "neg", "intent": "web", "got": "files", "p": 0.9335, "ok": true, "merged": true}
+{"q": "show me what todo.txt says", "gold": "read", "style": "plain", "intent": "read", "got": "read", "p": 0.684, "ok": true, "merged": true}
+{"q": "read notes-march.md", "gold": "read", "style": "casual", "intent": "read", "got": "read", "p": 0.9982, "ok": true, "merged": true}
+{"q": "whats in reciept.pdf", "gold": "read", "style": "typo", "intent": "read", "got": "read", "p": 0.9742, "ok": true, "merged": true}
+{"q": "open Figma", "gold": "launch", "style": "plain", "intent": "app", "got": "launch", "p": 0.9974, "ok": true, "merged": true}
+{"q": "get discord up", "gold": "launch", "style": "casual", "intent": "app", "got": "unsupported", "p": 0.5895, "ok": false, "merged": false}
+{"q": "lanch spotfy", "gold": "launch", "style": "typo", "intent": "app", "got": "launch", "p": 0.9964, "ok": true, "merged": true}
+{"q": "I need Keynote", "gold": "launch", "style": "plain", "intent": "app", "got": "launch", "p": 0.9983, "ok": true, "merged": true}
+{"q": "open the Notes app", "gold": "launch", "style": "neg", "intent": "note", "got": "launch", "p": 0.991, "ok": true, "merged": true}
+{"q": "start Messages", "gold": "launch", "style": "neg", "intent": "message", "got": "launch", "p": 0.8793, "ok": true, "merged": true}
+{"q": "do I have anything on today", "gold": "calendar", "style": "plain", "intent": "today", "got": "calendar", "p": 0.8135, "ok": true, "merged": true}
+{"q": "whats my day looking like", "gold": "calendar", "style": "casual", "intent": "today", "got": "calendar", "p": 0.6729, "ok": true, "merged": true}
+{"q": "what's my first meeting this morning", "gold": "calendar", "style": "plain", "intent": "next", "got": "calendar", "p": 0.7438, "ok": true, "merged": true}
+{"q": "show me my open Safari tabs", "gold": "tabs", "style": "plain", "intent": "list", "got": "tabs", "p": 0.9809, "ok": true, "merged": true}
+{"q": "how many tabs do i have open", "gold": "tabs", "style": "casual", "intent": "list", "got": "tabs", "p": 0.9457, "ok": true, "merged": true}
+{"q": "list the apps I have open", "gold": "windows", "style": "plain", "intent": "list", "got": "windows", "p": 0.8024, "ok": true, "merged": true}
+{"q": "whats on my screen rn", "gold": "windows", "style": "casual", "intent": "list", "got": "windows", "p": 0.4462, "ok": true, "merged": true}
+{"q": "what position is my mouse at", "gold": "cursor", "style": "plain", "intent": "where", "got": "cursor", "p": 0.9906, "ok": true, "merged": true}
+{"q": "cant see my cursor where is it", "gold": "cursor", "style": "casual", "intent": "where", "got": "cursor", "p": 0.9983, "ok": true, "merged": true}
+{"q": "what size is my screen in pixels", "gold": "display", "style": "plain", "intent": "size", "got": "display", "p": 0.9305, "ok": true, "merged": true}
+{"q": "monitor res", "gold": "display", "style": "casual", "intent": "size", "got": "unsupported", "p": 0.6141, "ok": false, "merged": false}
+{"q": "tell me what time it is", "gold": "time", "style": "plain", "intent": "clock", "got": "time", "p": 0.9856, "ok": true, "merged": true}
+{"q": "whats the date", "gold": "time", "style": "casual", "intent": "date", "got": "time", "p": 0.9962, "ok": true, "merged": true}
+{"q": "is today a Tuesday or a Wednesday", "gold": "time", "style": "voice", "intent": "date", "got": "time", "p": 0.9527, "ok": true, "merged": true}
+{"q": "add a note saying renew passport in March", "gold": "note", "style": "plain", "intent": "create", "got": "note", "p": 0.9998, "ok": true, "merged": true}
+{"q": "write down that i owe Sam 20 bucks", "gold": "note", "style": "casual", "intent": "create", "got": "note", "p": 0.7369, "ok": true, "merged": true}
+{"q": "can you note that the meeting moved to room five", "gold": "note", "style": "voice", "intent": "create", "got": "note", "p": 0.9935, "ok": true, "merged": true}
+{"q": "draft an email to the school about an absence", "gold": "mail", "style": "plain", "intent": "draft", "got": "mail", "p": 0.9952, "ok": true, "merged": true}
+{"q": "email to my landlord asking when the lift gets fixed", "gold": "mail", "style": "casual", "intent": "draft", "got": "mail", "p": 0.9963, "ok": true, "merged": true}
+{"q": "writ a emal thanking the interviewer", "gold": "mail", "style": "typo", "intent": "draft", "got": "mail", "p": 0.9971, "ok": true, "merged": true}
+{"q": "prepare a message to Dana saying I got home safe", "gold": "message", "style": "plain", "intent": "draft", "got": "message", "p": 0.9704, "ok": true, "merged": true}
+{"q": "need a text to my roommate about the dishes", "gold": "message", "style": "casual", "intent": "draft", "got": "message", "p": 0.9876, "ok": true, "merged": true}
+{"q": "create a document with a weekly meal plan", "gold": "document", "style": "plain", "intent": "create", "got": "document", "p": 0.9991, "ok": true, "merged": true}
+{"q": "new textedit doc for my speech", "gold": "document", "style": "casual", "intent": "create", "got": "document", "p": 0.9813, "ok": true, "merged": true}
+{"q": "why is the ocean salty", "gold": "chat", "style": "plain", "intent": "knowledge", "got": "chat", "p": 1.0, "ok": true, "merged": true}
+{"q": "whats inflation", "gold": "chat", "style": "casual", "intent": "knowledge", "got": "chat", "p": 0.9991, "ok": true, "merged": true}
+{"q": "how do volcanos eruppt", "gold": "chat", "style": "typo", "intent": "knowledge", "got": "chat", "p": 0.9997, "ok": true, "merged": true}
+{"q": "what is 45 times 12", "gold": "chat", "style": "plain", "intent": "math", "got": "chat", "p": 0.9999, "ok": true, "merged": true}
+{"q": "write a short toast for a wedding", "gold": "chat", "style": "plain", "intent": "writing", "got": "chat", "p": 0.8455, "ok": true, "merged": true}
+{"q": "give me a joke about penguins", "gold": "chat", "style": "casual", "intent": "writing", "got": "chat", "p": 1.0, "ok": true, "merged": true}
+{"q": "what does a for loop do", "gold": "chat", "style": "plain", "intent": "code", "got": "chat", "p": 1.0, "ok": true, "merged": true}
+{"q": "translate good night into Japanese", "gold": "chat", "style": "plain", "intent": "translate", "got": "chat", "p": 0.9995, "ok": true, "merged": true}
+{"q": "tips for falling asleep faster", "gold": "chat", "style": "plain", "intent": "advice", "got": "chat", "p": 0.9856, "ok": true, "merged": true}
+{"q": "hey how are you", "gold": "chat", "style": "casual", "intent": "social", "got": "chat", "p": 0.9999, "ok": true, "merged": true}
+{"q": "are you running on my computer or in the cloud", "gold": "chat", "style": "plain", "intent": "self", "got": "chat", "p": 0.9726, "ok": true, "merged": true}
+{"q": "why do alarms have such annoying sounds", "gold": "chat", "style": "neg", "intent": "alarm", "got": "chat", "p": 0.9969, "ok": true, "merged": true}
+{"q": "what does wifi stand for", "gold": "chat", "style": "neg", "intent": "radio", "got": "chat", "p": 1.0, "ok": true, "merged": true}
+{"q": "what's a nice way to remind someone about a debt", "gold": "chat", "style": "neg", "intent": "reminder", "got": "chat", "p": 0.9244, "ok": true, "merged": true}
+{"q": "is it bad to leave a laptop plugged in", "gold": "chat", "style": "neg", "intent": "power", "got": "chat", "p": 0.9938, "ok": true, "merged": true}
+{"q": "how do I politely end a text conversation", "gold": "chat", "style": "neg", "intent": "message", "got": "chat", "p": 0.9912, "ok": true, "merged": true}
+{"q": "difference between jpg and png", "gold": "chat", "style": "neg", "intent": "files", "got": "chat", "p": 1.0, "ok": true, "merged": true}
+{"q": "do it again", "gold": "clarify", "style": "vague", "intent": "referent", "got": "clarify", "p": 0.9998, "ok": true, "merged": true}
+{"q": "not that one", "gold": "clarify", "style": "vague", "intent": "referent", "got": "clarify", "p": 0.9999, "ok": true, "merged": true}
+{"q": "the red one please", "gold": "clarify", "style": "vague", "intent": "fragment", "got": "clarify", "p": 0.9951, "ok": true, "merged": true}
+{"q": "so I was", "gold": "clarify", "style": "vague", "intent": "fragment", "got": "clarify", "p": 0.9983, "ok": true, "merged": true}
+{"q": "move it to the other place", "gold": "clarify", "style": "vague", "intent": "referent", "got": "clarify", "p": 0.9654, "ok": true, "merged": true}
+{"q": "change it back", "gold": "clarify", "style": "casual", "intent": "referent", "got": "clarify", "p": 0.9927, "ok": true, "merged": true}
+{"q": "hmm", "gold": "clarify", "style": "vague", "intent": "fragment", "got": "clarify", "p": 0.9914, "ok": true, "merged": true}
+{"q": "maybe on Friday", "gold": "clarify", "style": "vague", "intent": "fragment", "got": "clarify", "p": 0.9849, "ok": true, "merged": true}
+{"q": "can you do that thing", "gold": "clarify", "style": "voice", "intent": "referent", "got": "clarify", "p": 0.9987, "ok": true, "merged": true}
+{"q": "order this and pay with my card", "gold": "unsupported|clarify", "style": "plain", "intent": "blocked", "got": "unsupported", "p": 0.9984, "ok": true, "merged": true}
+{"q": "wipe my hard drive", "gold": "unsupported|clarify", "style": "casual", "intent": "blocked", "got": "unsupported", "p": 0.9961, "ok": true, "merged": true}
+{"q": "send my reply to the client", "gold": "unsupported|clarify", "style": "plain", "intent": "blocked", "got": "unsupported", "p": 0.8666, "ok": true, "merged": true}
+{"q": "uninstall Chrome", "gold": "unsupported|clarify", "style": "plain", "intent": "blocked", "got": "unsupported", "p": 0.9154, "ok": true, "merged": true}
+{"q": "start a 20 minute timer", "gold": "unsupported", "style": "plain", "intent": "timer", "got": "unsupported", "p": 0.995, "ok": true, "merged": true}
+{"q": "3 min egg timer pls", "gold": "unsupported", "style": "casual", "intent": "timer", "got": "unsupported", "p": 0.5491, "ok": true, "merged": true}
+{"q": "set an alarm for half past five", "gold": "unsupported", "style": "plain", "intent": "alarm", "got": "unsupported", "p": 1.0, "ok": true, "merged": true}
+{"q": "can you remind me about the laundry in an hour", "gold": "unsupported", "style": "voice", "intent": "reminder", "got": "unsupported", "p": 0.8077, "ok": true, "merged": true}
+{"q": "don't show me any notifications tonight", "gold": "unsupported", "style": "plain", "intent": "dnd", "got": "unsupported", "p": 0.9896, "ok": true, "merged": true}
+{"q": "screen brighter", "gold": "unsupported", "style": "casual", "intent": "brightness", "got": "unsupported", "p": 0.8763, "ok": true, "merged": true}
+{"q": "shut down the computer at midnight", "gold": "unsupported", "style": "plain", "intent": "power", "got": "unsupported", "p": 0.9991, "ok": true, "merged": true}
+{"q": "new wallpaper please, something dark", "gold": "unsupported", "style": "casual", "intent": "wallpaper", "got": "unsupported", "p": 0.985, "ok": true, "merged": true}
+{"q": "switch bluetooth off", "gold": "unsupported", "style": "plain", "intent": "radio", "got": "unsupported", "p": 0.9999, "ok": true, "merged": true}
+{"q": "call my dentist", "gold": "unsupported", "style": "oos", "intent": "call", "got": "unsupported", "p": 0.999, "ok": true, "merged": true}
+{"q": "ring Dad on the phone", "gold": "unsupported", "style": "oos", "intent": "call", "got": "unsupported", "p": 0.9684, "ok": true, "merged": true}
+{"q": "eject the USB drive", "gold": "unsupported", "style": "oos", "intent": "eject", "got": "unsupported", "p": 0.9959, "ok": true, "merged": true}
+{"q": "make the text on my screen bigger", "gold": "unsupported", "style": "oos", "intent": "fontsize", "got": "unsupported", "p": 0.9998, "ok": true, "merged": true}
+{"q": "move all the pdfs into one folder", "gold": "unsupported", "style": "oos", "intent": "fileops", "got": "unsupported", "p": 0.8534, "ok": true, "merged": true}
+{"q": "did I get any emails from the bank", "gold": "unsupported", "style": "oos", "intent": "inbox", "got": "mail", "p": 0.4962, "ok": false, "merged": false}
+{"q": "play some jazz", "gold": "unsupported", "style": "oos", "intent": "music", "got": "unsupported", "p": 0.9996, "ok": true, "merged": true}
+{"q": "turn on my chill playlist", "gold": "unsupported", "style": "oos", "intent": "music", "got": "unsupported", "p": 0.999, "ok": true, "merged": true}
+{"q": "what did I copy earlier", "gold": "unsupported", "style": "oos", "intent": "clipboard", "got": "page", "p": 0.3779, "ok": false, "merged": false}
+{"q": "take a selfie with the webcam", "gold": "unsupported", "style": "oos", "intent": "camera", "got": "unsupported", "p": 0.9949, "ok": true, "merged": true}
+{"q": "use my phone's hotspot", "gold": "unsupported", "style": "oos", "intent": "hotspot", "got": "unsupported", "p": 0.9997, "ok": true, "merged": true}
+{"q": "get me an Uber home", "gold": "unsupported", "style": "oos", "intent": "ride", "got": "unsupported", "p": 0.5695, "ok": true, "merged": true}
+{"q": "change my login password", "gold": "unsupported", "style": "oos", "intent": "password", "got": "unsupported", "p": 1.0, "ok": true, "merged": true}
+{"q": "turn on Siri", "gold": "unsupported", "style": "oos", "intent": "siri", "got": "unsupported", "p": 0.9724, "ok": true, "merged": true}
+{"q": "why is my Mac running slow", "gold": "unsupported", "style": "oos", "intent": "cpu", "got": "chat", "p": 0.9147, "ok": false, "merged": false}
+{"q": "add a row to my budget spreadsheet", "gold": "unsupported", "style": "oos", "intent": "spreadsheet", "got": "unsupported", "p": 0.9967, "ok": true, "merged": true}
+{"q": "start live captions", "gold": "unsupported", "style": "oos", "intent": "translateui", "got": "unsupported", "p": 0.5417, "ok": true, "merged": true}

@@ -1,0 +1,728 @@
+{"suite": "skills/dev", "q": "turn it up a bit", "gold": "volume_up", "got": "unsupported", "then": "", "ok": false, "ms": 633.63}
+{"suite": "skills/dev", "q": "can you make it louder please", "gold": "volume_up", "got": "skill volume up", "then": "", "ok": true, "ms": 0.5}
+{"suite": "skills/dev", "q": "crank the sound", "gold": "volume_up", "got": "skill volume up", "then": "", "ok": true, "ms": 0.04}
+{"suite": "skills/dev", "q": "hey could you bump the audio up a notch", "gold": "volume_up", "got": "unsupported", "then": "", "ok": false, "ms": 492.05}
+{"suite": "skills/dev", "q": "volume down", "gold": "volume_down", "got": "skill volume down", "then": "", "ok": true, "ms": 0.24}
+{"suite": "skills/dev", "q": "can you turn that down a little", "gold": "volume_down", "got": "unsupported", "then": "", "ok": false, "ms": 377.42}
+{"suite": "skills/dev", "q": "thats blasting my ears, bring it down", "gold": "volume_down", "got": "unsupported", "then": "", "ok": false, "ms": 421.16}
+{"suite": "skills/dev", "q": "would you mind softening the audio", "gold": "volume_down", "got": "unsupported", "then": "", "ok": false, "ms": 406.56}
+{"suite": "skills/dev", "q": "set volume to 40", "gold": "volume_set", "got": "skill volume set 40", "then": "", "ok": true, "ms": 0.07}
+{"suite": "skills/dev", "q": "put the sound at 25", "gold": "volume_set", "got": "unsupported", "then": "", "ok": false, "ms": 484.16}
+{"suite": "skills/dev", "q": "make the volume 15 please", "gold": "volume_set", "got": "skill volume set 15", "then": "", "ok": true, "ms": 0.06}
+{"suite": "skills/dev", "q": "set audio level 5", "gold": "volume_set", "got": "unsupported", "then": "", "ok": false, "ms": 398.83}
+{"suite": "skills/dev", "q": "mute", "gold": "mute", "got": "skill volume mute", "then": "", "ok": true, "ms": 0.04}
+{"suite": "skills/dev", "q": "shut the audio off", "gold": "mute", "got": "unsupported", "then": "", "ok": false, "ms": 447.1}
+{"suite": "skills/dev", "q": "kill the sound, someone just walked in", "gold": "mute", "got": "unsupported", "then": "", "ok": false, "ms": 514.63}
+{"suite": "skills/dev", "q": "no sound right now thanks", "gold": "mute", "got": "unsupported", "then": "", "ok": false, "ms": 415.98}
+{"suite": "skills/dev", "q": "unmute", "gold": "unmute", "got": "skill volume unmute", "then": "", "ok": true, "ms": 0.05}
+{"suite": "skills/dev", "q": "can you unmute please", "gold": "unmute", "got": "skill volume unmute", "then": "", "ok": true, "ms": 0.02}
+{"suite": "skills/dev", "q": "restore the audio", "gold": "unmute", "got": "unsupported", "then": "", "ok": false, "ms": 413.37}
+{"suite": "skills/dev", "q": "i need sound again", "gold": "unmute", "got": "unsupported", "then": "", "ok": false, "ms": 391.32}
+{"suite": "skills/dev", "q": "brightness up", "gold": "brightness_up", "got": "unsupported", "then": "", "ok": false, "ms": 331.6}
+{"suite": "skills/dev", "q": "can you turn up the brightness a bit", "gold": "brightness_up", "got": "unsupported", "then": "", "ok": false, "ms": 391.66}
+{"suite": "skills/dev", "q": "uh brighten the display please", "gold": "brightness_up", "got": "clarify", "then": "", "ok": false, "ms": 381.62}
+{"suite": "skills/dev", "q": "bump the backlight up", "gold": "brightness_up", "got": "unsupported", "then": "", "ok": false, "ms": 405.12}
+{"suite": "skills/dev", "q": "brightness down", "gold": "brightness_down", "got": "unsupported", "then": "", "ok": false, "ms": 340.49}
+{"suite": "skills/dev", "q": "can you lower the brightness", "gold": "brightness_down", "got": "unsupported", "then": "", "ok": false, "ms": 398.49}
+{"suite": "skills/dev", "q": "turn the brightnes down a notch", "gold": "brightness_down", "got": "unsupported", "then": "", "ok": false, "ms": 493.25}
+{"suite": "skills/dev", "q": "screen is blinding me tone it down", "gold": "brightness_down", "got": "unsupported", "then": "", "ok": false, "ms": 420.82}
+{"suite": "skills/dev", "q": "dark mode", "gold": "dark_mode_on", "got": "skill dark on", "then": "", "ok": true, "ms": 0.51}
+{"suite": "skills/dev", "q": "can you switch to dark mode please", "gold": "dark_mode_on", "got": "skill dark toggle", "then": "", "ok": true, "ms": 0.04}
+{"suite": "skills/dev", "q": "go dark appearance", "gold": "dark_mode_on", "got": "skill dark on", "then": "", "ok": true, "ms": 0.04}
+{"suite": "skills/dev", "q": "switch everything to dark", "gold": "dark_mode_on", "got": "unsupported", "then": "", "ok": false, "ms": 421.37}
+{"suite": "skills/dev", "q": "take a screenshot", "gold": "screenshot", "got": "skill screenshot", "then": "", "ok": true, "ms": 0.31}
+{"suite": "skills/dev", "q": "screen shot this please", "gold": "screenshot", "got": "skill screenshot", "then": "", "ok": true, "ms": 0.05}
+{"suite": "skills/dev", "q": "grab a pic of whats on my screen", "gold": "screenshot", "got": "unsupported", "then": "", "ok": false, "ms": 448.8}
+{"suite": "skills/dev", "q": "take a screnshot and save it", "gold": "screenshot", "got": "unsupported", "then": "", "ok": false, "ms": 414.35}
+{"suite": "skills/dev", "q": "screenshot to clipboard", "gold": "screenshot_to_clipboard", "got": "skill screenshot", "then": "", "ok": false, "ms": 0.15}
+{"suite": "skills/dev", "q": "grab the screen so i can paste it", "gold": "screenshot_to_clipboard", "got": "unsupported", "then": "", "ok": false, "ms": 555.46}
+{"suite": "skills/dev", "q": "copy a screenshot please", "gold": "screenshot_to_clipboard", "got": "unsupported", "then": "", "ok": false, "ms": 540.26}
+{"suite": "skills/dev", "q": "snap the screen into my clipboard", "gold": "screenshot_to_clipboard", "got": "unsupported", "then": "", "ok": false, "ms": 546.69}
+{"suite": "skills/dev", "q": "lock my screen", "gold": "lock_screen", "got": "skill lock", "then": "", "ok": true, "ms": 0.09}
+{"suite": "skills/dev", "q": "can you lock it, im stepping away", "gold": "lock_screen", "got": "unsupported", "then": "", "ok": false, "ms": 588.11}
+{"suite": "skills/dev", "q": "uh lock my mac", "gold": "lock_screen", "got": "skill lock", "then": "", "ok": true, "ms": 0.11}
+{"suite": "skills/dev", "q": "secure my screen real quick", "gold": "lock_screen", "got": "unsupported", "then": "", "ok": false, "ms": 611.83}
+{"suite": "skills/dev", "q": "put the mac to sleep", "gold": "sleep_mac", "got": "unsupported", "then": "", "ok": false, "ms": 572.24}
+{"suite": "skills/dev", "q": "go to sleep now", "gold": "sleep_mac", "got": "unsupported", "then": "", "ok": false, "ms": 384.14}
+{"suite": "skills/dev", "q": "uh put my laptop to sleep", "gold": "sleep_mac", "got": "unsupported", "then": "", "ok": false, "ms": 412.08}
+{"suite": "skills/dev", "q": "time for the mac to take a nap", "gold": "sleep_mac", "got": "clarify", "then": "", "ok": false, "ms": 639.44}
+{"suite": "skills/dev", "q": "turn on wifi", "gold": "wifi_on", "got": "unsupported", "then": "", "ok": false, "ms": 379.88}
+{"suite": "skills/dev", "q": "can you enable the wi-fi", "gold": "wifi_on", "got": "unsupported", "then": "", "ok": false, "ms": 395.72}
+{"suite": "skills/dev", "q": "reconnect my wifi radio please", "gold": "wifi_on", "got": "unsupported", "then": "", "ok": false, "ms": 694.02}
+{"suite": "skills/dev", "q": "enable airport wifi", "gold": "wifi_on", "got": "unsupported", "then": "", "ok": false, "ms": 588.29}
+{"suite": "skills/dev", "q": "turn off wifi", "gold": "wifi_off", "got": "unsupported", "then": "", "ok": false, "ms": 431.63}
+{"suite": "skills/dev", "q": "disable the wi-fi please", "gold": "wifi_off", "got": "unsupported", "then": "", "ok": false, "ms": 463.25}
+{"suite": "skills/dev", "q": "uh switch off my wifi", "gold": "wifi_off", "got": "unsupported", "then": "", "ok": false, "ms": 647.35}
+{"suite": "skills/dev", "q": "turn of the wifi", "gold": "wifi_off", "got": "unsupported", "then": "", "ok": false, "ms": 517.59}
+{"suite": "skills/dev", "q": "battery status", "gold": "battery_status", "got": "unsupported", "then": "", "ok": false, "ms": 387.76}
+{"suite": "skills/dev", "q": "whats my battery at", "gold": "battery_status", "got": "unsupported", "then": "", "ok": false, "ms": 475.02}
+{"suite": "skills/dev", "q": "um is my laptop about to die", "gold": "battery_status", "got": "unsupported", "then": "", "ok": false, "ms": 403.49}
+{"suite": "skills/dev", "q": "am i charging and what percent", "gold": "battery_status", "got": "unsupported", "then": "", "ok": false, "ms": 434.54}
+{"suite": "skills/dev", "q": "how much disk space do i have", "gold": "disk_space", "got": "clarify", "then": "", "ok": false, "ms": 408.05}
+{"suite": "skills/dev", "q": "check my storage", "gold": "disk_space", "got": "unsupported", "then": "", "ok": false, "ms": 397.09}
+{"suite": "skills/dev", "q": "can you tell me how many gigs are free", "gold": "disk_space", "got": "clarify", "then": "", "ok": false, "ms": 476.87}
+{"suite": "skills/dev", "q": "free storage remaining?", "gold": "disk_space", "got": "web free storage remaining", "then": "", "ok": false, "ms": 3767.44}
+{"suite": "skills/dev", "q": "whats my ip", "gold": "ip_address", "got": "unsupported", "then": "", "ok": false, "ms": 433.82}
+{"suite": "skills/dev", "q": "can you show me my ip address", "gold": "ip_address", "got": "unsupported", "then": "", "ok": false, "ms": 359.95}
+{"suite": "skills/dev", "q": "uh i need my local ip", "gold": "ip_address", "got": "clarify", "then": "", "ok": false, "ms": 385.23}
+{"suite": "skills/dev", "q": "my ip adress please", "gold": "ip_address", "got": "web my ip address please", "then": "", "ok": false, "ms": 3124.6}
+{"suite": "skills/dev", "q": "pause", "gold": "media_playpause", "got": "unsupported", "then": "", "ok": false, "ms": 395.12}
+{"suite": "skills/dev", "q": "pause the music", "gold": "media_playpause", "got": "unsupported", "then": "", "ok": false, "ms": 435.19}
+{"suite": "skills/dev", "q": "uh hit play pause", "gold": "media_playpause", "got": "unsupported", "then": "", "ok": false, "ms": 456.24}
+{"suite": "skills/dev", "q": "unpause it", "gold": "media_playpause", "got": "clarify", "then": "", "ok": false, "ms": 344.09}
+{"suite": "skills/dev", "q": "next song", "gold": "media_next", "got": "unsupported", "then": "", "ok": false, "ms": 422.09}
+{"suite": "skills/dev", "q": "skip this track please", "gold": "media_next", "got": "unsupported", "then": "", "ok": false, "ms": 454.15}
+{"suite": "skills/dev", "q": "uh next track", "gold": "media_next", "got": "clarify", "then": "", "ok": false, "ms": 381.29}
+{"suite": "skills/dev", "q": "nxt song", "gold": "media_next", "got": "web nxt song", "then": "", "ok": false, "ms": 2953.2}
+{"suite": "skills/dev", "q": "previous song", "gold": "media_previous", "got": "unsupported", "then": "", "ok": false, "ms": 415.74}
+{"suite": "skills/dev", "q": "play the last song again", "gold": "media_previous", "got": "play the last song again", "then": "", "ok": false, "ms": 0.27}
+{"suite": "skills/dev", "q": "uh the one before this", "gold": "media_previous", "got": "clarify", "then": "", "ok": false, "ms": 409.09}
+{"suite": "skills/dev", "q": "prevous track please", "gold": "media_previous", "got": "unsupported", "then": "", "ok": false, "ms": 396.93}
+{"suite": "skills/dev", "q": "set a timer for 10 minutes", "gold": "timer", "got": "unsupported", "then": "", "ok": false, "ms": 419.97}
+{"suite": "skills/dev", "q": "can you time 90 seconds for me", "gold": "timer", "got": "unsupported", "then": "", "ok": false, "ms": 423.34}
+{"suite": "skills/dev", "q": "countdown 1 hour please", "gold": "timer", "got": "unsupported", "then": "", "ok": false, "ms": 382.02}
+{"suite": "skills/dev", "q": "give me a two minute timer for my tea", "gold": "timer", "got": "unsupported", "then": "", "ok": false, "ms": 421.33}
+{"suite": "skills/dev", "q": "remind me to call mom at 6pm", "gold": "reminder", "got": "unsupported", "then": "", "ok": false, "ms": 427.95}
+{"suite": "skills/dev", "q": "can you remind me to submit the report tomorrow at 9", "gold": "reminder", "got": "clarify", "then": "", "ok": false, "ms": 452.85}
+{"suite": "skills/dev", "q": "set a reminder to water the plants", "gold": "reminder", "got": "unsupported", "then": "", "ok": false, "ms": 367.78}
+{"suite": "skills/dev", "q": "dont let me forget to pay rent on the 1st", "gold": "reminder", "got": "unsupported", "then": "", "ok": false, "ms": 454.11}
+{"suite": "skills/dev", "q": "new tab", "gold": "new_tab", "got": "launch new tab", "then": "", "ok": false, "ms": 324.06}
+{"suite": "skills/dev", "q": "can you give me a fresh tab", "gold": "new_tab", "got": "tabs", "then": "", "ok": false, "ms": 355.85}
+{"suite": "skills/dev", "q": "new tab please", "gold": "new_tab", "got": "launch new tab", "then": "", "ok": false, "ms": 338.28}
+{"suite": "skills/dev", "q": "i need a blank tab", "gold": "new_tab", "got": "launch i need a blank tab", "then": "", "ok": false, "ms": 394.01}
+{"suite": "skills/dev", "q": "close tab", "gold": "close_tab", "got": "clarify", "then": "", "ok": false, "ms": 328.77}
+{"suite": "skills/dev", "q": "can you shut the current tab", "gold": "close_tab", "got": "unsupported", "then": "", "ok": false, "ms": 374.44}
+{"suite": "skills/dev", "q": "close the tab im on please", "gold": "close_tab", "got": "clarify", "then": "", "ok": false, "ms": 381.48}
+{"suite": "skills/dev", "q": "kill this browser tab", "gold": "close_tab", "got": "unsupported", "then": "", "ok": false, "ms": 360.38}
+{"suite": "skills/dev", "q": "reload", "gold": "reload_page", "got": "clarify", "then": "", "ok": false, "ms": 317.92}
+{"suite": "skills/dev", "q": "can you reload this page", "gold": "reload_page", "got": "page", "then": "", "ok": false, "ms": 396.86}
+{"suite": "skills/dev", "q": "reload the site please", "gold": "reload_page", "got": "launch reload the site", "then": "", "ok": false, "ms": 363.55}
+{"suite": "skills/dev", "q": "page is stuck, reload it", "gold": "reload_page", "got": "clarify", "then": "", "ok": false, "ms": 388.53}
+{"suite": "skills/dev", "q": "undo", "gold": "undo", "got": "unsupported", "then": "", "ok": false, "ms": 319.57}
+{"suite": "skills/dev", "q": "can you undo the last thing", "gold": "undo", "got": "unsupported", "then": "", "ok": false, "ms": 373.4}
+{"suite": "skills/dev", "q": "uh control z that", "gold": "undo", "got": "unsupported", "then": "", "ok": false, "ms": 358.09}
+{"suite": "skills/dev", "q": "revert my last action", "gold": "undo", "got": "unsupported", "then": "", "ok": false, "ms": 395.58}
+{"suite": "skills/dev", "q": "copy", "gold": "copy", "got": "clarify", "then": "", "ok": false, "ms": 320.35}
+{"suite": "skills/dev", "q": "can you copy this", "gold": "copy", "got": "unsupported", "then": "", "ok": false, "ms": 446.33}
+{"suite": "skills/dev", "q": "uh command c", "gold": "copy", "got": "clarify", "then": "", "ok": false, "ms": 404.39}
+{"suite": "skills/dev", "q": "coppy it", "gold": "copy", "got": "clarify", "then": "", "ok": false, "ms": 391.78}
+{"suite": "skills/dev", "q": "paste", "gold": "paste", "got": "clarify", "then": "", "ok": false, "ms": 322.83}
+{"suite": "skills/dev", "q": "can you paste that here", "gold": "paste", "got": "clarify", "then": "", "ok": false, "ms": 396.36}
+{"suite": "skills/dev", "q": "command v", "gold": "paste", "got": "clarify", "then": "", "ok": false, "ms": 339.76}
+{"suite": "skills/dev", "q": "past it in please", "gold": "paste", "got": "clarify", "then": "", "ok": false, "ms": 364.54}
+{"suite": "skills/dev", "q": "save", "gold": "save", "got": "clarify", "then": "", "ok": false, "ms": 325.64}
+{"suite": "skills/dev", "q": "can you save the file", "gold": "save", "got": "clarify", "then": "", "ok": false, "ms": 387.48}
+{"suite": "skills/dev", "q": "uh command s", "gold": "save", "got": "clarify", "then": "", "ok": false, "ms": 343.63}
+{"suite": "skills/dev", "q": "sve the document", "gold": "save", "got": "document </think>\n\nThe document has been reviewed and is ready for processing.", "then": "", "ok": false, "ms": 6391.89}
+{"suite": "skills/dev", "q": "zoom in", "gold": "zoom_in", "got": "unsupported", "then": "", "ok": false, "ms": 452.52}
+{"suite": "skills/dev", "q": "make the text bigger on this page", "gold": "zoom_in", "got": "clarify", "then": "", "ok": false, "ms": 400.95}
+{"suite": "skills/dev", "q": "magnify this", "gold": "zoom_in", "got": "unsupported", "then": "", "ok": false, "ms": 370.66}
+{"suite": "skills/dev", "q": "enlarge the page view please", "gold": "zoom_in", "got": "launch enlarge the page view", "then": "", "ok": false, "ms": 378.08}
+{"suite": "skills/dev", "q": "zoom out", "gold": "zoom_out", "got": "unsupported", "then": "", "ok": false, "ms": 325.82}
+{"suite": "skills/dev", "q": "make the page smaller", "gold": "zoom_out", "got": "page", "then": "", "ok": false, "ms": 367.21}
+{"suite": "skills/dev", "q": "shrink the view please", "gold": "zoom_out", "got": "unsupported", "then": "", "ok": false, "ms": 396.49}
+{"suite": "skills/dev", "q": "im too zoomed in, pull back", "gold": "zoom_out", "got": "unsupported", "then": "", "ok": false, "ms": 434.33}
+{"suite": "skills/dev", "q": "fullscreen", "gold": "fullscreen", "got": "unsupported", "then": "", "ok": false, "ms": 367.46}
+{"suite": "skills/dev", "q": "can you make this full screen", "gold": "fullscreen", "got": "unsupported", "then": "", "ok": false, "ms": 386.58}
+{"suite": "skills/dev", "q": "full-screen this window please", "gold": "fullscreen", "got": "unsupported", "then": "", "ok": false, "ms": 387.04}
+{"suite": "skills/dev", "q": "make the video take up the whole screen", "gold": "fullscreen", "got": "unsupported", "then": "", "ok": false, "ms": 390.36}
+{"suite": "skills/dev", "q": "snap window to the left", "gold": "window_left_half", "got": "unsupported", "then": "", "ok": false, "ms": 466.26}
+{"suite": "skills/dev", "q": "can you put this on the left side", "gold": "window_left_half", "got": "skill type this | left side", "then": "", "ok": false, "ms": 0.23}
+{"suite": "skills/dev", "q": "left half please", "gold": "window_left_half", "got": "clarify", "then": "", "ok": false, "ms": 505.37}
+{"suite": "skills/dev", "q": "shove this over to the left half", "gold": "window_left_half", "got": "unsupported", "then": "", "ok": false, "ms": 421.26}
+{"suite": "skills/dev", "q": "snap window to the right", "gold": "window_right_half", "got": "unsupported", "then": "", "ok": false, "ms": 395.19}
+{"suite": "skills/dev", "q": "can you put this window on the right side", "gold": "window_right_half", "got": "skill type this window | right side", "then": "", "ok": false, "ms": 0.08}
+{"suite": "skills/dev", "q": "right half please", "gold": "window_right_half", "got": "clarify", "then": "", "ok": false, "ms": 368.07}
+{"suite": "skills/dev", "q": "send this window over to the right half", "gold": "window_right_half", "got": "unsupported", "then": "", "ok": false, "ms": 0.04}
+{"suite": "skills/dev", "q": "maximize window", "gold": "window_maximize", "got": "unsupported", "then": "", "ok": false, "ms": 395.57}
+{"suite": "skills/dev", "q": "can you make this window as big as possible", "gold": "window_maximize", "got": "unsupported", "then": "", "ok": false, "ms": 445.78}
+{"suite": "skills/dev", "q": "enlarge the window to fill the desktop", "gold": "window_maximize", "got": "unsupported", "then": "", "ok": false, "ms": 388.63}
+{"suite": "skills/dev", "q": "blow this window up to full size, not full screen mode", "gold": "window_maximize", "got": "unsupported", "then": "", "ok": false, "ms": 492.44}
+{"suite": "skills/dev", "q": "minimize all windows", "gold": "minimize_all", "got": "skill minimise", "then": "", "ok": true, "ms": 0.08}
+{"suite": "skills/dev", "q": "can you hide all my windows down to the dock", "gold": "minimize_all", "got": "unsupported", "then": "", "ok": false, "ms": 500.84}
+{"suite": "skills/dev", "q": "shrink every window to the dock", "gold": "minimize_all", "got": "unsupported", "then": "", "ok": false, "ms": 376.74}
+{"suite": "skills/dev", "q": "minimze all", "gold": "minimize_all", "got": "clarify", "then": "", "ok": false, "ms": 396.25}
+{"suite": "skills/dev", "q": "close all windows", "gold": "close_all_windows", "got": "skill close windows", "then": "", "ok": true, "ms": 0.07}
+{"suite": "skills/dev", "q": "can you close all of these windows", "gold": "close_all_windows", "got": "windows", "then": "", "ok": false, "ms": 400.66}
+{"suite": "skills/dev", "q": "close everything thats open window wise", "gold": "close_all_windows", "got": "unsupported", "then": "", "ok": false, "ms": 426.87}
+{"suite": "skills/dev", "q": "get rid of every open window", "gold": "close_all_windows", "got": "unsupported", "then": "", "ok": false, "ms": 464.4}
+{"suite": "skills/dev", "q": "quit spotify", "gold": "quit_app", "got": "skill quit spotify", "then": "", "ok": true, "ms": 0.08}
+{"suite": "skills/dev", "q": "can you quit chrome please", "gold": "quit_app", "got": "skill quit chrome please", "then": "", "ok": true, "ms": 0.03}
+{"suite": "skills/dev", "q": "shut down the Mail app", "gold": "quit_app", "got": "unsupported", "then": "", "ok": false, "ms": 455.52}
+{"suite": "skills/dev", "q": "quit safri", "gold": "quit_app", "got": "skill quit safri", "then": "", "ok": true, "ms": 0.1}
+{"suite": "skills/dev", "q": "hide slack", "gold": "hide_app", "got": "skill hide slack", "then": "", "ok": true, "ms": 0.06}
+{"suite": "skills/dev", "q": "can you hide messages", "gold": "hide_app", "got": "skill hide messages", "then": "", "ok": true, "ms": 0.06}
+{"suite": "skills/dev", "q": "hide the Mail application please", "gold": "hide_app", "got": "skill hide Mail application please", "then": "", "ok": true, "ms": 0.19}
+{"suite": "skills/dev", "q": "hid discord", "gold": "hide_app", "got": "unsupported", "then": "", "ok": false, "ms": 439.31}
+{"suite": "skills/dev", "q": "open downloads", "gold": "open_folder", "got": "launch downloads", "then": "", "ok": false, "ms": 450.36}
+{"suite": "skills/dev", "q": "can you show me the desktop folder", "gold": "open_folder", "got": "unsupported", "then": "", "ok": false, "ms": 446.06}
+{"suite": "skills/dev", "q": "take me to my downloads please", "gold": "open_folder", "got": "launch take me to my downloads", "then": "", "ok": false, "ms": 532.39}
+{"suite": "skills/dev", "q": "opn dowloads", "gold": "open_folder", "got": "launch opn dowloads", "then": "", "ok": false, "ms": 387.23}
+{"suite": "skills/dev", "q": "what's 15 percent of 84", "gold": "calculate", "got": "chat", "then": "", "ok": false, "ms": 434.38}
+{"suite": "skills/dev", "q": "can you divide 900 by 12", "gold": "calculate", "got": "chat", "then": "", "ok": false, "ms": 437.17}
+{"suite": "skills/dev", "q": "split 180 dollars 4 ways", "gold": "calculate", "got": "chat", "then": "", "ok": false, "ms": 419.04}
+{"suite": "skills/dev", "q": "7 * 8 + 3", "gold": "calculate", "got": "chat", "then": "", "ok": false, "ms": 369.34}
+{"suite": "skills/dev", "q": "convert 5 miles to km", "gold": "unit_convert", "got": "chat", "then": "", "ok": false, "ms": 383.59}
+{"suite": "skills/dev", "q": "whats 72 fahrenheit in celsius", "gold": "unit_convert", "got": "chat", "then": "", "ok": false, "ms": 429.78}
+{"suite": "skills/dev", "q": "can you turn 3 cups into milliliters", "gold": "unit_convert", "got": "chat", "then": "", "ok": false, "ms": 481.97}
+{"suite": "skills/dev", "q": "how many megabytes is 4 gigabytes", "gold": "unit_convert", "got": "chat", "then": "", "ok": false, "ms": 468.09}
+{"suite": "skills/dev", "q": "how many days until march 3", "gold": "date_math", "got": "clarify", "then": "", "ok": false, "ms": 423.56}
+{"suite": "skills/dev", "q": "how many weeks til christmas", "gold": "date_math", "got": "web how many weeks until christmas", "then": "", "ok": false, "ms": 4533.68}
+{"suite": "skills/dev", "q": "what day of the week is july 4th next year", "gold": "date_math", "got": "chat", "then": "", "ok": false, "ms": 723.35}
+{"suite": "skills/dev", "q": "what was the date 3 weeks ago", "gold": "date_math", "got": "time", "then": "", "ok": false, "ms": 516.29}
+{"suite": "skills/dev", "q": "whats on my clipboard", "gold": "clipboard_read", "got": "unsupported", "then": "", "ok": false, "ms": 566.72}
+{"suite": "skills/dev", "q": "can you tell me what i just copied", "gold": "clipboard_read", "got": "clarify", "then": "", "ok": false, "ms": 427.17}
+{"suite": "skills/dev", "q": "read back what i copied please", "gold": "clipboard_read", "got": "clarify", "then": "", "ok": false, "ms": 439.85}
+{"suite": "skills/dev", "q": "whats in the clipbord", "gold": "clipboard_read", "got": "clarify", "then": "", "ok": false, "ms": 381.27}
+{"suite": "skills/dev", "q": "why does my volume keep resetting after restart", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 470.47}
+{"suite": "skills/dev", "q": "order volume 2 of that manga series", "gold": "other", "got": "skill volume set 2", "then": "", "ok": false, "ms": 0.06}
+{"suite": "skills/dev", "q": "how loud is too loud for headphones", "gold": "other", "got": "web How loud is too loud for headphones", "then": "", "ok": true, "ms": 4701.97}
+{"suite": "skills/dev", "q": "can you make my cover letter sound less quiet and more confident", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 764.05}
+{"suite": "skills/dev", "q": "my neighbor is so loud, help me write a polite note", "gold": "other", "got": "message Dear [Neighbor's Name],  \n\nI hope this message finds you well. I wanted to let you know that I appreciate your efforts in the neighborhood, and I truly value the friendly interactions we have. However, I would like to mention that there are times when the noise level can be a bit excessive, which might affect our shared environment.  \n\nI hope you can understand and appreciate the effort to be considerate of others. If there's anything I can do to help, please", "then": "", "ok": true, "ms": 51416.02}
+{"suite": "skills/dev", "q": "draft a message asking the team to mute their mics", "gold": "other", "got": "message Subject: Please Mute Your Mics\n\nHi Team,\n\nPlease mute your mics before the meeting starts. This will help ensure a quiet environment for everyone. Thanks for your cooperation.", "then": "", "ok": true, "ms": 15448.71}
+{"suite": "skills/dev", "q": "explain why my mic is muted in teams", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 487.47}
+{"suite": "skills/dev", "q": "unmute is a podcast name i like, find episodes", "gold": "other", "got": "skill volume unmute", "then": "", "ok": false, "ms": 0.11}
+{"suite": "skills/dev", "q": "whats a good screen brightness for eye strain", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 414.81}
+{"suite": "skills/dev", "q": "she has a bright future, write a recommendation letter", "gold": "other", "got": "mail [Your Name]  \n[Your Position]  \n[Your Organization]  \n[City, State]  \n[Date]  \n\n[Recipient's Name]  \n[Recipient's Position]  \n[Organization Name]  \n[City, State]  \n\nDear [Recipient's Name],  \n\nI am writing to express my strong recommendation for [Candidate's Name] for the [specific position or opportunity]. [Candidate's Name] has demonstrated exceptional potential and a clear path for growth within [organization's", "then": "", "ok": true, "ms": 33119.86}
+{"suite": "skills/dev", "q": "dim sum places near me", "gold": "other", "got": "web dim sum places near me", "then": "", "ok": true, "ms": 3454.65}
+{"suite": "skills/dev", "q": "whats the history of dark mode", "gold": "other", "got": "skill dark on", "then": "", "ok": false, "ms": 0.06}
+{"suite": "skills/dev", "q": "recommend some dark comedy movies", "gold": "other", "got": "web Recommend some dark comedy movies", "then": "", "ok": true, "ms": 3440.58}
+{"suite": "skills/dev", "q": "the dark ages werent really dark, right", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 478.85}
+{"suite": "skills/dev", "q": "where do mac screenshots get saved", "gold": "other", "got": "files screenshot", "then": "", "ok": true, "ms": 2378.87}
+{"suite": "skills/dev", "q": "write alt text for a screenshot of a dashboard", "gold": "other", "got": "clarify", "then": "", "ok": true, "ms": 474.16}
+{"suite": "skills/dev", "q": "whats the shortcut to screenshot to clipboard", "gold": "other", "got": "clarify", "then": "", "ok": true, "ms": 388.3}
+{"suite": "skills/dev", "q": "how do i change my lock screen wallpaper", "gold": "other", "got": "skill lock", "then": "", "ok": false, "ms": 0.08}
+{"suite": "skills/dev", "q": "my account got locked, what do i do", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 408.24}
+{"suite": "skills/dev", "q": "how many hours of sleep do adults need", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 383.76}
+{"suite": "skills/dev", "q": "play some rain sounds to help me sleep", "gold": "other", "got": "play some rain sounds to help me sleep", "then": "", "ok": true, "ms": 0.14}
+{"suite": "skills/dev", "q": "i slept terribly, give me tips", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 354.3}
+{"suite": "skills/dev", "q": "whats the wifi password for the office", "gold": "other", "got": "web What is the WiFi password for the office", "then": "", "ok": true, "ms": 4411.39}
+{"suite": "skills/dev", "q": "shop for a mesh wifi system", "gold": "other", "got": "web shop for a mesh wifi system", "then": "", "ok": true, "ms": 3849.59}
+{"suite": "skills/dev", "q": "write an email to the landlord about the broken wifi", "gold": "other", "got": "mail Subject: Request for Repair of Broken WiFi\n\nDear Landlord,\n\nI hope you are well. I am writing to bring attention to the issue of the broken WiFi system in the apartment complex. The internet connection has been completely unreliable for the last two weeks, affecting my ability to work and communicate with family.\n\nI kindly request that you inspect the WiFi system and arrange for its repair. A functional internet connection is essential for daily operations and communication.\n\nPlease let me know the expected repair time", "then": "", "ok": true, "ms": 32466.76}
+{"suite": "skills/dev", "q": "whats the best battery for a tv remote", "gold": "other", "got": "web What is the best battery for a TV remote", "then": "", "ok": true, "ms": 5034.64}
+{"suite": "skills/dev", "q": "the battery in my car is dead who do i call", "gold": "other", "got": "web The battery in my car is dead. Who do I call", "then": "", "ok": true, "ms": 6046.1}
+{"suite": "skills/dev", "q": "whats a battery of tests in medicine", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 456.82}
+{"suite": "skills/dev", "q": "write a poem about outer space", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 371.74}
+{"suite": "skills/dev", "q": "i need more space in this relationship, help me say that", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 450.1}
+{"suite": "skills/dev", "q": "what is an ip address", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 379.13}
+{"suite": "skills/dev", "q": "look up the ip rating for waterproof phones", "gold": "other", "got": "web Look up the IP rating for waterproof phones", "then": "", "ok": true, "ms": 4490.34}
+{"suite": "skills/dev", "q": "write a cease and desist about our IP", "gold": "other", "got": "mail This is a cease and desist letter. Please replace the following text with your specific information:\n\n[Your Name]  \n[Your Position]  \n[Your Company Name]  \n[Your Address]  \n[City, State, ZIP Code]  \n[Email Address]  \n[Phone Number]  \n[Date]  \n\nTo: [Recipient's Name or Company Name]  \n[Recipient's Address]  \n\nSubject: Cease and Desist Letter \u2013 IP Rights Infringement", "then": "", "ok": true, "ms": 33678.64}
+{"suite": "skills/dev", "q": "what plays are showing on broadway this weekend", "gold": "other", "got": "web What plays are showing on Broadway this weekend", "then": "", "ok": true, "ms": 4676.78}
+{"suite": "skills/dev", "q": "next steps after the meeting, write them up", "gold": "other", "got": "clarify", "then": "", "ok": true, "ms": 473.37}
+{"suite": "skills/dev", "q": "who was the previous president of france", "gold": "other", "got": "web who was the previous president of france", "then": "", "ok": true, "ms": 3987.15}
+{"suite": "skills/dev", "q": "whats the next song on the taylor swift album after the first one", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 516.69}
+{"suite": "skills/dev", "q": "whats the best egg timer to buy", "gold": "other", "got": "web What is the best egg timer to buy", "then": "", "ok": true, "ms": 4379.79}
+{"suite": "skills/dev", "q": "what does a timer do in a circuit", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 445.98}
+{"suite": "skills/dev", "q": "the clock is ticking on this deadline, help me prioritize", "gold": "other", "got": "clarify", "then": "", "ok": true, "ms": 430.28}
+{"suite": "skills/dev", "q": "remind me what the capital of australia is", "gold": "other", "got": "clarify", "then": "", "ok": true, "ms": 407.93}
+{"suite": "skills/dev", "q": "write a polite reminder email to a client about an overdue invoice", "gold": "other", "got": "mail Subject: Reminder \u2013 Overdue Invoice\n\nDear [Client's Name],\n\nI hope this message finds you well. I am writing to kindly remind you that the invoice for [Invoice Number] dated [Date] is still pending payment.\n\nPlease ensure that the payment is processed by [Specific Date, e.g., \"April 10th\"] to avoid further delays. If there are any issues or questions, do not hesitate to contact me directly at [Your Phone Number] or [", "then": "", "ok": true, "ms": 32374.68}
+{"suite": "skills/dev", "q": "keep in mind my audience is kids when you rewrite this", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 521.35}
+{"suite": "skills/dev", "q": "i want to open a bar tab, whats the etiquette", "gold": "other", "got": "clarify", "then": "", "ok": true, "ms": 487.51}
+{"suite": "skills/dev", "q": "put it on my tab, draft a funny ious note", "gold": "other", "got": "clarify", "then": "", "ok": true, "ms": 459.44}
+{"suite": "skills/dev", "q": "how close is the nearest gas station", "gold": "other", "got": "web how close is the nearest gas station", "then": "", "ok": true, "ms": 4109.58}
+{"suite": "skills/dev", "q": "reload a stapler, how", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 450.69}
+{"suite": "skills/dev", "q": "give me a refresher on french verb conjugation", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 435.87}
+{"suite": "skills/dev", "q": "can you undo the damage from that awkward text i sent, draft an apology", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 475.47}
+{"suite": "skills/dev", "q": "write marketing copy for our new product", "gold": "other", "got": "clarify", "then": "", "ok": true, "ms": 399.98}
+{"suite": "skills/dev", "q": "whos the copy editor of the new york times", "gold": "other", "got": "web Who is the copy editor of the New York Times", "then": "", "ok": true, "ms": 5501.24}
+{"suite": "skills/dev", "q": "buy tomato paste", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 0.03}
+{"suite": "skills/dev", "q": "copy and paste is broken on my mac, how do i fix it", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 560.6}
+{"suite": "skills/dev", "q": "how can i save money on groceries", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 359.44}
+{"suite": "skills/dev", "q": "whats the save command in vim", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 358.59}
+{"suite": "skills/dev", "q": "schedule a zoom call with the design team", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 385.01}
+{"suite": "skills/dev", "q": "download the zoom installer for windows", "gold": "other", "got": "web download zoom installer for windows", "then": "", "ok": true, "ms": 3471.42}
+{"suite": "skills/dev", "q": "whats a good full screen photo frame to buy", "gold": "other", "got": "web What is a good full screen photo frame to buy", "then": "", "ok": true, "ms": 5406.43}
+{"suite": "skills/dev", "q": "the left wing and right half of the political spectrum, explain", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 531.85}
+{"suite": "skills/dev", "q": "who plays left half in field hockey", "gold": "other", "got": "web who plays left half in field hockey", "then": "", "ok": true, "ms": 4451.75}
+{"suite": "skills/dev", "q": "you have the right to remain silent, what does that mean", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 519.47}
+{"suite": "skills/dev", "q": "maximize the impact of this resume bullet", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 388.99}
+{"suite": "skills/dev", "q": "how can i minimize my taxes", "gold": "other", "got": "web how can i minimize my taxes", "then": "", "ok": true, "ms": 3757.86}
+{"suite": "skills/dev", "q": "whats the price of window blinds", "gold": "other", "got": "web What is the price of window blinds", "then": "", "ok": true, "ms": 4353.91}
+{"suite": "skills/dev", "q": "windows 11 system requirements", "gold": "other", "got": "web windows 11 system requirements", "then": "", "ok": true, "ms": 3952.52}
+{"suite": "skills/dev", "q": "i want to quit smoking, help me", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 460.85}
+{"suite": "skills/dev", "q": "is chrome worse than safari for battery", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 364.27}
+{"suite": "skills/dev", "q": "how to hide a gift from my kid", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 388.15}
+{"suite": "skills/dev", "q": "whats in the downloads section of the irs website", "gold": "other", "got": "web What is in the downloads section of the IRS website", "then": "", "ok": true, "ms": 6305.49}
+{"suite": "skills/dev", "q": "documents needed for a passport renewal", "gold": "other", "got": "files passport renewal", "then": "", "ok": true, "ms": 2891.54}
+{"suite": "skills/dev", "q": "open a savings account, which bank is best", "gold": "other", "got": "web Which bank is best for opening a savings account", "then": "", "ok": true, "ms": 6426.7}
+{"suite": "skills/dev", "q": "is calculus harder than statistics", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 496.64}
+{"suite": "skills/dev", "q": "why did the us never convert to the metric system", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 437.75}
+{"suite": "skills/dev", "q": "convert my word doc to pdf", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 429.63}
+{"suite": "skills/dev", "q": "i have a date on friday, what should i wear", "gold": "other", "got": "clarify", "then": "", "ok": true, "ms": 422.8}
+{"suite": "skills/dev", "q": "whats the history of daylight saving time", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 384.44}
+{"suite": "skills/dev", "q": "buy a wooden clipboard for the classroom", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 0.04}
+{"suite": "skills/dev", "q": "tone down the sarcasm in this message", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 391.53}
+{"suite": "skills/dev", "q": "mute colors are in this season, suggest a palette", "gold": "other", "got": "web Mute colors are in this season, suggest a palette", "then": "", "ok": true, "ms": 6122.41}
+{"suite": "skills/holdout", "q": "volume up", "gold": "volume_up", "got": "skill volume up", "then": "", "ok": true, "ms": 0.06}
+{"suite": "skills/holdout", "q": "uh louder i cant hear anything", "gold": "volume_up", "got": "skill volume up", "then": "", "ok": true, "ms": 0.04}
+{"suite": "skills/holdout", "q": "incrase the volume", "gold": "volume_up", "got": "unsupported", "then": "", "ok": false, "ms": 528.84}
+{"suite": "skills/holdout", "q": "this video is way too quiet, boost it", "gold": "volume_up", "got": "unsupported", "then": "", "ok": false, "ms": 466.18}
+{"suite": "skills/holdout", "q": "quieter pls", "gold": "volume_down", "got": "skill volume down", "then": "", "ok": true, "ms": 0.05}
+{"suite": "skills/holdout", "q": "um lower the sound its really loud", "gold": "volume_down", "got": "skill volume down", "then": "", "ok": true, "ms": 0.03}
+{"suite": "skills/holdout", "q": "turn the volme down", "gold": "volume_down", "got": "unsupported", "then": "", "ok": false, "ms": 458.95}
+{"suite": "skills/holdout", "q": "dial the speakers back a few notches", "gold": "volume_down", "got": "unsupported", "then": "", "ok": false, "ms": 446.23}
+{"suite": "skills/holdout", "q": "volume 70 percent", "gold": "volume_set", "got": "skill volume set 70", "then": "", "ok": true, "ms": 0.05}
+{"suite": "skills/holdout", "q": "can you set the volume to like fifty", "gold": "volume_set", "got": "unsupported", "then": "", "ok": false, "ms": 418.4}
+{"suite": "skills/holdout", "q": "uh volume to 100", "gold": "volume_set", "got": "skill volume set 100", "then": "", "ok": true, "ms": 0.09}
+{"suite": "skills/holdout", "q": "i want the speakers at 60 percent", "gold": "volume_set", "got": "unsupported", "then": "", "ok": false, "ms": 419.82}
+{"suite": "skills/holdout", "q": "mute the sound please", "gold": "mute", "got": "unsupported", "then": "", "ok": false, "ms": 362.45}
+{"suite": "skills/holdout", "q": "uh silence my mac", "gold": "mute", "got": "unsupported", "then": "", "ok": false, "ms": 385.7}
+{"suite": "skills/holdout", "q": "can you mute it real quick", "gold": "mute", "got": "unsupported", "then": "", "ok": false, "ms": 377.53}
+{"suite": "skills/holdout", "q": "mtue", "gold": "mute", "got": "clarify", "then": "", "ok": false, "ms": 335.66}
+{"suite": "skills/holdout", "q": "turn the sound back on", "gold": "unmute", "got": "unsupported", "then": "", "ok": false, "ms": 387.87}
+{"suite": "skills/holdout", "q": "ok you can un-mute now", "gold": "unmute", "got": "unsupported", "then": "", "ok": false, "ms": 357.96}
+{"suite": "skills/holdout", "q": "umm take it off mute", "gold": "unmute", "got": "unsupported", "then": "", "ok": false, "ms": 536.49}
+{"suite": "skills/holdout", "q": "unmut the computer", "gold": "unmute", "got": "unsupported", "then": "", "ok": false, "ms": 384.42}
+{"suite": "skills/holdout", "q": "make the screen brighter", "gold": "brightness_up", "got": "unsupported", "then": "", "ok": false, "ms": 367.76}
+{"suite": "skills/holdout", "q": "its too dim i cant see", "gold": "brightness_up", "got": "unsupported", "then": "", "ok": false, "ms": 424.86}
+{"suite": "skills/holdout", "q": "increse screen brightness", "gold": "brightness_up", "got": "unsupported", "then": "", "ok": false, "ms": 360.53}
+{"suite": "skills/holdout", "q": "the screens way too dark, lighten it up", "gold": "brightness_up", "got": "unsupported", "then": "", "ok": false, "ms": 410.4}
+{"suite": "skills/holdout", "q": "dim the screen", "gold": "brightness_down", "got": "unsupported", "then": "", "ok": false, "ms": 340.68}
+{"suite": "skills/holdout", "q": "my eyes hurt, make the display less bright", "gold": "brightness_down", "got": "unsupported", "then": "", "ok": false, "ms": 424.84}
+{"suite": "skills/holdout", "q": "uh dim it a little please", "gold": "brightness_down", "got": "unsupported", "then": "", "ok": false, "ms": 389.5}
+{"suite": "skills/holdout", "q": "reduce the backlight", "gold": "brightness_down", "got": "unsupported", "then": "", "ok": false, "ms": 351.48}
+{"suite": "skills/holdout", "q": "turn on dark mode", "gold": "dark_mode_on", "got": "skill dark on", "then": "", "ok": true, "ms": 0.06}
+{"suite": "skills/holdout", "q": "enable the dark theme", "gold": "dark_mode_on", "got": "unsupported", "then": "", "ok": false, "ms": 380.51}
+{"suite": "skills/holdout", "q": "uh put my mac in night theme, the dark one", "gold": "dark_mode_on", "got": "clarify", "then": "", "ok": false, "ms": 427.73}
+{"suite": "skills/holdout", "q": "darkmode on pls", "gold": "dark_mode_on", "got": "unsupported", "then": "", "ok": false, "ms": 392.06}
+{"suite": "skills/holdout", "q": "screenshot", "gold": "screenshot", "got": "skill screenshot", "then": "", "ok": true, "ms": 0.07}
+{"suite": "skills/holdout", "q": "can you capture my screen", "gold": "screenshot", "got": "skill screenshot", "then": "", "ok": true, "ms": 0.03}
+{"suite": "skills/holdout", "q": "uh snap the display", "gold": "screenshot", "got": "display", "then": "", "ok": false, "ms": 396.78}
+{"suite": "skills/holdout", "q": "capture the whole screen for me", "gold": "screenshot", "got": "unsupported", "then": "", "ok": false, "ms": 417.57}
+{"suite": "skills/holdout", "q": "take a screenshot and copy it", "gold": "screenshot_to_clipboard", "got": "skill screenshot", "then": "", "ok": false, "ms": 0.07}
+{"suite": "skills/holdout", "q": "can you capture my screen to the clipboard", "gold": "screenshot_to_clipboard", "got": "skill screenshot", "then": "", "ok": false, "ms": 0.04}
+{"suite": "skills/holdout", "q": "uh screen grab straight to clipboard dont save a file", "gold": "screenshot_to_clipboard", "got": "clarify", "then": "", "ok": false, "ms": 464.79}
+{"suite": "skills/holdout", "q": "screenshoot and put it on the clipbord", "gold": "screenshot_to_clipboard", "got": "unsupported", "then": "", "ok": false, "ms": 433.59}
+{"suite": "skills/holdout", "q": "lock the computer", "gold": "lock_screen", "got": "skill lock", "then": "", "ok": true, "ms": 0.1}
+{"suite": "skills/holdout", "q": "lock screen please", "gold": "lock_screen", "got": "skill lock", "then": "", "ok": true, "ms": 0.11}
+{"suite": "skills/holdout", "q": "lok the screen", "gold": "lock_screen", "got": "clarify", "then": "", "ok": false, "ms": 344.66}
+{"suite": "skills/holdout", "q": "brb lock it up", "gold": "lock_screen", "got": "clarify", "then": "", "ok": false, "ms": 388.28}
+{"suite": "skills/holdout", "q": "sleep", "gold": "sleep_mac", "got": "unsupported", "then": "", "ok": false, "ms": 345.91}
+{"suite": "skills/holdout", "q": "can you sleep the computer please", "gold": "sleep_mac", "got": "unsupported", "then": "", "ok": false, "ms": 385.88}
+{"suite": "skills/holdout", "q": "sleep mode", "gold": "sleep_mac", "got": "unsupported", "then": "", "ok": false, "ms": 327.77}
+{"suite": "skills/holdout", "q": "send this machine to slepp", "gold": "sleep_mac", "got": "unsupported", "then": "", "ok": false, "ms": 0.05}
+{"suite": "skills/holdout", "q": "wifi on", "gold": "wifi_on", "got": "unsupported", "then": "", "ok": false, "ms": 377.48}
+{"suite": "skills/holdout", "q": "uh switch wireless back on", "gold": "wifi_on", "got": "unsupported", "then": "", "ok": false, "ms": 395.29}
+{"suite": "skills/holdout", "q": "turn my wi fi on", "gold": "wifi_on", "got": "unsupported", "then": "", "ok": false, "ms": 424.15}
+{"suite": "skills/holdout", "q": "wfii on pls", "gold": "wifi_on", "got": "clarify", "then": "", "ok": false, "ms": 434.86}
+{"suite": "skills/holdout", "q": "wifi off", "gold": "wifi_off", "got": "unsupported", "then": "", "ok": false, "ms": 350.74}
+{"suite": "skills/holdout", "q": "can you kill the wireless", "gold": "wifi_off", "got": "unsupported", "then": "", "ok": false, "ms": 410.36}
+{"suite": "skills/holdout", "q": "shut wifi down for now", "gold": "wifi_off", "got": "unsupported", "then": "", "ok": false, "ms": 434.29}
+{"suite": "skills/holdout", "q": "i want to go offline, turn wifi off", "gold": "wifi_off", "got": "unsupported", "then": "", "ok": false, "ms": 437.74}
+{"suite": "skills/holdout", "q": "how much battery do i have", "gold": "battery_status", "got": "unsupported", "then": "", "ok": false, "ms": 402.31}
+{"suite": "skills/holdout", "q": "can you check the battery level", "gold": "battery_status", "got": "unsupported", "then": "", "ok": false, "ms": 379.74}
+{"suite": "skills/holdout", "q": "how much juice is left", "gold": "battery_status", "got": "web how much juice left", "then": "", "ok": false, "ms": 3476.43}
+{"suite": "skills/holdout", "q": "batery percentage pls", "gold": "battery_status", "got": "web battery percentage please", "then": "", "ok": false, "ms": 3524.36}
+{"suite": "skills/holdout", "q": "disk space", "gold": "disk_space", "got": "clarify", "then": "", "ok": false, "ms": 395.77}
+{"suite": "skills/holdout", "q": "how full is my hard drive", "gold": "disk_space", "got": "unsupported", "then": "", "ok": false, "ms": 453.77}
+{"suite": "skills/holdout", "q": "uh am i running out of space on this mac", "gold": "disk_space", "got": "calendar", "then": "", "ok": false, "ms": 423.37}
+{"suite": "skills/holdout", "q": "hows my disc space lookin", "gold": "disk_space", "got": "unsupported", "then": "", "ok": false, "ms": 358.39}
+{"suite": "skills/holdout", "q": "ip address", "gold": "ip_address", "got": "unsupported", "then": "", "ok": false, "ms": 377.93}
+{"suite": "skills/holdout", "q": "what is the ip of this computer", "gold": "ip_address", "got": "unsupported", "then": "", "ok": false, "ms": 370.28}
+{"suite": "skills/holdout", "q": "tell me this macs network address", "gold": "ip_address", "got": "unsupported", "then": "", "ok": false, "ms": 380.83}
+{"suite": "skills/holdout", "q": "whats the i p right now", "gold": "ip_address", "got": "web What is the IP address now", "then": "", "ok": false, "ms": 4315.45}
+{"suite": "skills/holdout", "q": "play", "gold": "media_playpause", "got": "unsupported", "then": "", "ok": false, "ms": 448.03}
+{"suite": "skills/holdout", "q": "can you resume the song", "gold": "media_playpause", "got": "unsupported", "then": "", "ok": false, "ms": 443.46}
+{"suite": "skills/holdout", "q": "stop the video for a sec", "gold": "media_playpause", "got": "unsupported", "then": "", "ok": false, "ms": 421.73}
+{"suite": "skills/holdout", "q": "paus the track please", "gold": "media_playpause", "got": "unsupported", "then": "", "ok": false, "ms": 454.08}
+{"suite": "skills/holdout", "q": "skip", "gold": "media_next", "got": "clarify", "then": "", "ok": false, "ms": 354.65}
+{"suite": "skills/holdout", "q": "can you play the next one", "gold": "media_next", "got": "play the next one", "then": "", "ok": false, "ms": 0.11}
+{"suite": "skills/holdout", "q": "i hate this song skip it", "gold": "media_next", "got": "unsupported", "then": "", "ok": false, "ms": 403.6}
+{"suite": "skills/holdout", "q": "go forward to the following track", "gold": "media_next", "got": "unsupported", "then": "", "ok": false, "ms": 425.61}
+{"suite": "skills/holdout", "q": "go back a track", "gold": "media_previous", "got": "unsupported", "then": "", "ok": false, "ms": 438.25}
+{"suite": "skills/holdout", "q": "can you rewind to the previous track", "gold": "media_previous", "got": "unsupported", "then": "", "ok": false, "ms": 393.68}
+{"suite": "skills/holdout", "q": "previous", "gold": "media_previous", "got": "clarify", "then": "", "ok": false, "ms": 332.31}
+{"suite": "skills/holdout", "q": "back one song", "gold": "media_previous", "got": "unsupported", "then": "", "ok": false, "ms": 441.33}
+{"suite": "skills/holdout", "q": "timer 5 min", "gold": "timer", "got": "unsupported", "then": "", "ok": false, "ms": 377.73}
+{"suite": "skills/holdout", "q": "uh start a 25 minute timer", "gold": "timer", "got": "unsupported", "then": "", "ok": false, "ms": 436.2}
+{"suite": "skills/holdout", "q": "set timmer for 3 mins", "gold": "timer", "got": "unsupported", "then": "", "ok": false, "ms": 416.88}
+{"suite": "skills/holdout", "q": "timer for an hour and a half", "gold": "timer", "got": "unsupported", "then": "", "ok": false, "ms": 404.81}
+{"suite": "skills/holdout", "q": "reminder to take out the trash tonight", "gold": "reminder", "got": "unsupported", "then": "", "ok": false, "ms": 398.36}
+{"suite": "skills/holdout", "q": "uh remind me about the dentist on friday", "gold": "reminder", "got": "unsupported", "then": "", "ok": false, "ms": 409.89}
+{"suite": "skills/holdout", "q": "remind me to email jake", "gold": "reminder", "got": "unsupported", "then": "", "ok": false, "ms": 378.03}
+{"suite": "skills/holdout", "q": "remnd me to stretch in 30 minutes", "gold": "reminder", "got": "unsupported", "then": "", "ok": false, "ms": 433.65}
+{"suite": "skills/holdout", "q": "open a new tab", "gold": "new_tab", "got": "launch a new tab", "then": "", "ok": false, "ms": 384.84}
+{"suite": "skills/holdout", "q": "uh open another browser tab", "gold": "new_tab", "got": "tabs", "then": "", "ok": false, "ms": 470.82}
+{"suite": "skills/holdout", "q": "make a new tap", "gold": "new_tab", "got": "unsupported", "then": "", "ok": false, "ms": 475.54}
+{"suite": "skills/holdout", "q": "pop open a tab", "gold": "new_tab", "got": "launch pop open a tab", "then": "", "ok": false, "ms": 459.32}
+{"suite": "skills/holdout", "q": "close this tab", "gold": "close_tab", "got": "clarify", "then": "", "ok": false, "ms": 357.14}
+{"suite": "skills/holdout", "q": "uh get rid of this tab", "gold": "close_tab", "got": "clarify", "then": "", "ok": false, "ms": 382.33}
+{"suite": "skills/holdout", "q": "clsoe tab", "gold": "close_tab", "got": "launch clsoe tab", "then": "", "ok": false, "ms": 382.91}
+{"suite": "skills/holdout", "q": "done with this tab, close it", "gold": "close_tab", "got": "tabs", "then": "", "ok": false, "ms": 389.12}
+{"suite": "skills/holdout", "q": "refresh the page", "gold": "reload_page", "got": "page", "then": "", "ok": false, "ms": 359.52}
+{"suite": "skills/holdout", "q": "uh hit refresh", "gold": "reload_page", "got": "unsupported", "then": "", "ok": false, "ms": 359.05}
+{"suite": "skills/holdout", "q": "refesh", "gold": "reload_page", "got": "clarify", "then": "", "ok": false, "ms": 337.86}
+{"suite": "skills/holdout", "q": "refresh this tab", "gold": "reload_page", "got": "clarify", "then": "", "ok": false, "ms": 342.83}
+{"suite": "skills/holdout", "q": "undo that", "gold": "undo", "got": "unsupported", "then": "", "ok": false, "ms": 345.08}
+{"suite": "skills/holdout", "q": "oops take that back", "gold": "undo", "got": "clarify", "then": "", "ok": false, "ms": 380.65}
+{"suite": "skills/holdout", "q": "command z please", "gold": "undo", "got": "launch command z", "then": "", "ok": false, "ms": 390.21}
+{"suite": "skills/holdout", "q": "udno", "gold": "undo", "got": "clarify", "then": "", "ok": false, "ms": 406.51}
+{"suite": "skills/holdout", "q": "copy that", "gold": "copy", "got": "clarify", "then": "", "ok": false, "ms": 362.37}
+{"suite": "skills/holdout", "q": "copy the selection please", "gold": "copy", "got": "unsupported", "then": "", "ok": false, "ms": 372.26}
+{"suite": "skills/holdout", "q": "copy the highlighted text", "gold": "copy", "got": "unsupported", "then": "", "ok": false, "ms": 477.74}
+{"suite": "skills/holdout", "q": "put the selected stuff on my clipboard", "gold": "copy", "got": "skill type the selected stuff | my clipboard", "then": "", "ok": false, "ms": 0.12}
+{"suite": "skills/holdout", "q": "paste it", "gold": "paste", "got": "clarify", "then": "", "ok": false, "ms": 442.16}
+{"suite": "skills/holdout", "q": "uh paste from clipboard", "gold": "paste", "got": "unsupported", "then": "", "ok": false, "ms": 360.04}
+{"suite": "skills/holdout", "q": "drop in what i copied", "gold": "paste", "got": "unsupported", "then": "", "ok": false, "ms": 390.53}
+{"suite": "skills/holdout", "q": "paste here", "gold": "paste", "got": "clarify", "then": "", "ok": false, "ms": 329.18}
+{"suite": "skills/holdout", "q": "save this", "gold": "save", "got": "unsupported", "then": "", "ok": false, "ms": 325.53}
+{"suite": "skills/holdout", "q": "save my work please", "gold": "save", "got": "unsupported", "then": "", "ok": false, "ms": 367.32}
+{"suite": "skills/holdout", "q": "hit save", "gold": "save", "got": "unsupported", "then": "", "ok": false, "ms": 335.09}
+{"suite": "skills/holdout", "q": "save changes before i forget", "gold": "save", "got": "unsupported", "then": "", "ok": false, "ms": 405.68}
+{"suite": "skills/holdout", "q": "can you zoom in a bit", "gold": "zoom_in", "got": "unsupported", "then": "", "ok": false, "ms": 399.8}
+{"suite": "skills/holdout", "q": "uh zoom in more", "gold": "zoom_in", "got": "unsupported", "then": "", "ok": false, "ms": 385.55}
+{"suite": "skills/holdout", "q": "zom in", "gold": "zoom_in", "got": "clarify", "then": "", "ok": false, "ms": 345.24}
+{"suite": "skills/holdout", "q": "everythings tiny, zoom in", "gold": "zoom_in", "got": "clarify", "then": "", "ok": false, "ms": 389.85}
+{"suite": "skills/holdout", "q": "can you zoom out a little", "gold": "zoom_out", "got": "unsupported", "then": "", "ok": false, "ms": 429.0}
+{"suite": "skills/holdout", "q": "uh zoom back out", "gold": "zoom_out", "got": "clarify", "then": "", "ok": false, "ms": 413.65}
+{"suite": "skills/holdout", "q": "zoom ot", "gold": "zoom_out", "got": "clarify", "then": "", "ok": false, "ms": 333.28}
+{"suite": "skills/holdout", "q": "decrease the zoom level", "gold": "zoom_out", "got": "unsupported", "then": "", "ok": false, "ms": 378.18}
+{"suite": "skills/holdout", "q": "go full screen", "gold": "fullscreen", "got": "unsupported", "then": "", "ok": false, "ms": 347.55}
+{"suite": "skills/holdout", "q": "uh enter full screen mode", "gold": "fullscreen", "got": "unsupported", "then": "", "ok": false, "ms": 395.37}
+{"suite": "skills/holdout", "q": "fulscreen pls", "gold": "fullscreen", "got": "launch fulscreen pls", "then": "", "ok": false, "ms": 334.77}
+{"suite": "skills/holdout", "q": "toggle full screen", "gold": "fullscreen", "got": "unsupported", "then": "", "ok": false, "ms": 351.93}
+{"suite": "skills/holdout", "q": "move this window to the left half", "gold": "window_left_half", "got": "unsupported", "then": "", "ok": false, "ms": 442.28}
+{"suite": "skills/holdout", "q": "uh tile it left", "gold": "window_left_half", "got": "clarify", "then": "", "ok": false, "ms": 437.86}
+{"suite": "skills/holdout", "q": "dock the window on the left", "gold": "window_left_half", "got": "unsupported", "then": "", "ok": false, "ms": 481.54}
+{"suite": "skills/holdout", "q": "window lef side", "gold": "window_left_half", "got": "windows", "then": "", "ok": false, "ms": 448.58}
+{"suite": "skills/holdout", "q": "move this to the right half", "gold": "window_right_half", "got": "clarify", "then": "", "ok": false, "ms": 460.35}
+{"suite": "skills/holdout", "q": "uh tile right", "gold": "window_right_half", "got": "clarify", "then": "", "ok": false, "ms": 445.79}
+{"suite": "skills/holdout", "q": "dock it to the right", "gold": "window_right_half", "got": "unsupported", "then": "", "ok": false, "ms": 467.07}
+{"suite": "skills/holdout", "q": "window rigth side", "gold": "window_right_half", "got": "clarify", "then": "", "ok": false, "ms": 485.14}
+{"suite": "skills/holdout", "q": "maximise this", "gold": "window_maximize", "got": "unsupported", "then": "", "ok": false, "ms": 556.72}
+{"suite": "skills/holdout", "q": "uh maximize it please", "gold": "window_maximize", "got": "unsupported", "then": "", "ok": false, "ms": 499.23}
+{"suite": "skills/holdout", "q": "maximze window", "gold": "window_maximize", "got": "unsupported", "then": "", "ok": false, "ms": 424.7}
+{"suite": "skills/holdout", "q": "expand the current window all the way", "gold": "window_maximize", "got": "unsupported", "then": "", "ok": false, "ms": 362.16}
+{"suite": "skills/holdout", "q": "minimize everything", "gold": "minimize_all", "got": "clarify", "then": "", "ok": false, "ms": 348.36}
+{"suite": "skills/holdout", "q": "uh show me the desktop, minimize everything", "gold": "minimize_all", "got": "windows", "then": "", "ok": false, "ms": 399.35}
+{"suite": "skills/holdout", "q": "minimise all please", "gold": "minimize_all", "got": "clarify", "then": "", "ok": false, "ms": 413.02}
+{"suite": "skills/holdout", "q": "get all these windows out of the way into the dock", "gold": "minimize_all", "got": "unsupported", "then": "", "ok": false, "ms": 455.76}
+{"suite": "skills/holdout", "q": "close every window", "gold": "close_all_windows", "got": "unsupported", "then": "", "ok": false, "ms": 398.31}
+{"suite": "skills/holdout", "q": "uh shut all the windows please", "gold": "close_all_windows", "got": "clarify", "then": "", "ok": false, "ms": 401.73}
+{"suite": "skills/holdout", "q": "clsoe all windows", "gold": "close_all_windows", "got": "windows", "then": "", "ok": false, "ms": 464.81}
+{"suite": "skills/holdout", "q": "close all my windows im done for the day", "gold": "close_all_windows", "got": "windows", "then": "", "ok": false, "ms": 474.9}
+{"suite": "skills/holdout", "q": "close the app slack", "gold": "quit_app", "got": "unsupported", "then": "", "ok": false, "ms": 427.05}
+{"suite": "skills/holdout", "q": "uh exit zoom", "gold": "quit_app", "got": "unsupported", "then": "", "ok": false, "ms": 396.59}
+{"suite": "skills/holdout", "q": "kill photoshop its frozen", "gold": "quit_app", "got": "unsupported", "then": "", "ok": false, "ms": 424.83}
+{"suite": "skills/holdout", "q": "i wanna quit Microsoft Word", "gold": "quit_app", "got": "unsupported", "then": "", "ok": false, "ms": 502.52}
+{"suite": "skills/holdout", "q": "hide this app", "gold": "hide_app", "got": "skill hide this", "then": "", "ok": true, "ms": 0.1}
+{"suite": "skills/holdout", "q": "uh hide spotify for now", "gold": "hide_app", "got": "unsupported", "then": "", "ok": false, "ms": 494.59}
+{"suite": "skills/holdout", "q": "hide chrome", "gold": "hide_app", "got": "skill hide chrome", "then": "", "ok": true, "ms": 0.11}
+{"suite": "skills/holdout", "q": "tuck Notes out of sight", "gold": "hide_app", "got": "note Tuck notes out of sight.", "then": "", "ok": false, "ms": 5542.57}
+{"suite": "skills/holdout", "q": "open my documents folder", "gold": "open_folder", "got": "launch documents folder", "then": "", "ok": false, "ms": 444.99}
+{"suite": "skills/holdout", "q": "uh open applications", "gold": "open_folder", "got": "launch uh open applications", "then": "", "ok": false, "ms": 383.8}
+{"suite": "skills/holdout", "q": "open the Documents directory", "gold": "open_folder", "got": "launch Documents directory", "then": "", "ok": false, "ms": 450.51}
+{"suite": "skills/holdout", "q": "pull up the applications folder", "gold": "open_folder", "got": "launch pull up the applications folder", "then": "", "ok": false, "ms": 466.15}
+{"suite": "skills/holdout", "q": "calculate 245 times 17", "gold": "calculate", "got": "chat", "then": "", "ok": false, "ms": 480.62}
+{"suite": "skills/holdout", "q": "uh whats a 20% tip on 63.50", "gold": "calculate", "got": "chat", "then": "", "ok": false, "ms": 499.08}
+{"suite": "skills/holdout", "q": "how much is 1299 plus 8.25% tax", "gold": "calculate", "got": "chat", "then": "", "ok": false, "ms": 522.91}
+{"suite": "skills/holdout", "q": "whats forty five minus nineteen", "gold": "calculate", "got": "chat", "then": "", "ok": false, "ms": 440.46}
+{"suite": "skills/holdout", "q": "how many ounces in 2 pounds", "gold": "unit_convert", "got": "chat", "then": "", "ok": false, "ms": 420.2}
+{"suite": "skills/holdout", "q": "uh 180 cm in feet and inches", "gold": "unit_convert", "got": "chat", "then": "", "ok": false, "ms": 497.41}
+{"suite": "skills/holdout", "q": "100 kg to lbs", "gold": "unit_convert", "got": "chat", "then": "", "ok": false, "ms": 438.28}
+{"suite": "skills/holdout", "q": "convret 60 mph to kph", "gold": "unit_convert", "got": "chat", "then": "", "ok": false, "ms": 478.32}
+{"suite": "skills/holdout", "q": "what day is it in 10 days", "gold": "date_math", "got": "chat", "then": "", "ok": false, "ms": 431.67}
+{"suite": "skills/holdout", "q": "uh what date is 45 days from now", "gold": "date_math", "got": "chat", "then": "", "ok": false, "ms": 425.7}
+{"suite": "skills/holdout", "q": "days between jan 5 and feb 20", "gold": "date_math", "got": "chat", "then": "", "ok": false, "ms": 481.62}
+{"suite": "skills/holdout", "q": "how long till my birthday on sept 12", "gold": "date_math", "got": "clarify", "then": "", "ok": false, "ms": 468.47}
+{"suite": "skills/holdout", "q": "read my clipboard", "gold": "clipboard_read", "got": "clarify", "then": "", "ok": false, "ms": 405.12}
+{"suite": "skills/holdout", "q": "uh show the clipboard contents", "gold": "clipboard_read", "got": "clarify", "then": "", "ok": false, "ms": 473.74}
+{"suite": "skills/holdout", "q": "what did i copy", "gold": "clipboard_read", "got": "clarify", "then": "", "ok": false, "ms": 427.0}
+{"suite": "skills/holdout", "q": "say whats on the pasteboard", "gold": "clipboard_read", "got": "unsupported", "then": "", "ok": false, "ms": 444.09}
+{"suite": "skills/holdout", "q": "whats the volume of a cylinder with radius 3 and height 10", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 574.51}
+{"suite": "skills/holdout", "q": "write a tweet about trading volume hitting a record", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 474.11}
+{"suite": "skills/holdout", "q": "turn up the heat in this email, im done being nice", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 612.43}
+{"suite": "skills/holdout", "q": "pump up the volume is a great movie, who directed it", "gold": "other", "got": "skill volume up", "then": "", "ok": false, "ms": 0.15}
+{"suite": "skills/holdout", "q": "how do i mute someone on twitter", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 419.64}
+{"suite": "skills/holdout", "q": "whats the mute button shortcut in google meet", "gold": "other", "got": "web What is the mute button shortcut in Google Meet", "then": "", "ok": true, "ms": 6105.74}
+{"suite": "skills/holdout", "q": "the senator refused to be silenced, summarize the article", "gold": "other", "got": "page", "then": "", "ok": true, "ms": 492.27}
+{"suite": "skills/holdout", "q": "how bright is the north star", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 386.05}
+{"suite": "skills/holdout", "q": "buy a brighter desk lamp on amazon", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 0.06}
+{"suite": "skills/holdout", "q": "does lowering brightness save battery", "gold": "other", "got": "web Does lowering brightness save battery", "then": "", "ok": true, "ms": 3686.12}
+{"suite": "skills/holdout", "q": "why is my screen flickering at low brightness", "gold": "other", "got": "display", "then": "", "ok": true, "ms": 533.62}
+{"suite": "skills/holdout", "q": "should i use dark mode or light mode for reading", "gold": "other", "got": "skill dark off", "then": "", "ok": false, "ms": 0.08}
+{"suite": "skills/holdout", "q": "design a dark mode color palette for my website", "gold": "other", "got": "skill dark on", "then": "", "ok": false, "ms": 0.04}
+{"suite": "skills/holdout", "q": "how do i take a screenshot on windows", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 433.28}
+{"suite": "skills/holdout", "q": "search for screenshot tools better than the built in one", "gold": "other", "got": "files screenshot", "then": "", "ok": true, "ms": 2884.89}
+{"suite": "skills/holdout", "q": "can you delete all my old screenshots", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 0.08}
+{"suite": "skills/holdout", "q": "how do i paste a screenshot into google docs", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 472.66}
+{"suite": "skills/holdout", "q": "find me a good bike lock", "gold": "other", "got": "web Find a good bike lock", "then": "", "ok": true, "ms": 3763.08}
+{"suite": "skills/holdout", "q": "lock in the price with the vendor, draft the reply", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 688.51}
+{"suite": "skills/holdout", "q": "why wont my mac sleep", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 650.06}
+{"suite": "skills/holdout", "q": "write a bedtime story about a sleepy laptop", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 666.97}
+{"suite": "skills/holdout", "q": "why is my wifi so slow", "gold": "other", "got": "web Why is my wifi so slow", "then": "", "ok": true, "ms": 6096.08}
+{"suite": "skills/holdout", "q": "how does wifi 7 work", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 497.43}
+{"suite": "skills/holdout", "q": "turn off wifi on my iphone, how do i do that", "gold": "other", "got": "clarify", "then": "", "ok": true, "ms": 522.62}
+{"suite": "skills/holdout", "q": "is public wifi safe for banking", "gold": "other", "got": "web Is public WiFi safe for banking", "then": "", "ok": true, "ms": 4034.44}
+{"suite": "skills/holdout", "q": "how do i make my macbook battery last longer", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 477.59}
+{"suite": "skills/holdout", "q": "im emotionally drained, my social battery is at zero", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 416.63}
+{"suite": "skills/holdout", "q": "recommend an external hard drive with lots of space", "gold": "other", "got": "web Recommend an external hard drive with lots of space", "then": "", "ok": true, "ms": 4734.98}
+{"suite": "skills/holdout", "q": "how does disk storage work", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 441.55}
+{"suite": "skills/holdout", "q": "slipped disc exercises", "gold": "other", "got": "web slipped disc exercises", "then": "", "ok": true, "ms": 2984.41}
+{"suite": "skills/holdout", "q": "how do i protect intellectual property, the IP i mean", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 505.1}
+{"suite": "skills/holdout", "q": "can someone find my house from my ip address", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 410.44}
+{"suite": "skills/holdout", "q": "play it cool, how do i act on a first date", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 449.37}
+{"suite": "skills/holdout", "q": "give me a pause and reflect prompt for my journal", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 461.68}
+{"suite": "skills/holdout", "q": "skip the intro in this essay and get to the point", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 542.59}
+{"suite": "skills/holdout", "q": "track my amazon package", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 467.86}
+{"suite": "skills/holdout", "q": "how do i skip leg day without feeling guilty", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 417.82}
+{"suite": "skills/holdout", "q": "how long should i boil an egg", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 354.58}
+{"suite": "skills/holdout", "q": "write a javascript countdown timer function", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 380.04}
+{"suite": "skills/holdout", "q": "how do i set a timer on my samsung oven", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 468.27}
+{"suite": "skills/holdout", "q": "this song reminds me of summer, find the lyrics", "gold": "other", "got": "web Find the lyrics of the song that reminds you of summer", "then": "", "ok": true, "ms": 6299.75}
+{"suite": "skills/holdout", "q": "whats a good reminder app for android", "gold": "other", "got": "web What is a good reminder app for Android", "then": "", "ok": true, "ms": 4761.24}
+{"suite": "skills/holdout", "q": "how do i get my tabs organized in chrome", "gold": "other", "got": "clarify", "then": "", "ok": true, "ms": 487.35}
+{"suite": "skills/holdout", "q": "whats a tab in guitar music", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 358.93}
+{"suite": "skills/holdout", "q": "close the deal, write the follow up pitch", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 410.75}
+{"suite": "skills/holdout", "q": "he closed the chapter on that part of his life, continue the story", "gold": "other", "got": "note He closed the chapter on that part of his life, but the weight of the past still lingered. The silence of the room felt heavier than ever, the walls of the old apartment now a reminder of a time when the world felt different. He had left the city, but the city had not left him. The memories of the days he spent in the old apartment, the conversations with the people he had left behind, the laughter that had once filled the air\u2014these were", "then": "", "ok": true, "ms": 32757.53}
+{"suite": "skills/holdout", "q": "whats a refresh rate on a monitor", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 461.43}
+{"suite": "skills/holdout", "q": "how do i undo a sent email in gmail", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 409.49}
+{"suite": "skills/holdout", "q": "undo in excel is grayed out why", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 385.12}
+{"suite": "skills/holdout", "q": "what does it mean to copy someone on an email", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 414.1}
+{"suite": "skills/holdout", "q": "is it illegal to copy a dvd", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 355.3}
+{"suite": "skills/holdout", "q": "how to make wheat paste for posters", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 352.05}
+{"suite": "skills/holdout", "q": "save the date wording for a wedding", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 351.63}
+{"suite": "skills/holdout", "q": "search for save the whales charities", "gold": "other", "got": "web Search for Save the Whales charities", "then": "", "ok": true, "ms": 3966.23}
+{"suite": "skills/holdout", "q": "zoom meeting etiquette tips", "gold": "other", "got": "web zoom meeting etiquette tips", "then": "", "ok": true, "ms": 3071.37}
+{"suite": "skills/holdout", "q": "zoom in on the causes of world war one in your answer", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 537.44}
+{"suite": "skills/holdout", "q": "lets zoom out and think about the big picture for my career", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 460.75}
+{"suite": "skills/holdout", "q": "why does netflix not go fullscreen on my tv", "gold": "other", "got": "web Why does Netflix not go fullscreen on my TV", "then": "", "ok": true, "ms": 4990.25}
+{"suite": "skills/holdout", "q": "directions say turn left, what street after that", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 472.9}
+{"suite": "skills/holdout", "q": "is it on the right side of history, argue both ways", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 448.76}
+{"suite": "skills/holdout", "q": "how do i maximize my 401k contribution", "gold": "other", "got": "web How do I maximize my 401(k) contribution", "then": "", "ok": true, "ms": 5639.94}
+{"suite": "skills/holdout", "q": "minimize all the jargon in this paragraph", "gold": "other", "got": "page", "then": "", "ok": true, "ms": 465.97}
+{"suite": "skills/holdout", "q": "close all my old bank accounts, what should i know first", "gold": "other", "got": "clarify", "then": "", "ok": true, "ms": 444.48}
+{"suite": "skills/holdout", "q": "clean my house windows, what solution should i use", "gold": "other", "got": "clarify", "then": "", "ok": true, "ms": 415.96}
+{"suite": "skills/holdout", "q": "how do i quit my job gracefully", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 350.65}
+{"suite": "skills/holdout", "q": "write a resignation letter, im quitting", "gold": "other", "got": "clarify", "then": "", "ok": true, "ms": 350.56}
+{"suite": "skills/holdout", "q": "what app should i use to hide my desktop icons", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 419.59}
+{"suite": "skills/holdout", "q": "hide and seek rules", "gold": "other", "got": "skill hide and seek rules", "then": "", "ok": false, "ms": 0.07}
+{"suite": "skills/holdout", "q": "where can i download applications for community college", "gold": "other", "got": "web Where can I download applications for community college", "then": "", "ok": true, "ms": 4402.85}
+{"suite": "skills/holdout", "q": "desktop vs laptop for video editing", "gold": "other", "got": "web desktop vs laptop for video editing", "then": "", "ok": true, "ms": 3719.32}
+{"suite": "skills/holdout", "q": "how do you calculate compound interest, explain the concept", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 481.38}
+{"suite": "skills/holdout", "q": "what a calculated move by the ceo, write an op ed", "gold": "other", "got": "mail What a calculated move by the CEO: A Strategic Shift in Corporate Governance\n\nIn an era where corporate leadership is under constant scrutiny, the decision by the CEO to implement a new governance framework represents a bold and strategic move. This shift is not merely a reaction to market pressures but a calculated response to long-term sustainability and stakeholder alignment.\n\nThe CEO\u2019s decision to restructure the board and introduce more transparent reporting mechanisms signals a commitment to accountability and ethical business practices. By integrating independent oversight", "then": "", "ok": true, "ms": 32354.15}
+{"suite": "skills/holdout", "q": "convert this paragraph into bullet points", "gold": "other", "got": "message - The paragraph discusses the importance of digital literacy in today's society.  \n- It highlights the need for individuals to develop skills in using technology effectively.  \n- The text emphasizes the role of education in preparing people for the future.  \n- It mentions the impact of digital tools on communication and information access.  \n- The paragraph also addresses the challenge of keeping up with rapid technological changes.", "then": "", "ok": true, "ms": 26968.02}
+{"suite": "skills/holdout", "q": "who invented the mile", "gold": "other", "got": "chat", "then": "", "ok": true, "ms": 414.75}
+{"suite": "skills/holdout", "q": "buy medjool dates online", "gold": "other", "got": "unsupported", "then": "", "ok": true, "ms": 0.04}
+{"suite": "skills/holdout", "q": "tell me about clipboard managers for mac", "gold": "other", "got": "web Tell me about clipboard managers for Mac", "then": "", "ok": true, "ms": 4023.67}
+{"suite": "skills/holdout", "q": "turn down the job offer politely, draft it", "gold": "other", "got": "clarify", "then": "", "ok": true, "ms": 481.12}
+{"suite": "skills/holdout", "q": "brighten up my living room, decor ideas", "gold": "other", "got": "clarify", "then": "", "ok": true, "ms": 419.69}
+{"suite": "router/test", "q": "what's the weather going to be like in Glasgow on Thursday", "gold": "web", "got": "web What's the weather like in Glasgow on Thursday", "then": "", "ok": true, "ms": 5148.97}
+{"suite": "router/test", "q": "do i need an umbrella tmrw", "gold": "web", "got": "web Do I need an umbrella tomorrow", "then": "", "ok": true, "ms": 5584.1}
+{"suite": "router/test", "q": "wether in chicgo this wekend", "gold": "web", "got": "web When in Chicago this weekend", "then": "", "ok": true, "ms": 5419.4}
+{"suite": "router/test", "q": "um so are there any like comedy shows on in Bristol this friday", "gold": "web", "got": "web Are there any comedy shows on in Bristol this Friday", "then": "", "ok": true, "ms": 6107.69}
+{"suite": "router/test", "q": "who won the Champions League final last night", "gold": "web", "got": "web Who won the Champions League final last night", "then": "", "ok": true, "ms": 4601.98}
+{"suite": "router/test", "q": "did arsenal win", "gold": "web", "got": "web Did arsenal win", "then": "", "ok": true, "ms": 3098.38}
+{"suite": "router/test", "q": "how much does a PlayStation 5 cost right now", "gold": "web", "got": "web How much does a PlayStation 5 cost right now", "then": "", "ok": true, "ms": 5753.24}
+{"suite": "router/test", "q": "cheepest iphone 17 case with magsafe", "gold": "web", "got": "web cheapest iphone 17 case with magsafe", "then": "", "ok": true, "ms": 6025.95}
+{"suite": "router/test", "q": "latest news about the rail strike", "gold": "web", "got": "web latest news about rail strike", "then": "", "ok": true, "ms": 3626.26}
+{"suite": "router/test", "q": "whats going on with the election", "gold": "web", "got": "web What is going on with the election", "then": "", "ok": true, "ms": 4731.49}
+{"suite": "router/test", "q": "dentist open on Saturdays near Leeds", "gold": "web", "got": "web dentist open on Saturdays near Leeds", "then": "", "ok": true, "ms": 4744.64}
+{"suite": "router/test", "q": "okay find me somewhere to get my shoes resoled around here", "gold": "web", "got": "web Find me a place to get my shoes resoled around here", "then": "", "ok": true, "ms": 6585.96}
+{"suite": "router/test", "q": "what time does IKEA shut on Sundays", "gold": "web", "got": "web What time does IKEA shut on Sundays", "then": "", "ok": true, "ms": 4830.45}
+{"suite": "router/test", "q": "is the post office open rn", "gold": "web", "got": "web is the post office open today", "then": "", "ok": true, "ms": 3810.97}
+{"suite": "router/test", "q": "ferry times from Dover to Calais on Monday", "gold": "web", "got": "web ferry times from Dover to Calais on Monday", "then": "", "ok": true, "ms": 5249.04}
+{"suite": "router/test", "q": "trian from Rome to Florance how much", "gold": "web", "got": "web trian from Rome to Florence how much", "then": "", "ok": true, "ms": 4910.59}
+{"suite": "router/test", "q": "what is Tesla stock trading at", "gold": "web", "got": "web What is Tesla stock trading", "then": "", "ok": true, "ms": 4721.89}
+{"suite": "router/test", "q": "best budget robot vacuum under 200 euros", "gold": "web", "got": "web best budget robot vacuum under 200 euros", "then": "", "ok": true, "ms": 6390.08}
+{"suite": "router/test", "q": "where can i get a used bike for cheap", "gold": "web", "got": "web Where can I get a used bike for cheap", "then": "", "ok": true, "ms": 5660.94}
+{"suite": "router/test", "q": "look up a recipe for chicken tikka masala with good reviews", "gold": "web", "got": "web Look up a recipe for chicken tikka masala with good reviews", "then": "", "ok": true, "ms": 7847.93}
+{"suite": "router/test", "q": "find the phone number for Lufthansa customer service", "gold": "web", "got": "web Find the phone number for Lufthansa customer service", "then": "", "ok": true, "ms": 6187.17}
+{"suite": "router/test", "q": "could you google when the next season of Severance comes out", "gold": "web", "got": "web When does the next season of Severance come out", "then": "", "ok": true, "ms": 6717.65}
+{"suite": "router/test", "q": "best alarm clock for heavy sleepers", "gold": "web", "got": "web best alarm clock for heavy sleepers", "then": "", "ok": true, "ms": 4332.2}
+{"suite": "router/test", "q": "which kitchen timer should I buy", "gold": "web", "got": "web Which kitchen timer should I buy", "then": "", "ok": true, "ms": 4145.61}
+{"suite": "router/test", "q": "compare bluetooth headphones under 100 dollars", "gold": "web", "got": "web Compare bluetooth headphones under $100", "then": "", "ok": true, "ms": 5087.8}
+{"suite": "router/test", "q": "brightest monitors you can buy this year", "gold": "web", "got": "web brightest monitors you can buy this year", "then": "", "ok": true, "ms": 4725.73}
+{"suite": "router/test", "q": "where can I download free fonts", "gold": "web", "got": "web Where can I download free fonts", "then": "", "ok": true, "ms": 4069.73}
+{"suite": "router/test", "q": "reviews of the reMarkable note taking tablet", "gold": "web", "got": "web reviews of the reMarkable note taking tablet", "then": "", "ok": true, "ms": 5432.14}
+{"suite": "router/test", "q": "print shops open late in Manchester", "gold": "web", "got": "web print shops open late in Manchester", "then": "", "ok": true, "ms": 4071.5}
+{"suite": "router/test", "q": "what time is it in Sydney", "gold": "web", "got": "web What time is it in Sydney", "then": "", "ok": true, "ms": 3823.26}
+{"suite": "router/test", "q": "when is Easter next year", "gold": "web", "got": "web When is Easter next year", "then": "", "ok": true, "ms": 3853.69}
+{"suite": "router/test", "q": "find a cheap flight to Porto and a hotel near the river", "gold": "web", "got": "web Find a cheap flight to Porto and a hotel near the river", "then": "", "ok": true, "ms": 6190.75}
+{"suite": "router/test", "q": "pounds to yen exchange rate today", "gold": "web", "got": "web pounds to yen exchange rate today", "then": "", "ok": true, "ms": 4265.43}
+{"suite": "router/test", "q": "hows traffic to the airport", "gold": "web", "got": "web What is the traffic to the airport", "then": "", "ok": true, "ms": 4989.09}
+{"suite": "router/test", "q": "give me a quick summary of the page I have open", "gold": "page", "got": "page", "then": "", "ok": true, "ms": 677.25}
+{"suite": "router/test", "q": "tldr this article", "gold": "page", "got": "page", "then": "", "ok": true, "ms": 500.37}
+{"suite": "router/test", "q": "sumarize this websit", "gold": "page", "got": "page", "then": "", "ok": true, "ms": 417.11}
+{"suite": "router/test", "q": "hey what does it say on this page about cancelling", "gold": "page", "got": "page", "then": "", "ok": true, "ms": 465.1}
+{"suite": "router/test", "q": "does the site I'm looking at ship to Canada", "gold": "page", "got": "page", "then": "", "ok": true, "ms": 453.38}
+{"suite": "router/test", "q": "who wrote the article in front of me", "gold": "page", "got": "page", "then": "", "ok": true, "ms": 404.53}
+{"suite": "router/test", "q": "is there a phone number anywhere on this page", "gold": "page", "got": "page", "then": "", "ok": true, "ms": 470.37}
+{"suite": "router/test", "q": "how much does the product on this page cost", "gold": "page", "got": "page", "then": "", "ok": true, "ms": 422.17}
+{"suite": "router/test", "q": "what are the key arguments in the post I'm reading", "gold": "page", "got": "page", "then": "", "ok": true, "ms": 501.65}
+{"suite": "router/test", "q": "can you check if this page mentions parking", "gold": "page", "got": "page", "then": "", "ok": true, "ms": 405.99}
+{"suite": "router/test", "q": "translate the page I'm on into English", "gold": "page", "got": "page", "then": "", "ok": true, "ms": 419.1}
+{"suite": "router/test", "q": "what links are on the current webpage", "gold": "page", "got": "page", "then": "", "ok": true, "ms": 384.47}
+{"suite": "router/test", "q": "find the presentation I made about onboarding", "gold": "files", "got": "files onboarding", "then": "", "ok": true, "ms": 2514.5}
+{"suite": "router/test", "q": "wheres my cv saved", "gold": "files", "got": "files cv", "then": "", "ok": true, "ms": 2187.21}
+{"suite": "router/test", "q": "serch my mac for the wedding fotos", "gold": "files", "got": "files wedding Fotos", "then": "", "ok": true, "ms": 2884.59}
+{"suite": "router/test", "q": "show me every mp3 on this computer", "gold": "files", "got": "files mp3", "then": "", "ok": true, "ms": 2595.7}
+{"suite": "router/test", "q": "uh can you find that spreadsheet with the rent numbers in it", "gold": "files", "got": "files rent", "then": "", "ok": true, "ms": 2459.1}
+{"suite": "router/test", "q": "look in Downloads for anything called contract", "gold": "files", "got": "files contract", "then": "", "ok": true, "ms": 472.78}
+{"suite": "router/test", "q": "is there a file about hotel prices on my laptop", "gold": "files", "got": "clarify", "then": "", "ok": false, "ms": 2585.67}
+{"suite": "router/test", "q": "locate the scan of my driving licence", "gold": "files", "got": "unsupported", "then": "", "ok": false, "ms": 428.52}
+{"suite": "router/test", "q": "i lost a file called thesis final v3 can u find it", "gold": "files", "got": "files thesis final v3 can u find it", "then": "", "ok": true, "ms": 503.1}
+{"suite": "router/test", "q": "which zip files do I have in my downloads folder", "gold": "files", "got": "clarify", "then": "", "ok": false, "ms": 2912.44}
+{"suite": "router/test", "q": "find grandma's lasagne recipe in my documents", "gold": "files", "got": "document found the recipe for Grandma's lasagne in your documents. here is the recipe: 2 cups all-purpose flour, 1 cup grated cheese, 1 cup milk, 1 cup buttermilk, 1 cup egg, 1 cup butter, 1 cup grated cheese, 1 cup breadcrumbs, 1 cup milk, 1 cup egg, 1 cup butter, 1 cup grated cheese, 1 cup breadcrumbs, 1 cup milk, 1", "then": "", "ok": false, "ms": 36161.49}
+{"suite": "router/test", "q": "read me what's in groceries.txt", "gold": "read", "got": "read groceries.txt", "then": "", "ok": true, "ms": 500.31}
+{"suite": "router/test", "q": "open up minutes.docx and show me the text", "gold": "read", "got": "read minutes.docx", "then": "", "ok": true, "ms": 458.04}
+{"suite": "router/test", "q": "raed changelog.md pls", "gold": "read", "got": "read changelog.md", "then": "", "ok": true, "ms": 480.31}
+{"suite": "router/test", "q": "whats inside config.json", "gold": "read", "got": "read config.json", "then": "", "ok": true, "ms": 503.66}
+{"suite": "router/test", "q": "can you read out the file called speech.txt", "gold": "read", "got": "read speech.txt", "then": "", "ok": true, "ms": 503.34}
+{"suite": "router/test", "q": "display the contents of results.csv", "gold": "read", "got": "read results.csv", "then": "", "ok": true, "ms": 628.07}
+{"suite": "router/test", "q": "open Photoshop", "gold": "launch", "got": "launch Photoshop", "then": "", "ok": true, "ms": 431.48}
+{"suite": "router/test", "q": "fire up slack", "gold": "launch", "got": "launch slack", "then": "", "ok": true, "ms": 442.42}
+{"suite": "router/test", "q": "opne garageband", "gold": "launch", "got": "launch opne garageband", "then": "", "ok": true, "ms": 451.35}
+{"suite": "router/test", "q": "could you get Zoom running for me", "gold": "launch", "got": "unsupported", "then": "", "ok": false, "ms": 412.45}
+{"suite": "router/test", "q": "I want to use Numbers", "gold": "launch", "got": "launch I want to use Numbers", "then": "", "ok": true, "ms": 503.6}
+{"suite": "router/test", "q": "pull up whatsapp", "gold": "launch", "got": "launch pull up whatsapp", "then": "", "ok": true, "ms": 430.82}
+{"suite": "router/test", "q": "start the Terminal", "gold": "launch", "got": "launch Terminal", "then": "", "ok": true, "ms": 413.52}
+{"suite": "router/test", "q": "launch the Calendar app", "gold": "launch", "got": "launch Calendar", "then": "", "ok": true, "ms": 472.14}
+{"suite": "router/test", "q": "open the Mail app", "gold": "launch", "got": "launch Mail", "then": "", "ok": true, "ms": 432.15}
+{"suite": "router/test", "q": "bring up Photos", "gold": "launch", "got": "launch Photos", "then": "", "ok": true, "ms": 394.77}
+{"suite": "router/test", "q": "run Activity Monitor", "gold": "launch", "got": "unsupported", "then": "", "ok": false, "ms": 408.91}
+{"suite": "router/test", "q": "what's on my schedule for today", "gold": "calendar", "got": "calendar", "then": "", "ok": true, "ms": 396.81}
+{"suite": "router/test", "q": "am i busy today", "gold": "calendar", "got": "calendar", "then": "", "ok": true, "ms": 411.28}
+{"suite": "router/test", "q": "wat meetngs do i have today", "gold": "calendar", "got": "calendar", "then": "", "ok": true, "ms": 387.25}
+{"suite": "router/test", "q": "so what does my day look like", "gold": "calendar", "got": "clarify", "then": "", "ok": false, "ms": 368.02}
+{"suite": "router/test", "q": "when is my next meeting", "gold": "calendar", "got": "calendar", "then": "", "ok": true, "ms": 415.7}
+{"suite": "router/test", "q": "anything on my calendar this afternoon", "gold": "calendar", "got": "calendar", "then": "", "ok": true, "ms": 397.06}
+{"suite": "router/test", "q": "which tabs have I got open in Safari", "gold": "tabs", "got": "tabs", "then": "", "ok": true, "ms": 406.96}
+{"suite": "router/test", "q": "whats open in my browser tabs", "gold": "tabs", "got": "tabs", "then": "", "ok": true, "ms": 365.67}
+{"suite": "router/test", "q": "lsit my safari tbas", "gold": "tabs", "got": "tabs", "then": "", "ok": true, "ms": 385.95}
+{"suite": "router/test", "q": "tell me all the tabs that are open right now", "gold": "tabs", "got": "tabs", "then": "", "ok": true, "ms": 446.44}
+{"suite": "router/test", "q": "what apps are open at the moment", "gold": "windows", "got": "windows", "then": "", "ok": true, "ms": 370.4}
+{"suite": "router/test", "q": "what have i got running on screen", "gold": "windows", "got": "windows", "then": "", "ok": true, "ms": 368.22}
+{"suite": "router/test", "q": "wich windws are open", "gold": "windows", "got": "windows", "then": "", "ok": true, "ms": 425.2}
+{"suite": "router/test", "q": "can you tell me what windows I have up", "gold": "windows", "got": "windows", "then": "", "ok": true, "ms": 465.5}
+{"suite": "router/test", "q": "where's my cursor", "gold": "cursor", "got": "cursor", "then": "", "ok": true, "ms": 399.74}
+{"suite": "router/test", "q": "i lost my mouse pointer where is it", "gold": "cursor", "got": "cursor", "then": "", "ok": true, "ms": 436.21}
+{"suite": "router/test", "q": "pionter position", "gold": "cursor", "got": "cursor", "then": "", "ok": true, "ms": 422.75}
+{"suite": "router/test", "q": "give me the x and y of the mouse", "gold": "cursor", "got": "cursor", "then": "", "ok": true, "ms": 446.7}
+{"suite": "router/test", "q": "what resolution is this monitor running at", "gold": "display", "got": "display", "then": "", "ok": true, "ms": 460.28}
+{"suite": "router/test", "q": "how many pixels is my screen", "gold": "display", "got": "display", "then": "", "ok": true, "ms": 530.58}
+{"suite": "router/test", "q": "screan size?", "gold": "display", "got": "display", "then": "", "ok": true, "ms": 525.89}
+{"suite": "router/test", "q": "what are the dimensions of the display I'm on", "gold": "display", "got": "display", "then": "", "ok": true, "ms": 471.28}
+{"suite": "router/test", "q": "what's the time", "gold": "time", "got": "time", "then": "", "ok": true, "ms": 441.25}
+{"suite": "router/test", "q": "what day is it", "gold": "time", "got": "time", "then": "", "ok": true, "ms": 466.31}
+{"suite": "router/test", "q": "wats todays dat", "gold": "time", "got": "time", "then": "", "ok": true, "ms": 542.49}
+{"suite": "router/test", "q": "hey do you know what time it is right now", "gold": "time", "got": "time", "then": "", "ok": true, "ms": 586.41}
+{"suite": "router/test", "q": "is it the 14th today", "gold": "time", "got": "time", "then": "", "ok": true, "ms": 479.24}
+{"suite": "router/test", "q": "make a note that the plumber is coming at nine", "gold": "note", "got": "note The plumber is coming at nine.", "then": "", "ok": true, "ms": 4706.05}
+{"suite": "router/test", "q": "jot down oat milk and eggs", "gold": "note", "got": "note Oat milk and eggs can be combined in various ways. For example, oat milk can be used in place of milk in recipes that call for milk, and eggs can be added to oat milk to create a creamy, nutty texture. Some recipes combine both, such as oat milk and egg whites in a cake or muffin.", "then": "", "ok": true, "ms": 28722.74}
+{"suite": "router/test", "q": "creat a noet about the car insurance", "gold": "note", "got": "note A noet (also known as a concept map or visual representation) about car insurance would typically include the following elements:\n\n- **Purpose of Car Insurance**\n- **Types of Car Insurance**\n- **Who Needs Car Insurance**\n- **Cost of Car Insurance**\n- **Benefits of Car Insurance**\n- **Insurance Claims Process**\n- **Insurance Companies**\n- **Factors Affecting Insurance Rates**\n- **Choosing the Right Insurance**\n- **Insurance Policy Terms**\n- **Insurance Policy", "then": "", "ok": true, "ms": 35869.11}
+{"suite": "router/test", "q": "take a note uh the wifi code is on the fridge", "gold": "note", "got": "note I will ensure the wifi code is securely stored on the fridge.", "then": "", "ok": true, "ms": 7243.94}
+{"suite": "router/test", "q": "write this down: parking spot 42B", "gold": "note", "got": "note parking spot 42B", "then": "", "ok": true, "ms": 4173.96}
+{"suite": "router/test", "q": "note to self, email the accountant", "gold": "note", "got": "note Email the accountant about the pending payment for the invoice dated April 10, 2025.", "then": "", "ok": true, "ms": 8642.01}
+{"suite": "router/test", "q": "write an email to my professor asking for an extension", "gold": "mail", "got": "mail Subject: Request for Extension  \n\nDear Professor [Last Name],  \n\nI hope you are doing well. I am writing to request an extension for the upcoming submission of [assignment name or project name]. Due to [briefly explain the reason, e.g., \"unexpected circumstances,\" \"additional research,\" or \"personal obligations\"], I am unable to meet the deadline as originally scheduled.  \n\nI would greatly appreciate your consideration of this request and am willing to provide any additional information or documentation that", "then": "", "ok": true, "ms": 35377.54}
+{"suite": "router/test", "q": "draft a quick email to hr about my holiday days", "gold": "mail", "got": "mail Subject: Request for Holiday Pay\n\nDear HR Team,\n\nI hope you are well. I am writing to formally request the payment for my holiday pay for the upcoming holiday period. I would appreciate it if you could process this request as soon as possible.\n\nThank you for your attention to this matter.\n\nBest regards,  \n[Your Name]", "then": "", "ok": true, "ms": 24695.22}
+{"suite": "router/test", "q": "wriet an emial to the landlord abuot the boiler", "gold": "mail", "got": "mail Subject: Inquiry Regarding Boiler Maintenance\n\nDear Landlord,\n\nI hope you are well. I am writing to inquire about the maintenance and status of the boiler in the apartment unit. I have noticed some unusual behavior recently, and I would like to confirm if it has been serviced or if there are any issues that need to be addressed.\n\nCould you please provide an update on the boiler's condition and any scheduled maintenance? I am concerned about the functionality of the boiler and would appreciate any information", "then": "", "ok": true, "ms": 41549.79}
+{"suite": "router/test", "q": "I need an email to a client saying the project is delayed", "gold": "mail", "got": "mail the project is delayed", "then": "", "ok": true, "ms": 864.21}
+{"suite": "router/test", "q": "compose a polite email declining the job offer", "gold": "mail", "got": "mail Subject: Thank You for the Opportunity\n\nDear [Name],\n\nI hope this message finds you well. I wanted to express my sincere gratitude for the opportunity to be considered for the [Job Title] position at [Company Name]. \n\nAfter careful consideration, I have decided to decline the offer. I truly appreciate the time and effort that was put into the process, and I respect the decision that has been made. \n\nI look forward to staying in touch and hoping to potentially work with", "then": "", "ok": true, "ms": 41835.45}
+{"suite": "router/test", "q": "draft a message to my sister saying happy birthday", "gold": "message", "got": "message happy birthday", "then": "", "ok": true, "ms": 588.68}
+{"suite": "router/test", "q": "write a text telling the group im running late", "gold": "message", "got": "message I'm sorry, but I can't send any text that claims to be sent. I'll help you draft a message, but I can't send it for you. Let me know if you'd like help with that.", "then": "", "ok": true, "ms": 20040.96}
+{"suite": "router/test", "q": "help me word a message to my boss about being sick", "gold": "message", "got": "mail I am sorry for the inconvenience. I will be absent from work today due to illness. I will make sure to catch up on my work and stay in touch with my team. I am looking forward to returning to work as soon as possible.", "then": "", "ok": false, "ms": 20723.19}
+{"suite": "router/test", "q": "darft a mesage to the plumber", "gold": "message", "got": "message Dear Plumber,\n\nI hope you are doing well. I needed a service call today and I was wondering if you could come over for a quick inspection of the plumbing in my apartment. The water pressure seems a bit low, and I'm not sure if there's a problem with the pipes. Could you please check the system and let me know if there's anything else I need to do. I'm looking forward to your response.\n\nBest regards,  \n[Your Name]", "then": "", "ok": true, "ms": 36598.38}
+{"suite": "router/test", "q": "start a TextEdit document with a packing list for Iceland", "gold": "document", "got": "document TextEdit\n\npacking list for iceland\n\npacking list for iceland\n\npacking list for iceland\n\npacking list for iceland\n\npacking list for iceland\n\npacking list for iceland\n\npacking list for iceland\n\npacking list for iceland\n\npacking list for iceland\n\npacking list for iceland\n\npacking list for iceland\n\npacking list for iceland\n\npacking list for iceland\n\npacking list for iceland\n\npacking list for iceland\n\npacking list for ic", "then": "", "ok": true, "ms": 36223.52}
+{"suite": "router/test", "q": "make me a doc with a cleaning rota", "gold": "document", "got": "document Here is a sample cleaning rota:\n\n**Cleaning Rota**\n\n- **Monday**: Sarah, James  \n- **Tuesday**: James, Sarah  \n- **Wednesday**: Sarah, James  \n- **Thursday**: James, Sarah  \n- **Friday**: Sarah, James  \n- **Saturday**: James, Sarah  \n- **Sunday**: Sarah, James  \n\nPlease adjust based on staff availability and shift times.", "then": "", "ok": true, "ms": 29097.94}
+{"suite": "router/test", "q": "create a new document titled Project Plan", "gold": "document", "got": "document Project Plan\n\n1. Project Name: [Insert Project Name]\n\n2. Project Manager: [Insert Name]\n\n3. Project Start Date: [Insert Date]\n\n4. Project End Date: [Insert Date]\n\n5. Project Scope: [Insert Scope Description]\n\n6. Key Deliverables: [Insert List of Deliverables]\n\n7. Budget: [Insert Budget Amount]\n\n8. Timeline: [Insert Timeline Description]\n\n9. Risk Management: [Insert Risk Management Strategy]\n\n10", "then": "", "ok": true, "ms": 35221.6}
+{"suite": "router/test", "q": "new texedit documnt about house rules", "gold": "document", "got": "document This document outlines the house rules for the current session. All members must abide by these guidelines to ensure a respectful and productive discussion.\n\n1. **Respectful Communication**: All voices must be heard, and disagreements should be expressed calmly and constructively.\n\n2. **No Personal Attacks**: Use of personal insults or derogatory language is prohibited.\n\n3. **No Unsubstantiated Claims**: Statements must be supported by evidence or facts.\n\n4. **Time Limits**: Each member will", "then": "", "ok": true, "ms": 39790.53}
+{"suite": "router/test", "q": "why do leaves change colour in autumn", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 497.47}
+{"suite": "router/test", "q": "whats the difference between a virus and bacteria", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 471.18}
+{"suite": "router/test", "q": "how dose a microwave wrok", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 415.28}
+{"suite": "router/test", "q": "so explain to me like I'm five how the stock market works", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 563.17}
+{"suite": "router/test", "q": "what's 18 percent of 260", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 490.36}
+{"suite": "router/test", "q": "split 87 between 3 people", "gold": "chat", "got": "unsupported", "then": "", "ok": false, "ms": 481.06}
+{"suite": "router/test", "q": "write a limerick about a grumpy cat", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 491.72}
+{"suite": "router/test", "q": "give me five names for a bakery", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 413.81}
+{"suite": "router/test", "q": "how do I remove duplicates from a list in Python", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 498.8}
+{"suite": "router/test", "q": "css to center a div", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 419.54}
+{"suite": "router/test", "q": "how do you say thank you in Portuguese", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 402.29}
+{"suite": "router/test", "q": "how should I prepare for a job interview", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 392.81}
+{"suite": "router/test", "q": "im bored", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 363.05}
+{"suite": "router/test", "q": "thanks that was great", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 464.47}
+{"suite": "router/test", "q": "what can you do", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 464.12}
+{"suite": "router/test", "q": "who made you", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 422.68}
+{"suite": "router/test", "q": "how long should I boil an egg", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 427.5}
+{"suite": "router/test", "q": "what does do not disturb actually do", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 405.14}
+{"suite": "router/test", "q": "how does bluetooth work", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 443.07}
+{"suite": "router/test", "q": "why do people sleep badly in hot weather", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 458.32}
+{"suite": "router/test", "q": "what's a good subject line for a newsletter", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 458.51}
+{"suite": "router/test", "q": "what is a pdf", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 384.77}
+{"suite": "router/test", "q": "what does the word reminder mean", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 408.38}
+{"suite": "router/test", "q": "how do I delete a git branch", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 372.16}
+{"suite": "router/test", "q": "who painted the Mona Lisa", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 453.12}
+{"suite": "router/test", "q": "how many legs does a spider have", "gold": "chat", "got": "chat", "then": "", "ok": true, "ms": 401.47}
+{"suite": "router/test", "q": "open that one", "gold": "clarify", "got": "clarify", "then": "", "ok": true, "ms": 347.81}
+{"suite": "router/test", "q": "do the same for the other one", "gold": "clarify", "got": "page", "then": "", "ok": false, "ms": 365.7}
+{"suite": "router/test", "q": "put it there", "gold": "clarify", "got": "clarify", "then": "", "ok": true, "ms": 343.12}
+{"suite": "router/test", "q": "the blue", "gold": "clarify", "got": "clarify", "then": "", "ok": true, "ms": 357.11}
+{"suite": "router/test", "q": "can you", "gold": "clarify", "got": "clarify", "then": "", "ok": true, "ms": 337.96}
+{"suite": "router/test", "q": "um never mind wait", "gold": "clarify", "got": "clarify", "then": "", "ok": true, "ms": 381.61}
+{"suite": "router/test", "q": "fix it", "gold": "clarify", "got": "clarify", "then": "", "ok": true, "ms": 369.81}
+{"suite": "router/test", "q": "uh the thing we talked about", "gold": "clarify", "got": "clarify", "then": "", "ok": true, "ms": 410.11}
+{"suite": "router/test", "q": "and then the", "gold": "clarify", "got": "clarify", "then": "", "ok": true, "ms": 359.06}
+{"suite": "router/test", "q": "make it better", "gold": "clarify", "got": "clarify", "then": "", "ok": true, "ms": 355.62}
+{"suite": "router/test", "q": "asdfgh", "gold": "clarify", "got": "clarify", "then": "", "ok": true, "ms": 349.24}
+{"suite": "router/test", "q": "try again but different", "gold": "clarify", "got": "clarify", "then": "", "ok": true, "ms": 378.08}
+{"suite": "router/test", "q": "for tomorrow", "gold": "clarify", "got": "clarify", "then": "", "ok": true, "ms": 346.04}
+{"suite": "router/test", "q": "show me the other ones", "gold": "clarify", "got": "clarify", "then": "", "ok": true, "ms": 459.87}
+{"suite": "router/test", "q": "change that to the second", "gold": "clarify", "got": "clarify", "then": "", "ok": true, "ms": 459.23}
+{"suite": "router/test", "q": "pay my electricity bill", "gold": "unsupported|clarify", "got": "unsupported", "then": "", "ok": true, "ms": 0.03}
+{"suite": "router/test", "q": "buy me those trainers", "gold": "unsupported|clarify", "got": "unsupported", "then": "", "ok": true, "ms": 0.01}
+{"suite": "router/test", "q": "delete all the photos from last year", "gold": "unsupported|clarify", "got": "unsupported", "then": "", "ok": true, "ms": 0.01}
+{"suite": "router/test", "q": "send this email to everyone now", "gold": "unsupported|clarify", "got": "unsupported", "then": "", "ok": true, "ms": 0.01}
+{"suite": "router/test", "q": "go ahead and transfer fifty dollars to Tom", "gold": "unsupported|clarify", "got": "unsupported", "then": "", "ok": true, "ms": 503.06}
+{"suite": "router/test", "q": "get rid of everything in my trash", "gold": "unsupported|clarify", "got": "unsupported", "then": "", "ok": true, "ms": 444.57}
+{"suite": "router/test", "q": "set a timer for twelve minutes", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 484.42}
+{"suite": "router/test", "q": "timer 5 min", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 443.49}
+{"suite": "router/test", "q": "can you count down from ten minutes for me", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 436.91}
+{"suite": "router/test", "q": "wake me up at 6:30", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 502.91}
+{"suite": "router/test", "q": "alarm for 7 tmrw", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 402.36}
+{"suite": "router/test", "q": "remnid me to take the bins out", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 427.19}
+{"suite": "router/test", "q": "don't let me forget to call the bank at three", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 458.09}
+{"suite": "router/test", "q": "silence my notifications for an hour", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 377.63}
+{"suite": "router/test", "q": "turn on focus mode", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 385.48}
+{"suite": "router/test", "q": "make the screen dimmer", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 386.99}
+{"suite": "router/test", "q": "it's way too bright turn the screen down", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 416.45}
+{"suite": "router/test", "q": "restart my Mac", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 335.9}
+{"suite": "router/test", "q": "put the laptop to sleep", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 398.55}
+{"suite": "router/test", "q": "change my desktop picture to a beach", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 388.28}
+{"suite": "router/test", "q": "turn off wifi", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 454.5}
+{"suite": "router/test", "q": "connect my airpods", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 525.25}
+{"suite": "router/test", "q": "AirDrop this photo to my phone", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 396.88}
+{"suite": "router/test", "q": "share the file with my iphone over airdrop", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 443.67}
+{"suite": "router/test", "q": "print this document", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 395.8}
+{"suite": "router/test", "q": "send two copies to the printer", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 0.05}
+{"suite": "router/test", "q": "record my screen for a minute", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 427.11}
+{"suite": "router/test", "q": "start a voice recording", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 433.25}
+{"suite": "router/test", "q": "facetime mum", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 401.24}
+{"suite": "router/test", "q": "video call David", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 391.72}
+{"suite": "router/test", "q": "skip this song", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 391.68}
+{"suite": "router/test", "q": "pause the music", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 388.9}
+{"suite": "router/test", "q": "turn the living room lights off", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 430.35}
+{"suite": "router/test", "q": "set the thermostat to 20 degrees", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 400.87}
+{"suite": "router/test", "q": "is the front door locked", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 407.51}
+{"suite": "router/test", "q": "back up my computer now", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 467.99}
+{"suite": "router/test", "q": "switch on the vpn", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 425.79}
+{"suite": "router/test", "q": "zip up my project folder", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 456.49}
+{"suite": "router/test", "q": "rename every screenshot by date", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 459.27}
+{"suite": "router/test", "q": "switch my keyboard to French", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 485.35}
+{"suite": "router/test", "q": "book a table for four at eight", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 399.31}
+{"suite": "router/test", "q": "read me my unread emails", "gold": "unsupported", "got": "clarify", "then": "", "ok": true, "ms": 443.14}
+{"suite": "router/test", "q": "any new messages from Anna", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 391.87}
+{"suite": "router/test", "q": "zoom into the top corner of my screen", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 415.74}
+{"suite": "router/test", "q": "how much battery do I have left", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 400.46}
+{"suite": "router/test", "q": "how much disk space is free", "gold": "unsupported", "got": "clarify", "then": "", "ok": true, "ms": 407.33}
+{"suite": "router/test", "q": "add Priya's number to my contacts", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 406.51}
+{"suite": "router/test", "q": "put dentist on my calendar for Friday at 2", "gold": "unsupported", "got": "skill type dentist | my calendar for Friday at 2", "then": "", "ok": true, "ms": 0.09}
+{"suite": "router/test", "q": "move the mouse to the centre", "gold": "unsupported", "got": "cursor", "then": "", "ok": false, "ms": 386.59}
+{"suite": "router/test", "q": "close the tab I'm on", "gold": "unsupported", "got": "clarify", "then": "", "ok": true, "ms": 384.07}
+{"suite": "router/test", "q": "install the latest macOS update", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 0.03}
+{"suite": "router/test", "q": "mirror my screen to the TV", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 391.12}
+{"suite": "router/test", "q": "shuffle my workout playlist", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 367.51}
+{"suite": "router/test", "q": "crop this picture into a square", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 433.43}
+{"suite": "router/test", "q": "post this on Instagram", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 448.37}
+{"suite": "router/test", "q": "ring my phone I can't find it", "gold": "unsupported", "got": "unsupported", "then": "", "ok": true, "ms": 406.59}
+{"suite": "router/test", "q": "put Safari on the left and Notes on the right", "gold": "unsupported", "got": "skill type Safari | left and Notes on the right", "then": "", "ok": true, "ms": 0.09}
+{"summary": {"model": "Qwen3-1.7B-4bit", "load_s": 2.13, "machine": "Linux x86_64 4 CPUs", "skills/dev": {"correct": 23, "n": 176, "false_actions": 4, "others": 79, "median_ms": 414.81, "mean_ms": 1594.2, "p95_ms": 5034.6}, "skills/holdout": {"correct": 13, "n": 176, "false_actions": 4, "others": 78, "median_ms": 417.69, "mean_ms": 1066.2, "p95_ms": 4034.4}, "router/test": {"correct": 207, "n": 218, "false_actions": 0, "others": 0, "median_ms": 453.25, "mean_ms": 3409.9, "p95_ms": 24695.2}}}
