@@ -2,7 +2,7 @@
 <ul>
 <li><b>Commands understood:</b> about 10x, from 13 to 128 of 176 unseen phrasings.</li>
 <li><b>Web requests:</b> about 11x faster, because the model no longer rewrites each search before opening it.</li>
-<li><b>Chat answers:</b> about 6x faster (a median of 71 s down to 11 s on this CPU), because the model now thinks first only on questions that need it. All eight test answers stayed correct.</li>
+<li><b>Chat answers:</b> about 7x faster (a median of 76 s down to 11 s on this CPU), because the model now thinks first only on questions that need it. All eight test answers stayed correct.</li>
 <li><b>Exact commands:</b> under 1 ms with no model call. About a third of the unseen commands take this path.</li>
 <li><b>Model routing speed:</b> not improved. A request that needs the model takes about as long as before.</li>
 <li><b>Kinds of action:</b> about 3x, from 16 to 51 (timers, reminders, media, windows, shortcuts, Wi-Fi, system facts, exact math, units and dates).</li>

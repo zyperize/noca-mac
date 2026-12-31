@@ -1,6 +1,9 @@
-{"suite": "chat", "q": "what is 17 times 23", "got": "17 multiplied by 23 is 391.", "ms": 56600}
-{"suite": "chat", "q": "explain photosynthesis in two sentences", "got": "Photosynthesis is the process by which plants convert light energy into chemical energy, using water and carbon dioxide to produce glucose and oxygen.", "ms": 75721}
-{"suite": "chat", "q": "what's the capital of Australia", "got": "The capital of Australia is Canberra.", "ms": 38452}
-{"suite": "chat", "q": "write a short text telling Sam I'm running 10 minutes late", "got": "Sam, I'm running 10 minutes late. I need to leave earlier.", "ms": 66892}
-{"suite": "chat", "q": "what is the difference between RAM and storage", "got": "RAM is temporary memory used for running programs, while storage is permanent memory for saving data. RAM is faster but loses data when power is cut, while storage is slower but retains data.", "ms": 101283}
-{"suite": "chat", "q": "who wrote Romeo and Juliet", "got": "William Shakespeare wrote *Romeo and Juliet*. The play was first performed in 1597.", "ms": 51508}
+{"suite": "chat", "q": "what is 17 times 23", "got": "17 multiplied by 23 is 391.", "ms": 63634}
+{"suite": "chat", "q": "explain photosynthesis in two sentences", "got": "Photosynthesis is the process by which plants convert light energy into chemical energy, using water and carbon dioxide to produce glucose and oxygen.", "ms": 87533}
+{"suite": "chat", "q": "what's the capital of Australia", "got": "The capital of Australia is Canberra.", "ms": 39973}
+{"suite": "chat", "q": "write a short text telling Sam I'm running 10 minutes late", "got": "Sam, I'm running 10 minutes late. I need to leave earlier.", "ms": 58519}
+{"suite": "chat", "q": "what is the difference between RAM and storage", "got": "RAM is temporary memory used for running programs, while storage is permanent memory for saving data. RAM is faster but loses data when power is cut, while storage is slower but retains data.", "ms": 95008}
+{"suite": "chat", "q": "who wrote Romeo and Juliet", "got": "William Shakespeare wrote *Romeo and Juliet*. The play was first performed in 1597.", "ms": 49962}
+{"suite": "chat", "q": "give me a dinner idea with eggs and rice", "got": "A delicious and healthy option is to make a creamy egg and rice dish with a green salad. Cook rice, cook eggs, and mix them with a creamy sauce. Serve with a crisp green salad for a balanced meal.", "ms": 102722}
+{"suite": "chat", "q": "what does a VPN do", "got": "A VPN encrypts your internet traffic and masks your real IP address, enhancing privacy and security. It allows you to bypass geographic restrictions and access region-blocked content. However, it does not replace physical security measures like a lock on a door.", "ms": 104526}
+{"summary": {"model": "Qwen3-1.7B-4bit", "load_s": 5.23, "machine": "Linux x86_64 4 CPUs", "chat": {"n": 8, "total_s": 601.9, "median_ms": 75583.65, "mean_ms": 75234.7, "p95_ms": 102721.7}}}
