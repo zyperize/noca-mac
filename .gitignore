@@ -9,5 +9,6 @@ launch/
 .DS_Store
 mac-local/train/*.jsonl
 mac-local/train/*/
+!mac-local/train/heads/
 mac-local/train/*.log
 mac-local/train/*.out
