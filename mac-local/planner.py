@@ -184,6 +184,30 @@ def any_skill(q):
     return rules.action(q) or ('' if QUESTION.match(rules.normalize(q)) else skill_arg(q))
 
 
+# Classifier labels that are a whole action by themselves, for phrasings the exact rules miss.
+ACTIONS = {'volume_up': 'volume up', 'volume_down': 'volume down', 'mute': 'volume mute', 'unmute': 'volume unmute',
+           'brightness_up': 'brightness up', 'brightness_down': 'brightness down', 'dark_on': 'dark on', 'dark_off': 'dark off',
+           'screenshot': 'screenshot', 'screenshot_clipboard': 'screenshot clipboard', 'lock': 'lock', 'sleep': 'sleep',
+           'wifi_on': 'wifi on', 'wifi_off': 'wifi off', 'battery': 'info battery', 'disk': 'info disk', 'ip': 'info ip',
+           'clipboard': 'info clipboard', 'playpause': 'media playpause', 'next_track': 'media next', 'previous_track': 'media previous',
+           'newtab': 'key newtab', 'closetab': 'key closetab', 'reload': 'key reload', 'undo': 'key undo', 'redo': 'key redo',
+           'copy': 'key copy', 'paste': 'key paste', 'selectall': 'key selectall', 'save': 'key save', 'zoomin': 'key zoomin',
+           'zoomout': 'key zoomout', 'fullscreen': 'key fullscreen', 'window_left': 'window left', 'window_right': 'window right',
+           'window_max': 'window max', 'minimise': 'minimise'}
+SURE = 0.7       # an action the model inferred needs more than a plain answer does
+VERY_SURE = 0.9  # and one that interrupts you needs more still
+INTERRUPTS = {'lock', 'sleep', 'wifi_off', 'closetab'}
+
+
+def classify(q):
+    """(label, probability) from the trained classifier, or None for a model without one."""
+    probs = assistant.label_probs(INSTRUCTIONS, q)
+    if not probs:
+        return None
+    label = max(probs, key=probs.get)
+    return label, probs[label]
+
+
 def tool_for(q):
     if any_skill(q):
         return 'skill'
@@ -200,10 +224,12 @@ def tool_for(q):
     if TEXT.match(re.sub(FILLER, '', q.strip(' .?!'), flags=re.I)) and text_arg(q):
         return 'text'
     low = q.lower().strip(" .?!")
-    probs = assistant.label_probs(INSTRUCTIONS, q)
-    if probs:
-        label = max(probs, key=probs.get)
-        return label if probs[label] >= FLOOR else 'clarify'
+    guess = classify(q)
+    if guess:
+        label, p = guess
+        if label in ACTIONS:
+            return 'skill' if p >= (VERY_SURE if label in INTERRUPTS else SURE) else 'clarify'
+        return label if p >= FLOOR else 'clarify'
     # A model of the user's own has no trained classifier: lean on patterns, then ask it for the label.
     if len(low.split()) < 2 and low not in {"hello", "hey", "hi", "thanks"}:
         return 'clarify'
@@ -241,7 +267,7 @@ def argument(tool, q):
     if tool in NO_ARG:
         return ''
     if tool == 'skill':
-        return any_skill(q)
+        return any_skill(q) or ACTIONS.get((classify(q) or ('', 0))[0], '')
     if tool == 'calc':
         return rules.answer(q)
     if tool == 'text':

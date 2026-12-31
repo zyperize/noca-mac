@@ -25,6 +25,7 @@ jobs:
       - name: Build the app
         run: |
           git clone https://github.com/NVIDIA/NOCA.git upstream
+          git -C upstream fetch -q origin 532a0fc983640b6540d47e6d6e0007792c27620c
           git -C upstream checkout -q 532a0fc983640b6540d47e6d6e0007792c27620c
           ln -s upstream/controllers controllers
           bash mac-local/Swift/build.sh

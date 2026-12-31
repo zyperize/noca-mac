@@ -11,6 +11,8 @@ PY=$(command -v python3.13 || command -v python3.12) || { echo "Python 3.12 or 3
 echo "1/4 Fetching NVIDIA NOCA controllers (Apache-2.0)…"
 NOCA_SHA=532a0fc983640b6540d47e6d6e0007792c27620c   # pinned: reviewed controllers
 [ -d upstream ] || git clone https://github.com/NVIDIA/NOCA.git upstream
+# The pinned commit is no longer on an upstream branch, so ask for it by name before checking it out.
+git -C upstream cat-file -e "$NOCA_SHA^{commit}" 2>/dev/null || git -C upstream fetch -q origin "$NOCA_SHA"
 git -C upstream checkout -q "$NOCA_SHA"
 [ -e controllers ] || ln -s upstream/controllers controllers
 

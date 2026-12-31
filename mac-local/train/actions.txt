@@ -1,0 +1,2721 @@
+volume_up:
+hey I'm missing half of this, more sound
+volume up
+louder
+turn it up
+turn the volume up please
+can you make it louder
+I can barely hear this
+it's way too quiet
+crank it
+crank up the sound
+boost the audio a bit
+increase volume
+raise the volume
+could you bump the sound up
+um can you like turn the volume up a little
+I can't hear anything they're saying
+up the volume
+make the speakers louder
+a bit more volume
+more sound please
+volum up
+turn up teh volume
+this is so faint
+pump it up
+the audio is really low on this mac
+give me more loudness
+sound up
+would you mind raising the audio level
+higher volume
+increse the volume
+hey uh louder please
+I need it louder than that
+speak up computer
+turn the speakers up
+let's get this thing louder
+bring the volume up a notch
+not loud enough
+amp it up
+push the sound higher
+max out the volume
+full blast
+volume to the top
+he's mumbling, help me hear it
+jack up the audio
+one more notch louder
+can we have it louder
+turn up the music volume
+kick the volume up
+my ears are straining here
+sound's too soft
+increase the output level
+louder pls
+go louder
+the call is so quiet
+turn it way up
+I want this blasting
+raise it, the fan is drowning it out
+okay volume higher now
+a touch louder if you could
+can barely make out the dialogue
+volume_down:
+volume down
+quieter
+turn it down
+it's too loud in here
+lower the volume please
+can you make it quieter
+ouch my ears
+that's way too loud
+bring the sound down a bit
+decrease volume
+reduce the audio level
+um turn the volume down a little
+softer please
+not so loud
+tone it down, the baby's sleeping
+down with the volume
+volum down
+turn down teh sound
+shhh a bit
+ease off the speakers
+could you drop the volume
+less noise from this thing please
+dial it back
+the audio is blasting
+make the speakers softer
+a notch lower
+lower
+sound down
+my roommate is complaining about the noise
+would you mind lowering the audio
+decrese the volume
+keep it down
+I don't need it that loud
+take the loudness down
+hush it a little
+this is deafening
+quiet it down some
+turn the music down
+volume lower pls
+hey uh could you go quieter
+knock the volume down a couple steps
+people are staring, make it softer
+reduce loudness
+that intro nearly blew my eardrums
+just a bit quieter
+I'm getting a headache from how loud this is
+pull the audio back
+drop it a few levels
+less volume
+can the sound be gentler
+turn that racket down
+scale back the output level
+so loud, fix that
+go softer
+make it barely audible
+lower it, I'm on a phone call
+half that volume would be nice
+bring it down low
+whoa too much sound
+crank it down
+mute:
+mute
+mute it
+mute the computer
+silence please
+shut up
+be quiet completely
+turn the sound off
+kill the audio
+no sound
+can you mute my mac
+mute everything right now
+um mute that for a sec
+sound off
+zip it
+hush
+shush
+turn off the volume
+cut the audio
+silence the speakers
+mte
+mutee please
+I need total silence
+stop making noise
+make it silent
+volume to zero
+quiet!
+mute now my boss is coming
+switch the speakers off
+could you silence this device
+disable sound
+pipe down
+no more noise from the laptop
+go silent
+put it on mute
+hit mute
+audio off please
+kill the sound quick
+someone's at the door, mute
+shut the sound up
+I don't want to hear anything
+drop the volume all the way to nothing
+mute the output
+can we get silence
+toggle mute on
+enable mute
+make the mac shut up
+cut all sound
+hey mute
+speakers muted please
+quick silence it
+that ad is obnoxious, mute it
+no audio for now
+take the sound away completely
+deaden the speakers
+stfu
+I'm in a meeting, no sounds
+would you kindly mute
+turn my speakers completely off
+zero volume
+silent mode on the mac
+unmute:
+unmute
+unmute it
+turn the sound back on
+I want to hear again
+restore audio
+un-mute please
+can you unmute my computer
+sound on
+bring the sound back
+um you can unmute now
+enable sound again
+take it off mute
+unmte
+speakers back on
+audio on
+let me hear it
+why can't I hear, it's muted, fix that
+undo the mute
+disable mute
+switch mute off
+give me my sound back
+okay noise is allowed again
+turn audio back on
+cancel silent mode
+you can talk now
+reactivate the speakers
+end the silence
+remove the mute
+unsilence
+un mute the mac
+resume sound output
+the meeting's over, sound please
+it's still on mute
+get the audio going again
+toggle mute off
+could you restore the volume from mute
+sound back on pls
+open up the speakers again
+I muted it earlier, reverse that
+let the sound through
+reenable audio
+no more mute
+turn my speakers back on
+unmuet
+okay unmute everything
+I'd like audio again
+flip the mute off
+bring back the noise
+hey unmute
+stop muting
+lift the mute
+you may make sounds now
+switch on the sound
+turn off silent
+allow audio
+get rid of mute please
+can the speakers come back
+sound again please
+wake the speakers up
+everyone's gone, unmute
+brightness_up:
+brightness up
+brighter
+make the screen brighter
+I can't see the screen
+it's too dim
+turn up the brightness
+increase brightness please
+can you brighten the display
+um the screen is really dark can you fix that
+raise screen brightness
+more light from the monitor
+brightnes up
+the sun is glaring, I need more brightness
+crank the brightness
+max brightness
+full brightness please
+display is too faint
+boost the backlight
+a bit brighter
+could you lighten up the screen
+screen's so murky
+higher brightness
+up the display light
+brigther please
+I'm squinting at this
+bump brightness
+light up the screen more
+brighten it a notch
+increase the backlight level
+make the display pop more, it's dull
+I can hardly read anything, so dim
+push brightness higher
+the monitor needs more juice, looks gloomy
+turn the backlight up
+more brightness
+brightness all the way up
+would you mind brightening things
+go brighter
+the picture is too shadowy
+pump up the display brightness
+lift the screen brightness
+crank my screen
+make it easier to see in daylight
+one step brighter
+dim screen, not good, brighten
+set brightness higher than this
+kick up the brightness a couple levels
+hey brighter
+screen brightness up pls
+I'm outside and it's washed out, brighten
+boost brightness to maximum
+feels like looking into a cave
+illuminate the display more
+turn that screen light up
+luminance up
+give me a brighter screen
+the display looks sleepy
+upp the brightness
+can we get more light on this laptop screen
+brighten
+brightness_down:
+brightness down
+dimmer
+dim the screen
+the screen is blinding me
+turn down the brightness
+lower brightness please
+can you make the display less bright
+my eyes hurt from this glare
+um the screen's way too bright
+reduce screen brightness
+dim it a bit
+brightnes down
+less light please
+could you tone down the backlight
+way too bright in bed
+soften the screen light
+decrease brightness
+darken the display a little
+brightness all the way down
+minimum brightness
+a notch dimmer
+drop the backlight
+I feel like I'm staring at the sun
+make it easier on my eyes, less glow
+go dimmer
+screen too intense
+pull brightness back
+turn that screen light down
+lower the luminance
+it's nighttime, ease the brightness
+half brightness or so
+take the brightness down a couple steps
+dim the monitor
+my retinas are burning
+not so bright
+the glow is waking my partner
+save power by dimming the panel
+screen brightness lower pls
+kill some of that brightness
+dime the screen
+reduce the backlight level
+hey dim it
+would you mind dimming the laptop
+scale the brightness back
+the white is searing, dim things
+bring the display light down
+make the screen faint
+just barely lit is fine
+ow too bright
+decrese the brigtness
+less brightness
+turn the backlight way low
+mellow out the screen
+dim please I'm in a dark room
+lower the display brightness a touch
+can the monitor be less harsh
+brightness to low
+shade the screen a bit
+cut the glare from my display
+darker screen but keep the theme
+dark_on:
+dark mode
+enable dark mode
+turn on dark mode
+switch to dark theme
+go dark
+can you turn my mac to night theme
+um put it in dark mode
+dark mode on please
+I prefer black backgrounds, switch over
+use the dark appearance
+activate dark mode
+dakr mode
+change the system theme to dark
+make everything dark themed
+night mode on
+black theme please
+set appearance to dark
+could you flip to the dark side
+dark ui
+lights out on the interface theme
+I want the windows to be black instead of white
+swap light theme for dark
+dark mode pls
+engage dark appearance
+let's do dark theme
+turn the interface dark
+all these white menus, give me the dark version
+start dark mode
+switch appearance to dark
+dark look
+go to night appearance
+darkmode on
+make macOS dark
+hey dark mode
+I'd like dark mode now
+toggle dark mode on
+apply the dark color scheme
+use dark colors system wide
+from light to dark please
+it's evening, switch to the dark theme
+kick on dark mode
+set the theme to black
+change to darkmode
+dark please
+put the system into night styling
+would you enable the dark theme
+invert to dark appearance
+give me that midnight look
+white windows are annoying me, go dark theme
+nighttime theme
+turn dark mode back on
+choose the dark appearance option
+dark mode enable
+switch my computer to dark
+bring on the dark theme
+I like my apps dark
+dark them please
+make the system style dark
+flip the theme to dark
+shift into dark mode
+dark_off:
+light mode
+disable dark mode
+turn off dark mode
+switch to light theme
+back to light
+can you make the theme white again
+um get me out of dark mode
+dark mode off please
+use the light appearance
+activate light mode
+lght mode
+change the system theme to light
+no more dark theme
+day mode
+white theme please
+set appearance to light
+I can't stand the black background, revert it
+light ui
+swap dark theme for light
+light mode pls
+exit dark mode
+stop using dark colors
+remove the dark appearance
+let's go back to the bright theme
+turn the interface light
+I want white windows again
+switch off night mode theme
+deactivate dark mode
+switch appearance to light
+daytime look
+lightmode on
+make macOS light
+hey light mode
+I'd like the normal light look now
+toggle dark mode off
+apply the light color scheme
+use light colors system wide
+from dark to light please
+it's morning, switch to the light theme
+kill dark mode
+set the theme to white
+change to lightmode
+light please on the theme
+put the system back into day styling
+would you enable the light theme
+undo the dark theme
+give me the classic white appearance
+black menus are hard to read, go light
+daytime theme
+turn light mode back on
+choose the light appearance option
+dark mode disable
+switch my computer to light
+bring back the light theme
+I like my apps light
+ditch the dark theme
+make the system style light
+flip the theme to light
+shift into light mode
+no dark
+screenshot:
+screenshot
+take a screenshot
+screenshot this and save it
+grab the screen to a file
+capture my screen
+can you take a pic of what's on screen
+um take a screenshot please
+save a screenshot to the desktop
+snap the display
+screen capture
+screnshot
+screen shot pls
+I want an image file of this screen
+capture what I'm seeing and store it
+take a snapshot of the screen
+print screen
+could you save a picture of my desktop as it is now
+screengrab
+grab a screencap
+record a still of the screen into a png
+save this view as an image
+take a screenshot for my records
+photograph the display
+make a screenshot file
+screenshot everything
+hey snap a screenshot
+I need proof of this, capture it
+dump the screen to disk
+keep a copy of this screen as a picture
+shoot the screen
+save what's showing right now as a file
+screencap this
+would you capture the screen for me
+full screen grab please
+take a screeny
+one screenshot coming up, do it
+log this screen as an image
+quick capture before it disappears
+snapshot time
+store a screenshot
+export the current screen as a picture
+screenshoot this
+I'd like a saved image of the whole display
+preserve this error message as a picture
+capture and save
+screen grab to my files
+take another screenshot
+get a shot of this window and everything behind it
+image of screen please
+do a screen cap and keep it
+let me have a screenshot file of this
+freeze this on screen into a png
+jot this down as a screenshot
+snap it and save it
+I want to attach this later, save a screenshot
+grab a picture of the monitor contents
+screenshot now
+make me a png of the screen
+capture display to file
+ss this
+screenshot_clipboard:
+yank a picture of the screen so I can drop it in a message
+screenshot to clipboard
+copy a screenshot
+take a screenshot I can paste
+grab the screen so I can paste it into slack
+snap the screen to my clipboard
+can you capture the display and copy it
+um screenshot this but don't save a file, just copy
+clipboard screenshot
+screen capture for pasting
+screnshot to clipbaord
+I want to paste a picture of my screen into an email
+capture screen into the pasteboard
+copy what's on my screen as an image
+screenshot ready to paste
+put a screen grab on the clipboard
+take a pic of the screen for ctrl v
+could you copy the screen as a picture
+screencap to paste buffer
+I need to drop this screen into a chat
+grab a screeny and keep it on the clipboard
+copy the display image
+snap it so I can cmd v it
+screen shot straight to clipboard pls
+no file, just put the screenshot in memory for pasting
+capture this for my slides, I'll paste
+get the screen onto the clipboard
+hey copy a screencap
+screenshot for discord paste
+take a snapshot and copy it
+make a pasteable image of the screen
+send a screen capture to the clipboard
+clipboard the screen
+I'm going to paste my screen into the doc, capture it
+copy screen as image
+quick screen copy for pasting
+grab this view onto my clipboard
+screenshot and copy please
+load a picture of the screen into paste
+capture then I'll paste it to my friend
+copy an image of everything visible
+shoot the screen into the clipboard
+screen to clipboard
+would you take a paste ready screenshot
+don't make a file, copy the screen grab
+snap and copy
+I want the screen image pasteable
+photo of the display, onto the clipboard
+stick a screenshot in my clipboard
+pasteable screencap please
+grab screen for pasting into messages
+clipboard capture
+screenshot that goes to copy buffer
+copy a shot of the monitor
+ss to clipboard
+take screenshot and hold it for me to paste
+I'll paste it into the ticket, screenshot
+capture screen to copy
+one screenshot for the clipboard
+image the screen and copy it over
+lock:
+lock
+lock the screen
+lock my mac
+lock it
+can you lock the computer
+um lock the screen please
+I'm stepping away, lock up
+secure my screen
+activate the lock screen
+screen lock
+lok the screen
+lock this thing
+require a password now
+I'm grabbing coffee, don't let anyone snoop
+show the login window and lock
+could you lock my laptop
+lock up shop on this mac
+engage screen lock
+lock it down
+brb lock it
+protect my session
+hey lock the computer
+put up the lock screen
+lock screen pls
+lock before my coworker messes with it
+lock now
+keep prying eyes off, lock
+would you lock the display for me
+secure the machine
+password protect the screen right now
+lockdown
+lock my session
+going to lunch, lock the mac
+quick lock
+lock the desktop
+I don't want my kid touching this, lock it
+take me to the lock screen
+locked screen please
+shut people out of my screen
+lock computer
+gotta run, lock it up
+lock the workstation
+please lock
+make it ask for my password
+close off access to my mac for a minute
+screen locked thanks
+lock her up, the laptop I mean
+I'll be back in five, secure it
+block the screen with a login prompt
+lock this laptop immediately
+hide everything behind the lock screen
+someone's coming over, lock the screen
+lock me out till I log back in
+lock the mac please and thank you
+turn on the screen lock
+locking time
+padlock the screen
+safeguard the computer while I'm gone
+set it to locked
+lock the display
+sleep:
+sleep
+go to sleep
+put the mac to sleep
+sleep mode
+can you sleep the computer
+um put my laptop to sleep please
+suspend the mac
+nap time for the computer
+slep the computer
+take a nap mac
+sleep now
+put this machine to sleep
+send it to sleep
+could you suspend the system
+standby mode
+enter sleep
+goodnight computer
+I'm done for the night, sleep it
+power down into sleep
+hibernate
+snooze the mac
+let the laptop rest
+hey sleep the machine
+sleep pls
+activate sleep mode
+switch to standby
+make my computer sleep
+have the mac doze off
+time for bed, laptop
+put it to bed
+go into low power slumber
+would you put the computer to sleep
+sleep the whole system
+rest mode
+suspend please
+mac, sleep
+I'm heading to bed, put this thing to sleep
+doze
+shut your eyes computer
+off to dreamland mac
+pause the computer by sleeping it
+sleeep
+initiate system sleep
+drop into standby
+save the battery and sleep
+it can sleep now
+sleep this laptop
+put her to sleep, the macbook
+quick sleep
+snooze time for this computer
+let it hibernate
+make the machine go idle and asleep
+close down to sleep
+send the mac into sleep mode
+I want the computer asleep
+hit the sleep button
+turn in for the night, mac
+sleep right away
+suspend everything and sleep
+lights out, computer, go to sleep
+wifi_on:
+wifi on
+turn on wifi
+enable wi-fi
+switch the wireless on
+can you turn the wifi back on
+um connect the wifi radio please
+activate wifi
+wi fi on pls
+turn wireless networking on
+wfi on
+I need internet, turn on wifi
+flip wifi on
+bring wifi back
+re-enable the wireless
+could you switch on wi-fi for me
+wifi please, it's off
+start up wifi
+power on the wireless adapter
+get me back online by enabling wifi
+toggle wifi on
+turn the airport back on
+turn wiif on
+hey wifi on
+enable wireless
+I disabled wifi earlier, undo that
+reactivate wifi
+wireless on
+turn on the network's wifi
+switch wifi back
+let's get wifi running
+open up the wireless connection
+would you enable wi-fi
+kick the wifi on
+I'm offline because wifi is off, fix it
+set wifi to on
+wifi enable
+turn my wi-fi on
+go wireless
+restore wifi
+fire up the wi-fi
+make the wifi active
+airplane's over, wifi back please
+turn on wireless internet on this mac
+wifi needs to be on
+pop wifi on
+resume wireless
+switch on the wifi radio
+connect to wireless again, turn it on
+wifi up
+allow wifi
+get the wifi working by switching it on
+unkill the wifi
+turn wi-fi back up
+wifi activate
+can the wireless be on now
+I'd like wi-fi enabled
+slide wifi to on
+online mode, wifi on
+flick on the wireless
+wifi: on
+wifi_off:
+wifi off
+turn off wifi
+disable wi-fi
+switch the wireless off
+can you turn the wifi off
+um disconnect the wifi radio please
+deactivate wifi
+wi fi off pls
+turn wireless networking off
+wfi off
+no internet for a bit, kill wifi
+flip wifi off
+cut the wifi
+disable the wireless
+could you switch off wi-fi for me
+drop the wifi
+shut down wifi
+power off the wireless adapter
+take me offline by disabling wifi
+toggle wifi off
+turn the airport off
+turn wiif off
+hey wifi off
+kill wireless
+I want to focus, turn off wifi
+deactivate the wi-fi
+wireless off
+turn off the mac's wifi
+switch wifi away
+let's stop the wifi
+close the wireless connection
+would you disable wi-fi
+kick the wifi off
+go offline
+set wifi to off
+wifi disable
+turn my wi-fi off
+unplug from wireless
+kill the wifi
+shut off the wi-fi
+make the wifi inactive
+we're taking off, wifi off please
+turn off wireless internet on this computer
+wifi needs to be off
+pop wifi off
+suspend wireless
+switch off the wifi radio
+stop wifi
+wifi down
+block wifi
+disconnect me from wifi entirely
+nix the wifi
+turn wi-fi completely off
+wifi deactivate
+can the wireless be off now
+I'd like wi-fi disabled
+slide wifi to off
+offline mode, wifi off
+flick off the wireless
+wifi: off
+battery:
+battery
+battery level
+how much battery do I have
+what's my battery at
+how much charge is left
+can you check the battery
+um how's the battery doing
+battery percentage please
+am I running low on power
+batery status
+how long till I need to plug in
+is my mac charged
+power remaining
+check charge
+do I need my charger
+what percent is the laptop at
+tell me the battery
+how full is the battery
+juice left?
+will this last through the meeting, check the charge
+is it charging
+battery pls
+could you report my battery life
+how much power does this computer have left
+remaining battery
+charge status
+hey what's the battery
+am I good on battery
+how drained is my laptop
+battery check
+should I plug in now
+how much juice has this mac got
+what's left in the tank battery wise
+is the battery almost dead
+did it finish charging
+show me the charge level
+battery life remaining on this thing
+how's my power
+percentage of battery
+would you tell me how charged we are
+my laptop's charge, what is it
+is the macbook about to die
+battry
+current battery reading
+how many percent do I have
+power level please
+can I leave the charger at home, how charged is it
+battery info for this computer
+low battery? check
+where's my charge at
+how much longer will the battery hold
+give me the charge percentage
+is power plugged in and how full
+status of the battery
+what's the macbook's battery
+how topped up am I
+energy left on this laptop
+check if I'm low on juice
+how's the charge looking
+read out my battery level
+disk:
+how stuffed is this mac's storage
+disk space
+how much storage do I have left
+free space on my mac
+how full is my hard drive
+can you check the disk
+um how much room is left on this computer
+storage remaining
+am I running out of space
+disk usage please
+dsik space
+is my drive almost full
+how many gigs are free
+check storage
+do I have space for a 20 gig file on here
+what's my available storage
+how much space is left on the ssd
+tell me the free disk
+storage status
+is there room on this laptop
+gigabytes left?
+how much have I got free on disk
+free storage pls
+could you report my drive capacity remaining
+space check
+hey how's my storage
+my mac says it's full, how much is free
+remaining space on the internal drive
+how crammed is my disk
+available gigabytes
+did I fill up the drive
+show me free space
+hard disk room left
+how much can I still save on this machine
+would you tell me the storage situation
+disk free
+is the ssd nearly maxed out
+storge left
+current free space reading
+how many gb remain
+can this mac fit more photos, check space
+disk capacity left
+what's left of my storage
+how packed is this computer
+drive space
+am I low on disk
+storage info for this computer
+where am I at on space
+how much of the hard drive is unused
+give me the free gigs
+do we have storage to spare on the macbook
+status of my disk
+what's the free space on the main volume
+how much memory for files is left on disk
+check if my drive has room
+how's the hard drive looking space wise
+read out remaining storage
+local storage left
+is there enough free space on here
+how roomy is my disk right now
+ip:
+gimme this box's network number
+ip
+ip address
+what's my ip
+what is the ip of this computer
+can you tell me my ip address
+um what's this mac's IP
+show my ip
+local ip please
+network address of this machine
+my ip adress
+ip pls
+what address does this laptop have on the network
+check the ip
+tell me this computer's IP
+I need my IP to ssh in from another box
+current ip
+whats my i p
+find my ip address
+could you read me the IP
+what IP am I on
+hey ip
+lan address of this mac
+get my ip
+the IT guy wants my IP address
+which ip has the router given me
+internal ip
+display ip
+ip of my machine
+what's the address for connecting to this computer
+my network ip please
+ip info
+would you look up this mac's ip
+what's our ip here on this laptop
+give me the ip
+ip addr
+report the IP address
+how do others reach this mac, what's its address
+ipv4 of this computer
+what number is my computer on the network
+tell me my own ip
+ip check
+read out my ip address
+I forgot this machine's IP
+address of this pc on wifi
+what's the ip right now
+show this device's network address
+ip for this mac
+need the ip for the printer setup, what's mine
+pull up my IP
+my current network address
+what has my IP changed to
+ip adres of my laptop
+can I get this computer's ip
+say my ip
+which address is this macbook using
+public or local, just tell me my ip
+what's the IP on this thing
+IP of this device
+lookup my ip
+clipboard:
+hmm what did I last grab with copy
+clipboard
+read my clipboard
+what did I copy
+what's on the clipboard
+can you tell me what I just copied
+um read back the copied text
+show clipboard contents
+read what's copied
+what am I about to paste
+clipbaord please
+check the clipboard
+say the thing I copied
+whats in my paste buffer
+remind me what I copied
+read it to me, the stuff I copied
+display the copied text
+what did cmd c grab
+tell me the clipboard
+could you read the pasteboard
+what's currently copied
+clipboard contents pls
+did my copy work, what's in there
+speak my clipboard
+hey what's copied
+I forgot what I copied
+recite the clipboard
+what text is waiting to be pasted
+view clipboard
+let me hear what I copied
+peek at my clipboard
+what's saved on the clipboard right now
+read out the last copied item
+show me what's in copy memory
+before I paste, what is it
+what was that thing I copied a moment ago
+would you check what's on my clipboard
+clipboard readout
+tell me what paste would give me
+inspect the clipboard
+what's the copied link
+read the copied stuff aloud
+did I copy the right number, read it
+contents of clipboard
+open the clipboard and tell me
+what's held in the clipboard
+my clipboard, what's on it
+print what I copied
+copied text please
+verify what I copied
+what have I got copied
+read back my last copy
+is there anything on the clipboard
+what will ctrl v drop in
+narrate the clipboard
+fetch the clipboard text
+show the last thing I copied
+whats in clipboard
+go over what I copied
+let's see the pasteboard contents
+playpause:
+pause
+play
+pause the music
+resume the music
+play pause
+can you pause this song
+um hit play
+stop the music for a sec
+continue playing
+unpause
+paus
+hold the track
+resume playback
+freeze the song
+press play on my music
+keep the music going
+stop playing
+could you pause spotify
+start the music back up
+pause it, someone's talking to me
+play my song again from where it stopped
+toggle playback
+hey pause
+music pause pls
+halt the tunes
+let the song continue
+pause audio
+play the paused track
+give the music a break
+carry on with the song
+wait, stop the song
+resume
+playback off for a moment
+hit the pause button
+restart the music where I left it
+can you unpause the track
+stop the podcast
+resume my podcast
+pause the video's sound playback
+I need the music to stop briefly
+okay play it again now
+put the song on hold
+music back on
+suspend the playback
+ply
+pause what's playing
+resume what I was listening to
+tunes on
+quit playing for now
+would you play the music
+break from the music please
+get the beat going again
+pause!
+spacebar the music
+start playing
+let it play
+temporarily stop the song
+play please
+pause the track please
+continue the audio
+next_track:
+next
+next song
+next track
+skip
+skip this one
+can you skip the song
+um go to the next one
+play the following track
+forward a song
+nxt song
+I hate this song
+change the song
+skip ahead to the next tune
+next please
+move on to another track
+this one's boring, next
+could you advance the playlist
+jump to the next song
+skip pls
+not this one
+pass on this track
+hey next song
+switch songs
+give me a different tune
+next up
+fast forward to the next track
+track forward
+new song please
+ugh skip it
+go forward one song
+advance to the next number
+hit next
+skip the current track
+nope, another one
+what's after this, play it
+onwards to the next tune
+next in queue
+skp
+bump to the following song
+I've heard this too many times, move along
+would you skip this
+next music
+play something else from the list
+leave this song, next one
+forward track
+skip that noise
+on to the next
+cycle to the next song
+song skip
+next episode in my audio queue
+get me past this track
+press skip
+roll to the next one
+kill this song and start the following
+move forward in the playlist
+let's hear the next
+toss this one, next
+following song please
+next one up in the album
+skip forward a track
+previous_track:
+previous
+previous song
+last track
+go back a song
+play that one again, the one before
+can you go to the previous track
+um back one song
+rewind to the last tune
+prev
+prevous song
+skip back
+I want the song we just heard
+return to the prior track
+previous please
+go backwards in the playlist
+wait that last one was great, go back
+could you play the earlier song
+jump back a track
+back pls
+undo that skip, previous song
+the one before this
+hey previous
+switch back to the last song
+replay the preceding track
+track back
+I skipped by accident, go back
+go back one number
+hit previous
+back to the former song
+what was before this, play it
+one track backwards
+last song again
+reverse a song
+prior track please
+rewind a track
+bring back the previous tune
+would you go back a song
+previous music
+move back in the queue
+backward track
+the song from a second ago
+step back one tune
+return one song
+preceding song
+get me the last one again
+press back on the player
+roll back to the earlier track
+song back
+play the one that just finished
+go to previous in the album
+backtrack a song
+last one please
+I wasn't done with that song, back
+skip backwards
+previous episode in my audio queue
+again the previous one
+revisit the last track
+song before please
+back up one in the list
+the prior number
+newtab:
+new tab
+open a new tab
+open tab
+can you make a new browser tab
+um give me a fresh tab
+new tab please
+nwe tab
+start a new tab
+I need another tab
+add a tab
+cmd t
+pop open a blank tab
+could you open another tab
+tab new
+create a new tab in safari
+another tab pls
+hey new tab
+fresh page in a new tab
+open up a blank one in chrome
+spawn a tab
+let's get a new tab going
+make me a tab
+open an empty tab
+one more tab
+launch a new browser tab
+new blank tab
+would you open a tab
+tab please
+I want a clean tab
+start another tab for me
+new tabb
+throw up a new tab
+get a tab open
+add another browser tab
+opne new tab
+begin a fresh tab
+give me a new one in the browser
+plus a tab
+new window tab next to this one
+pull up an empty tab
+tab open
+need a blank tab real quick
+set up a new tab
+insert a new tab
+open one more page tab
+make a tab so I can search
+additional tab
+a new tab would be great
+new finder or browser tab, open it
+hit the plus for a tab
+extra tab please
+bring up a new tab
+new tab now
+open me a tab
+fire up a new tab
+tab up a fresh one
+another blank one in the browser
+can I have a new tab
+new tab thanks
+start fresh tab
+closetab:
+close tab
+close this tab
+close the tab
+can you shut this tab
+um get rid of this tab
+close it, the tab I mean
+clsoe tab
+kill this tab
+cmd w
+I'm done with this page, close the tab
+remove the current tab
+tab close please
+could you close the browser tab
+dismiss this tab
+exit this tab
+x out of this tab
+hey close tab
+shut the tab
+close current tab pls
+nuke this tab
+ditch the tab I'm on
+this tab can go
+toss this tab
+drop the current tab
+close that annoying tab
+tab shut
+get this page's tab off my browser
+zap the tab
+would you close this one tab
+close the active tab
+done reading, close tab
+finish with this tab
+terminate the tab
+close out the tab
+closetab
+bin this tab
+throw away the current browser tab
+end this tab
+make this tab disappear
+clear this tab away
+quit this tab not the whole app
+close the chrome tab
+close the safari tab
+wipe out this tab
+I opened this by mistake, shut the tab
+tab gone please
+discard the tab
+pull the plug on this tab
+close just the tab
+one less tab please
+kill the current page tab
+leave this tab, close it
+shut this browser tab down
+get rid of the tab in front
+close front tab
+x the tab
+cancel this tab
+lose this tab
+tab begone
+close my tab
+reload:
+this page needs another go, reload
+reload
+refresh
+reload the page
+refresh this
+can you refresh the page
+um reload it please
+hit refresh
+realod
+cmd r
+page is stuck, reload
+load it again
+refresh the browser
+reload this tab
+could you refresh the site
+force the page to update
+refresh pls
+hey reload
+the page didn't load right, try again
+update the page
+reload the website
+pull a fresh copy of this page
+give it a refresh
+refresh current tab
+redo the page load
+I think the scores are stale, refresh
+reload now
+refesh
+loading froze, do it over
+would you reload this
+re-load the webpage
+press the reload button
+get the latest version of this page
+the images are broken, reload
+spin the page again
+fetch the page anew
+refresh my screen's web page
+reload so I see new messages
+rerun the page load
+F5 this thing
+do a refresh
+refresh it again
+page reload
+reload the document in the browser
+the form looks glitched, refresh
+bring the page up to date
+restart the page
+refresh the feed
+reload please and thanks
+one more refresh
+kick the page
+renew this page
+load the site fresh
+check for updates on this page by reloading
+this tab needs a reload
+rld page
+circle arrow please
+refresh that for me
+reload the current url
+try loading again
+undo:
+undo
+undo that
+undo the last thing
+can you reverse that
+um take that back
+ctrl z
+cmd z
+oops
+oops undo
+unod
+revert my last change
+I didn't mean to do that
+go back a step in my edit
+could you undo my last action
+undo pls
+hey undo
+whoops, bring back what I deleted just now
+reverse the previous edit
+scratch that change
+one step back in the document
+roll back my last edit
+that was a mistake, undo it
+undo typing
+take back the last action
+uno that
+rewind my edit
+restore how it was a second ago
+I just messed up the text, undo
+would you undo
+cancel what I just did
+undo again
+step backwards in history of changes
+remove that last modification
+nope, put it back the way it was
+unmake that edit
+revert please
+undo the formatting I just applied
+back out that change
+undo it twice
+erase the effect of my last keystroke
+I deleted a paragraph by accident, get it back
+do the reverse of that
+undo, undo
+that move was wrong, reverse it
+previous state of the document please
+walk that back
+annul the last edit
+undid that please
+retract what I typed just now
+go undo
+ack no, revert
+make it like before my last change
+I regret that edit
+hit undo
+undue that
+reverse last action
+ctrl zee
+take back the paste I just made
+back one edit
+undo the last move
+redo:
+nah, do the undone change once more
+redo
+redo that
+redo the last thing
+can you do that again, the thing I undid
+um put the change back
+ctrl shift z
+cmd shift z
+I undid too much
+redo pls
+rdo
+reapply my last change
+bring back the edit I just undid
+go forward a step in my edit history
+could you redo my last action
+hey redo
+actually never mind the undo
+restore the undone change
+repeat the reverted edit
+one step forward in the document changes
+roll the edit forward again
+undoing that was a mistake
+redo typing
+redo again
+reinstate that modification
+undo the undo
+would you redo
+put back what undo removed
+redo it twice
+step forwards in the change history
+reapply the formatting I undid
+wait I wanted that, redo
+return the change please
+redo the edit
+I went back too far, go forward one
+reverse the undo
+make the undone text reappear
+hit redo
+re-do that
+redoo
+apply it again after that undo
+bring my change back
+forward one edit
+oh no I had it right before pressing undo
+revive the last undone action
+unrevert
+redo my deletion
+recover the step I just undid
+do over the undone thing
+go redo
+redo the last move
+restore my change from before the undo
+forward in history please
+that undo wasn't needed
+replay the edit
+reinstate what I took back
+redo the paste
+reverse that reversal
+get the newer version of my edit back
+cancel the undo
+copy:
+copy
+copy that
+copy this
+copy the selection
+can you copy the highlighted text
+um copy it please
+cmd c
+ctrl c
+coyp this
+put the selected bit on the clipboard
+copy pls
+grab the highlighted words
+could you copy what's selected
+duplicate this to clipboard
+hey copy
+copy the selected line
+I need this text copied
+clone the selection into the clipboard
+copy what I've highlighted
+yank this
+take a copy of that
+save the selected text to the pasteboard
+copy that paragraph I marked
+would you copy
+copy selected
+snag this text
+copy the thing under my selection
+lift that highlighted part
+hold onto this text so I can use it
+cpy
+copy this link I've selected
+put it in my clipboard
+make a copy of the highlighted stuff
+copy it
+selection to clipboard
+I'll need this elsewhere, copy it
+copy the marked area
+remember this selected text on the clipboard
+do a copy
+copy that bit
+copy the chosen item
+send the highlight to clipboard
+hit copy
+copy these words
+copy this file name I highlighted
+collect this text for pasting
+copy the selected cells
+pick up this snippet
+copy the chunk I selected
+copy the image I clicked on
+copy, thanks
+just copy that
+get this copied
+copy the address I highlighted
+stash the selection
+copy whatever is selected
+capture the selected text to clipboard
+now copy
+copy highlighted section please
+copy this sentence
+paste:
+ok drop in whatever I've got copied
+paste
+paste it
+paste that here
+paste the clipboard
+can you paste what I copied
+um paste it in please
+cmd v
+ctrl v
+psate
+drop the copied text here
+paste pls
+insert what's on my clipboard
+could you paste here
+put it here, the thing I copied
+hey paste
+stick it in this box
+paste into this field
+insert the copied stuff
+paste the link now
+dump the clipboard right here
+place the copied item at the cursor
+would you paste
+paste again
+pate that
+type out what I copied into here
+apply paste
+paste the selection I copied earlier
+plonk it down here
+drop it in
+do a paste
+paste where my cursor is
+bring the copied text into this document
+paste the text
+put the clipboard into the message
+one paste please
+paste it below
+slap it in here
+hit paste
+add the copied paragraph here
+insert clipboard
+paste in the address
+go ahead and paste
+paste that number into the form
+now paste
+paste the image I copied
+fill this with what I copied
+unload the clipboard here
+paste my copied code
+enter the copied value
+put that snippet in
+paste, thanks
+just paste it in
+get the clipboard contents into this spot
+paste over this
+transfer the copied words here
+paste it into the search bar
+plug in what I copied
+paste here now
+lay the copied text down
+selectall:
+select all
+select everything
+highlight everything
+can you select the whole document
+um select all of it
+cmd a
+ctrl a
+slect all
+mark the entire text
+select all pls
+grab the whole page selection
+highlight the full thing
+could you select everything here
+all of it, highlight
+hey select all
+I want every line selected
+choose all items
+selct everything
+highlight the entire document
+select every file in this window
+mark it all
+select the entire contents
+would you highlight all the text
+pick everything
+selection: all
+get the whole lot highlighted
+select from top to bottom
+select all the words
+highlight all rows
+choose the whole thing
+select whole page
+select each and every item
+shade the whole text as selected
+make a full selection
+highlight the lot
+select the complete document please
+I need the entire essay selected
+select all text in this box
+everything should be selected
+mark all
+select every cell
+hit select all
+highlight all of this
+take in the whole thing as a selection
+selectall
+grab all the content with the selection
+select the full list
+all items selected please
+select it all
+highlight start to finish
+pick all the photos here
+do a select all
+select the works
+I want the whole page highlighted
+full select
+mark every paragraph
+select all of these
+highlight every bit of it
+select the entirety
+now select all
+save:
+make my edits permanent in the file
+save
+save this
+save the file
+save my work
+can you save the document
+um save it please
+cmd s
+ctrl s
+svae
+hit save
+save pls
+don't let me lose this
+could you save my changes
+store the current document
+hey save
+write this to disk
+save changes now
+commit my edits to the file
+keep these changes
+save before it crashes
+would you save
+save the doc
+save again
+preserve my progress
+sav this
+make sure this is saved
+save the spreadsheet
+save the presentation
+back up my edits by saving
+save current file
+I don't want to lose this draft, save
+lock in the changes to this document
+do a save
+save what I've written
+quick save
+save the project
+press save
+save that
+record the changes in the file
+save my progress so far
+get this saved
+save it now before the battery dies
+save the drawing
+save this code file
+apply and save
+save the note
+save as it stands
+keep a saved version
+store my edits
+save this page I'm editing
+ensure the work is saved
+save, thanks
+save up what I typed
+go save
+put these edits on record
+save everything in this doc
+saving time, do it
+hold on to my changes, save them
+save the text file
+zoomin:
+my glasses are off, scale everything up
+zoom in
+zoom in please
+make the text bigger
+I can't read this tiny text
+enlarge
+can you zoom in on the page
+um magnify it a bit
+cmd plus
+zom in
+bigger font in the browser
+zoom in more
+increase zoom
+magnify the page
+could you make things larger
+the letters are microscopic
+hey zoom in
+blow it up a bit
+enlarge the view
+scale up the page
+I'm squinting, make the words bigger
+zoom closer
+get a closer look at this
+larger text please
+zoom level up
+zoomin
+up the magnification
+would you enlarge this
+everything's too small on this page
+bump up the text size
+zoom in one notch
+make the content larger
+closer zoom
+embiggen
+pinch out on this
+expand the view size
+grow the text
+enlarge the document view
+zoom inwards
+I need to see the detail, zoom
+scale bigger
+increase page zoom
+font too small, fix it
+push the zoom higher
+zoom in twice
+a bit more zoom
+super size this text
+magnifier up on the page
+make it readable, it's tiny
+zoom to see closer
+crank the zoom
+view it larger
+zoom the webpage in
+grandma can't read it, bigger
+enhance, zoom in
+zoom up
+raise zoom percentage
+larger please
+text up a size
+do a zoom in
+zoomout:
+zoom out
+zoom out please
+make the text smaller
+this is way too big on screen
+shrink
+can you zoom out on the page
+um make it a bit smaller
+cmd minus
+zom out
+smaller font in the browser
+zoom out more
+decrease zoom
+reduce the magnification
+could you make things tinier
+the letters are huge
+hey zoom out
+shrink it down
+reduce the view
+scale down the page
+I want to see the whole layout, pull back
+zoom further away
+get a wider view of this
+smaller text please
+zoom level down
+zoomout
+lower the magnification
+would you shrink this
+everything's oversized here
+bump down the text size
+zoom out one notch
+make the content smaller
+less zoom
+unzoom
+pinch in on this
+contract the view size
+shrink the text
+make the document view smaller
+zoom outwards
+I'm seeing too little at once, zoom back
+scale smaller
+decrease page zoom
+font too big, fix it
+push the zoom lower
+zoom out twice
+a bit less zoom
+downsize this text
+fit more on the page by shrinking
+it's all giant, tone the size down
+zoom to see more
+dial back the zoom
+view it smaller
+zoom the webpage out
+I accidentally enlarged it, shrink back
+back off the zoom
+zoom down
+lower zoom percentage
+smaller please
+text down a size
+do a zoom out
+too zoomed
+fullscreen:
+fullscreen
+full screen
+go full screen
+make this window full screen
+can you enter fullscreen mode
+um put it in full screen please
+fullscren
+enter full screen
+toggle fullscreen
+I want this to take over the whole display, no menu bar
+full screen pls
+switch to fullscreen view
+could you fullscreen this app
+immersive mode for this window
+hey full screen
+fill the entire screen, hide the dock too
+go into fullscreen
+make the video fullscreen
+ful screen
+fullscreen this
+true full screen for the current window
+would you go full screen
+fullscreen mode on
+expand into its own full screen space
+leave fullscreen
+exit full screen
+get out of fullscreen mode
+full screen it
+cinema view please
+no borders, just this app across the display
+take this window fullscreen
+full-screen view
+hit the fullscreen button
+I want to watch this full screen
+activate full screen
+press the green button for full screen
+presentation-style full screen for this window
+turn on fullscreen
+turn fullscreen off
+back out of full screen
+full screen the browser
+let this app own the whole screen
+full display mode
+distraction free, full screen it
+screen-filling mode
+put this in fullscreen
+make it full screen again
+full screen now
+open this in full screen
+switch full screen on
+enter the fullscreen space
+this movie needs to be full screen
+full scrn
+can we get fullscreen
+whole screen mode for this
+close out of full screen view
+fullscreen the slideshow window
+I'd like fullscreen
+stretch to true fullscreen
+full screen the editor
+window_left:
+window left
+move this window to the left
+snap left
+left half
+can you put the window on the left side
+um tile it to the left
+dock this to the left half of the screen
+widnow left
+shove it left
+send the window left
+put it on the left
+left side please
+could you snap this app to the left
+split screen, this one goes left
+hey move left the window
+window to the left half
+tile left
+park this on the left
+slide the window over to the left
+left snap pls
+arrange it on the left side
+I want this on my left and the doc on the other
+push this app leftward
+stick it to the left edge
+resize to the left half
+left align the window on screen
+would you move this to the left
+shift the window left
+throw it to the left
+left-hand side for this one
+window goes left
+make this take up the left half
+move to left side
+scoot the window left
+pin it on the left
+half screen left
+left tile
+get this window over to the left
+position the browser on the left
+drag it to the left side for me
+put the current app left
+left half snap
+send to left
+left side split
+I need it on the left so I can compare
+occupy the left portion of the screen
+relocate window to the left
+nudge the window to the left half
+window lft
+left position
+tuck it on the left
+move the frontmost window left
+snap this to the west side
+leftward please
+align window left
+line it up on the left
+put terminal on the left side
+bump it over to the left
+let this sit on the left
+left, the window
+window_right:
+window right
+move this window to the right
+snap right
+right half
+can you put the window on the right side
+um tile it to the right
+dock this to the right half of the screen
+widnow right
+shove it right
+send the window right
+put it on the right
+right side please
+could you snap this app to the right
+split screen, this one goes right
+hey move right the window
+window to the right half
+tile right
+park this on the right
+slide the window over to the right
+right snap pls
+arrange it on the right side
+notes should sit to my right, move this
+push this app rightward
+stick it to the right edge
+resize to the right half
+right align the window on screen
+would you move this to the right
+shift the window right
+throw it to the right
+right-hand side for this one
+window goes right
+make this take up the right half
+move to right side
+scoot the window right
+pin it on the right
+half screen right
+right tile
+get this window over to the right
+position the browser on the right
+drag it to the right side for me
+put the current app right
+right half snap
+send to right
+right side split
+I need it on the right so the other fits
+occupy the right portion of the screen
+relocate window to the right
+nudge the window to the right half
+window rigt
+right position
+tuck it on the right
+move the frontmost window right
+snap this to the east side
+rightward please
+align window right
+line it up on the right
+put terminal on the right side
+bump it over to the right
+let this sit on the right
+right, the window
+window_max:
+maximize window
+maximise this window
+make the window bigger to fill the screen
+max window
+can you maximize this
+um make this window take up the whole screen but keep the menu bar
+maximze
+enlarge the window all the way
+fill the screen with this window
+window max please
+could you expand this window
+stretch the window to full size
+hey maximize
+blow up the window
+make the app window as big as possible
+resize to fill
+max it out, this window
+window to maximum size
+maximize pls
+grow this window edge to edge
+would you maximize the current window
+expand the app to fill the desktop
+big window please
+this window is tiny, maximize it
+zoom the window to max
+make the frame cover the screen without going fullscreen
+widen and heighten this window fully
+maximise
+get this window as large as it goes
+full size window
+spread the window across the screen
+upsize the window
+hit maximize
+I want this app filling my screen with the dock still there
+expand window
+largest window size
+pop this window to max
+stretch it out
+maximize the browser
+maximize the editor window
+make my window huge
+enlarge the frontmost window
+window bigger, all the way
+take up all available space with this window
+resize to maximum
+full width and height for this window
+maximize that
+open the window up fully
+snap to maximize
+window maximized please
+push the window to fill everything
+make the finder window max
+give this window the whole desktop
+windwo max
+max size this app
+scale the window up to the screen edges
+I can only see a corner of the app, maximize
+maximize view of window
+window fill
+biggen this window
+minimise:
+minimise
+minimize everything
+show desktop
+show me the desktop
+hide all windows
+can you hide everything
+um get all these windows out of the way
+minimse all
+clear the screen of windows
+desktop please
+I need to see my desktop
+could you minimize all the apps
+tuck every window away
+hey show desktop
+sweep the windows aside
+hide all
+reveal the desktop
+minimize all windows pls
+get rid of the clutter on screen, don't close anything
+boss is coming, hide all this
+collapse all windows
+let me see my wallpaper
+would you hide every window
+send everything to the dock
+desktop view
+clear my view to the desktop
+shrink all windows away
+hide the apps
+move windows out so I can get to my desktop files
+minimize
+show dekstop
+put all windows down
+just the desktop
+hide everything that's open
+stash all the windows
+I want a clean screen, hide windows
+minimise all
+peek at the desktop
+jump to desktop
+drop all windows out of sight
+get me to the desktop
+make all windows disappear without quitting
+window hide all
+push everything out of view
+take me to my desktop icons
+hide them all
+declutter by hiding windows
+flip to desktop
+empty the screen, keep apps running
+minimize the lot
+bare desktop please
+cover's blown, hide my stuff
+whisk the windows away
+show only the desktop
+fold up every window
+I can't find my desktop, clear the way
+minimize all open stuff
+hide open programs from view
+desktop now
+reduce all windows
+chat:
+why does my brain want to skip breakfast
+write an email asking to lock in the meeting date
+explain the save percentage stat in hockey
+what's the full story behind the phrase hit the hay
+help me mute my nerves before an interview
+is it true that zooming meetings cause fatigue
+give me a pep talk, my energy is low
+how would you maximize a triangle's area
+tell me why we say copy that on radios
+turn up the charm in this email
+pause and reflect: what is stoicism
+how does dark mode save battery
+why does loud music damage hearing
+can you make this paragraph sound less harsh
+write a poem about silence
+what does it mean to mute your emotions
+tone down the sarcasm in my reply
+explain how sleep affects memory
+how do I get better sleep before exams
+what's a good way to brighten someone's day
+help me rewrite this so it's brighter and more upbeat
+is it bad to leave a laptop plugged in all the time
+why do batteries degrade over time
+what is the history of the screenshot
+explain the clipboard like I'm five
+what is an IP address
+how does wifi actually work
+why does wifi slow down at night
+give me a metaphor for locking away memories
+I need to unlock my creativity, any ideas
+what's the difference between undo and redo conceptually
+draft an apology for pausing the project
+how do I save money on groceries
+summarize the plot of The Big Sleep
+what does "next in line" mean as an idiom
+suggest a title for my essay on darkness
+can you lower the reading level of this text
+make my cover letter louder and bolder, metaphorically
+how can I zoom out and see the big picture in my career
+write a story where the lights go out
+what causes screen glare
+is blue light really bad for your eyes
+explain the copy and paste problem in programming
+why is it called refresh rate
+tell me a joke about batteries
+how do noise cancelling headphones work
+what's the psychology of the silent treatment
+help me close this chapter of my life
+write a haiku about a window on the left side of a house
+what is full screen's opposite in French
+translate "turn down the volume" into Spanish
+how would you say goodbye before going to sleep in Japanese
+give me synonyms for brightness
+is "louder" a comparative adjective
+proofread this: the volume of sales went up
+my sales volume is down, what should I do
+analyze why revenue went down last quarter
+how do I skip to the point in a presentation
+what did Shakespeare mean by "perchance to dream"
+can silence be a form of communication
+explain the reload time concept in game design
+how do I deal with a dim coworker without being rude
+what's a polite way to tell someone to be quiet
+compose a toast that's short and sweet
+why do cats sleep so much
+how many hours of sleep does a teenager need
+help me maximize my productivity this week
+how can we minimize risk in this plan
+what's the best way to copy someone's writing style ethically
+is pasting code from forums a bad habit
+write documentation for a save function
+what does select all do in SQL
+explain window functions in SQL
+my left brain versus right brain, is that real
+who coined the term dark ages
+what's the dark web
+describe a sunset with brightness and color
+should I take a break or keep going
+rewrite "shut up" to sound professional
+how does the sun's brightness compare to other stars
+is it rude to mute people in a group chat
+how do I mute my inner critic
+what is a lock in concurrent programming
+explain deadlocks with an analogy
+why do we lock our phones psychologically
+give me a speech about charging ahead
+how does a lithium battery work
+what's the meaning of life's next track
+write lyrics about pressing pause on love
+do plants sleep
+can you help me draft a resignation letter
+what's 15 percent of 240
+explain recursion
+why is the sky dark at night
+recommend a structure for a five paragraph essay
+how do I make my voice carry better when presenting
+what are the pros and cons of working from home
+help me find a gentler word for "fail"
+why does my motivation dim in winter
+tell me about the previous ice age
+what's the next step after writing a business plan
+can you continue the story from where we left off
+repeat that explanation but simpler
+go back to what you said about compound interest
+undo the damage: how do I repair a friendship
+how can I refresh my knowledge of calculus
+what does it mean to copy by reference
+save me some time and outline this topic
+how do I save a sourdough starter that smells off
+what is a good screen time limit for kids
+why do my eyes hurt after reading on screens
+explain the Doppler effect and why sirens get louder
+how to stay calm when it's too loud around you
+write a polite note asking my neighbors to turn it down
+what's the etymology of the word clipboard
+is there a quiet strength in introverts
+how does airplane mode get its name
+what are some icebreakers for a quiet team
+brighten up this sentence: the meeting was fine
+make this tweet snappier
+could you dim the drama in this message to my landlord
+what is the difference between RAM and storage
+how much data can a human brain store
+why is my sleep schedule so broken
+give me ideas for a dark themed party
+what does a light mode in a camera meter measure
+if a tree falls and no one hears it, is it muted
+what's the best argument for restarting from zero
+explain version control like undo for teams
+help me plan a tab of expenses for a trip
+how do I close a sales call gracefully
+how should I open a new chapter in my novel
+how would a philosopher pause time
+is zooming out good advice when anxious
+summarize the theory of relativity
+what are fullscreen ads criticized for
+debate: left or right side driving, which is safer
+write a limerick about a sleepy printer
+why does music make us skip heartbeats
+how do I ask for a raise
+what's an analogy for an IP address for a child
+tell me how screensavers originated
+can you help me select a topic for my thesis
+what are good journaling prompts
+how do I paste together an argument from weak sources
+explain capturing a moment in photography
+I feel like my life is on repeat, any advice
+what's a good comeback for "you're so quiet"
+make this email less blunt
+compare stoicism and epicureanism
+web:
+best usb microphone for streaming
+how to lock a Facebook profile
+find a charger for a Dell XPS
+what is the price of a Kindle
+how to delete cookies on an iPhone
+search for wallpaper downloads of mountains
+yoga classes near me
+how to unpair AirPods from an Android phone
+are there any road closures today
+bose soundbar mute light blinking
+where to buy printer ink
+how to sleep an Apple Watch display
+current gas prices
+watch trailer for the new space film
+dyson vacuum battery replacement cost
+best wifi router
+how to screenshot on a Samsung
+cheap bluetooth speakers that get loud
+iphone volume button stuck fix
+how to turn on dark mode on Android
+buy blackout curtains
+price of a new MacBook battery replacement
+weather tomorrow in Lisbon
+latest news about wifi 7
+how to mute a Zoom call on my phone
+samsung tv brightness settings
+best monitor for bright rooms
+look up sleep apnea clinics near me
+where can I buy a laptop lock
+kensington lock price
+how to lock an iPad screen for toddlers
+ps5 rest mode problems
+windows 11 sleep shortcut
+chromebook screenshot keys
+search for noise cancelling headphones under 100 dollars
+how to increase volume on a Roku remote
+google mesh wifi vs eero
+external ssd 2tb deals
+how much does iCloud storage cost
+is AWS down right now
+find a phone charger on amazon
+what's the battery life of the newest Pixel
+reviews of the Sony XM headphones volume limit
+how to undo send in Gmail on iPhone
+youtube how to fix a flickering dim TV
+kindle dark mode how to
+best brightness for calibrating a projector
+projector lumens comparison
+order earplugs for a loud apartment
+flights to Tokyo next month
+who won the game last night
+stock price of Apple
+how to clear cache on android tablet
+nintendo switch screenshot button location
+where is the pause button on a Logitech keyboard
+find me a recipe with leftover rice
+directions to the nearest Apple store
+cost of fiber internet in my area
+is there a sale on mattresses for better sleep
+top rated sunrise alarm clocks
+where to recycle old batteries
+how to extend wifi range with a second router
+lg oled black levels forum
+search images of dark forests
+lyrics to the song Pause
+movie showtimes tonight
+how to copy paste on a chromebook
+spotify premium price
+apple tv volume too low solutions
+sonos loudness setting explained on their site
+how do I reset my router password
+car stereo mute button not working Honda
+best anti glare screen protector for Dell
+find the manual for my Canon printer
+how to split screen on a Galaxy Tab
+windows maximize window keyboard shortcut
+linux command to check disk space on a server
+how to find the IP of my printer brand HP online guide
+router admin page for Netgear
+compare 4k monitors
+usb c hub with ethernet price
+concert tickets for Saturday
+exchange rate euro to dollar
+how to take a screenshot on a Kindle Fire
+android clipboard history app
+download Firefox
+what time does the pharmacy close
+hotels in Kyoto with quiet rooms
+buy a second hand mac mini
+upcoming macOS release date
+is the new iPad worth it reviews
+where to get my phone screen brightness sensor repaired
+how to stop an Xbox from auto sleeping
+garmin watch battery saver guide
+tesla software update news
+how to loop a song on Alexa
+youtube video about restoring a window frame
+search reddit for keyboard recommendations
+cheap second monitor to put on the left
+standing desk deals
+lamps with adjustable brightness to buy
+smart bulb buying guide
+best app for white noise on iPhone
+how do I record calls on a OnePlus
+dark chocolate health news
+light mode vs dark mode studies, find articles
+what's trending on Hacker News
+score of the cricket match
+find a locksmith near me
+car battery jump starter price
+UPS tracking page
+nearest EV charging station
+how to fix Surface Pro not waking from sleep
+steam deck volume keys shortcut
+amazon return policy headphones
+who sells replacement laptop hinges
+google how to silence a smoke detector chirping
+firestick screen mirroring steps
+google pixel next song gesture
+find refurbished thinkpad
+what is the price of bitcoin now
+how to reload a stapler video
+tab organizer extension for Edge
+buy guitar tabs book
+apple support phone number
+DIY window tint instructions
+search for quiet mechanical keyboards
+where to watch the new season
+nearby coffee shops open now
+population of Canada latest figures
+look up the warranty on my Lenovo
+how to refresh a BIOS on a Gigabyte board
+reviews of portable power banks
+ikea blind installation guide
+find a sleep podcast online
+how to adjust brightness on a Kindle Paperwhite
+toshiba tv no sound fix
+discount codes for Adobe
+public transit schedule for downtown
+how to unmute Instagram stories on my phone
+compare antivirus prices
+cheapest phone plan with unlimited data
+huawei phone screen lock removal service
+look online for a wifi password sticker replacement from my ISP
+best hard drive for backups this year
+how to zoom in on a Nikon camera
+what's new in Chrome this week
+rent a projector near me
+sim free iphone deals
+playstation store sale
+unsupported:
+turn the hallway fan on
+turn off the living room lights
+dim the bedroom lamp to half
+set the thermostat to 70
+lock the front door
+unlock the garage
+start the robot vacuum
+call mom
+phone the dentist
+facetime Priya
+send a text to my brother
+email this to Sam
+delete the files in my downloads folder
+empty the trash
+send 20 dollars to Alex
+pay my electricity bill
+turn on bluetooth
+disconnect my airpods
+pair the new keyboard
+change my wallpaper
+record the screen
+start a screen recording
+shut down the computer
+restart the mac
+log me out
+set a timer for ten minutes
+wake me at seven
+remind me to water the plants
+add milk to my shopping list
+create a calendar event for Friday
+cancel my 3pm meeting
+open Photoshop
+quit Slack
+install the latest update
+uninstall that game
+format the usb drive
+eject the external disk
+rename this folder to taxes
+move these photos to the desktop folder
+compress the project into a zip
+print the document
+scan this page on the printer
+connect to the office VPN
+turn on airplane mode on my phone
+enable do not disturb
+turn on focus mode
+start night shift warmth
+set the keyboard backlight higher
+change the input language to French
+switch audio output to the headphones
+select the USB microphone
+turn the camera on
+take a photo with the webcam
+start recording a voice memo
+order a pizza
+book a table for two
+call me an uber
+transfer money to savings
+buy the thing in my cart
+post this on Twitter
+reply to the last email with yes
+forward that message to HR
+unsubscribe me from this newsletter
+change my account password
+forget this wifi network
+turn on the hotspot
+airdrop this to my phone
+mirror my screen to the TV
+connect the second monitor in extended mode
+rotate the display
+change the screen resolution
+increase mouse speed
+make the cursor bigger in settings
+turn on voiceover
+start dictation in another language
+open the garage camera feed
+arm the security alarm
+turn on the coffee maker
+close the blinds
+start the washing machine
+preheat the oven
+play music on the kitchen speaker
+switch the TV to channel five
+delete my browsing history
+clear all cookies
+kill the process eating my cpu
+run a virus scan
+back up to the external drive now
+burn this to a disc
+sign this PDF for me
+merge these two PDFs
+download that attachment and unzip it
+change the default browser
+set the clock to another time zone
+share my location with Dana
+check my bank balance and move funds
+decline the incoming call
+hang up
+turn off notifications from Messages
+empty the recycling and reboot the router
+clarify:
+do the thing
+make it better
+that one
+you know what to do
+fix it
+change that
+more
+less
+again please
+this
+do it for me
+can you handle that
+um the other one
+make it nicer
+go ahead
+yes that
+not like this
+sort it out
+something's off
+help with this
+make it work
+the usual
+do what you did before with the stuff
+adjust it
+could you sort that thing
+it's wrong
+turn it
+switch
+change the setting
+open it
+close that
+move it
+bigger
+smaller
+up
+down
+off
+on
+stop it
+start
+the blue one
+like that but different
+hmm
+uh can you
+whatever you think
+just do something
+I don't like it
+make this go away
+set it
+toggle that thing
+the screen thing
+fix the sound thing somehow
+do that other stuff too
+a bit more of that
+put it back
+take care of it
+same as earlier
+can you do the
+you pick
+nah the first option

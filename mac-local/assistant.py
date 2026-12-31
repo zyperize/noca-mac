@@ -41,7 +41,9 @@ def generate(system, request, limit, think=False):
     return re.sub(r"<think>.*?(</think>|$)", "", out, flags=re.S).strip()
 
 
-HEAD = Path(__file__).resolve().parent / "train" / "router_head.npz"
+TRAIN = Path(__file__).resolve().parent / "train"
+# The default model's classifier, or the one trained for this model (train_head.py writes them), if any.
+HEAD = TRAIN / "router_head.npz" if MODEL == DEFAULT_MODEL else TRAIN / "heads" / (MODEL.rstrip("/").split("/")[-1] + ".npz")
 
 
 @cache
@@ -81,7 +83,7 @@ def _router(system, depth):
 def _head():
     """The trained classifier, or None when it does not match the chosen model."""
     import mlx.core as mx
-    if MODEL != DEFAULT_MODEL or os.environ.get("NOCA_ADAPTER") == "off" or not HEAD.exists():
+    if os.environ.get("NOCA_ADAPTER") == "off" or not HEAD.exists():
         return None
     d = mx.load(str(HEAD))
     return d["weight"].astype(mx.float32), d["bias"].astype(mx.float32), int(d["depth"].item()), bytes(d["labels"].tolist()).decode().split()
@@ -149,6 +151,10 @@ def answer(request, preview=False):
     return run_tool(tool, request)
 
 
+# Only these need the model to work something out before answering; thinking roughly triples the wait.
+HARD = re.compile(r"\b(?:solve|prove|calculate|compute|step by step|why does|work out|puzzle|riddle|how many|compare)\b|\d\s*[-+*/^=]\s*\d", re.I)
+
+
 def run_tool(tool, request):
     if tool == "time":
         return time.strftime("%A, %B %d, %Y, %I:%M %p")
@@ -159,7 +165,8 @@ def run_tool(tool, request):
                         "numbers or names. Never claim to have opened, searched or changed anything. "
                         "You run on the user's Mac and can open apps, search the web and files, open Messages drafts, "
                         "play YouTube and control volume and windows; never say you are not on their Mac or cannot text or "
-                        "open things. If a request needs a tool you lack, say what you can do instead.", request, 600, think=True)
+                        "open things. If a request needs a tool you lack, say what you can do instead.", request,
+                        600 if HARD.search(request) else 256, think=bool(HARD.search(request)))
     return observe(tool)
 
 
