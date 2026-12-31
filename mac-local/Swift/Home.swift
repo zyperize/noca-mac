@@ -76,7 +76,7 @@ struct Working: View {
         HStack(spacing: 9) {
             ProgressView().controlSize(.small)
             Text(session.paused ? "Paused before the next step" : session.busy).font(.system(size: 13)).foregroundStyle(.secondary)
-            Button(session.paused ? "Resume" : "Pause") { session.paused.toggle() }.buttonStyle(.link).font(.system(size: 13))
+            Button(session.paused ? "Resume" : "Pause") { session.paused.toggle() }.buttonStyle(.plain).foregroundStyle(accent).font(.system(size: 13))
         }.frame(maxWidth: .infinity, alignment: .leading)
     }
 }
@@ -181,7 +181,7 @@ struct QuickBar: View {
             HStack {
                 Text("Esc to close").font(.system(size: 11)).foregroundStyle(.tertiary)
                 Spacer()
-                Button("Open NOCA", action: open).buttonStyle(.link).font(.system(size: 11))
+                Button("Open NOCA", action: open).buttonStyle(.plain).foregroundStyle(accent).font(.system(size: 11, weight: .medium))
             }
         }
         .padding(14).frame(width: 600)

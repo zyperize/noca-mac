@@ -8,6 +8,9 @@ A voice assistant for one person on their own Mac. The job of the main window: s
 - Keep lines that protect the user: what leaves the Mac, what runs without asking.
 - Every screen has loading, empty, error and success states.
 
+## Quick bar, 2026-12-31
+⌃⌥Space shows a floating bar (material, one field, the last reply, Esc closes). Home lists five things to try in one grouped list. Replies show how long they took. Screens are rendered by CI into `docs/screens`.
+
 ## Retouch, 2026-12-25
 Done: flat surfaces, replies as plain text, shorter copy, empty states for Files, Browser and Activity, question cards as a list.
 Still to check on the running app: sidebar, toolbar, large text.

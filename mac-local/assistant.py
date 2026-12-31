@@ -47,7 +47,7 @@ HEAD = TRAIN / "router_head.npz" if MODEL == DEFAULT_MODEL else TRAIN / "heads" 
 
 
 @cache
-def _router(system, depth):
+def _router(system, depth, taps=()):
     """Runs the first `depth` layers of the resident model; the fixed prompt is cached so a call only pays for the request."""
     import mlx.core as mx
     from mlx_lm.models.base import create_attention_mask
@@ -59,9 +59,12 @@ def _router(system, depth):
     def run(ids):
         h = inner.embed_tokens(mx.array([ids]))
         mask = create_attention_mask(h, kv[0])
-        for layer, c in zip(inner.layers, kv):
+        seen = {}  # training compares several depths from one pass
+        for n, (layer, c) in enumerate(zip(inner.layers, kv), 1):
             h = layer(h, mask, c)
-        return h[0, -1].astype(mx.float32)
+            if n in taps:
+                seen[n] = h[0, -1].astype(mx.float32)
+        return seen if taps else h[0, -1].astype(mx.float32)
 
     def text(request):
         return tokenizer.apply_chat_template([{"role": "system", "content": system}, {"role": "user", "content": request}],
