@@ -1,0 +1,20 @@
+<h2>Against the 10x goal</h2>
+<ul>
+<li><b>Commands understood:</b> about 10x, from 13 to 128 of 176 unseen phrasings.</li>
+<li><b>Web requests:</b> about 11x faster, because the model no longer rewrites each search before opening it.</li>
+<li><b>Exact commands:</b> under 1 ms with no model call. About a third of the unseen commands take this path.</li>
+<li><b>Model routing speed:</b> not improved. A request that needs the model takes about as long as before.</li>
+<li><b>Kinds of action:</b> about 3x, from 16 to 51 (timers, reminders, media, windows, shortcuts, Wi-Fi, system facts, exact math, units and dates).</li>
+</ul>
+<h2>1.7B or 4B</h2>
+<p>Keep 1.7B. The 4B classifier, trained on the same rows the same way, understood fewer unseen commands (121 against 128), scored lower on your original test (198 against 202 of 218) and took about 2.6 times as long. It did make fewer wrong actions (4 against 6). One limit: memory here allowed reading the 4B no deeper than layer 22 of 36, so a deeper read is untested.</p>
+<p>Training means a small classifier read off the frozen Qwen model. The language model itself was not fine-tuned.</p>
+<h2>What is not proven</h2>
+<ul>
+<li>The new actions compile and pass their checks on a Mac in CI, but none has been run on a real desktop. Try timers, window snapping, media keys and Wi-Fi first.</li>
+<li>Timings come from a Linux CPU with the weights unpacked to full precision. Your original routing accuracy reproduced here (205 of 218), so accuracy should carry over. Speed on your Mac will differ.</li>
+<li>Auto mode is on by default, so sleep, Wi-Fi off, lock and close tab run without asking, including when the classifier inferred them.</li>
+<li>This is not yet Skydive: no live screen watching and no spoken back-and-forth.</li>
+</ul>
+<h2>Also fixed</h2>
+<p>A fresh <code>install.sh</code> failed for new users: the pinned NVIDIA commit is no longer on any branch. It now fetches that commit by name. The fix is on the branch, not yet on main.</p>
